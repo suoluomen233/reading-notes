@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《高效能人士的七个习惯》十二个核心论点 · 现代读法</title>
+<style>
+  :root{
+    --paper:#F5F0E6;
+    --paper-2:#FCFAF5;
+    --ink:#1F1B16;
+    --ink-2:#433D35;
+    --ink-3:#7B7268;
+    --cinnabar:#A93B2C;
+    --cinnabar-soft:rgba(169,59,44,.06);
+    --bamboo:#4A6B56;
+    --bamboo-soft:rgba(74,107,86,.07);
+    --line:#E2D8C6;
+    --serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--paper);
+    color:var(--ink-2);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.95;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* 顶部阅读进度 */
+  #progress{
+    position:fixed;top:0;left:0;height:2px;width:0;
+    background:linear-gradient(90deg,var(--cinnabar),#C97A4B);
+    z-index:99;transition:width .12s linear;
+  }
+
+  /* 左侧竖排装饰 */
+  .side-mark{
+    position:fixed;left:34px;top:0;bottom:0;height:max-content;margin:auto 0;
+    writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;
+    font-family:var(--serif);font-size:12px;letter-spacing:.55em;
+    color:#BFB3A0;z-index:5;pointer-events:none;
+  }
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 26px;}
+
+  /* 封面 */
+  .hero{
+    position:relative;
+    padding:110px 0 66px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,122,75,.10), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(74,107,86,.05), transparent 70%);
+  }
+  .seal{
+    display:inline-block;
+    width:62px;height:62px;line-height:62px;
+    background:var(--cinnabar);color:#FCF7EE;
+    font-family:var(--serif);font-size:19px;letter-spacing:2px;
+    border-radius:3px;transform:rotate(-4deg);
+    box-shadow:0 3px 12px rgba(169,59,44,.22);
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(38px,7.4vw,64px);
+    font-weight:600;
+    letter-spacing:.16em;
+    color:var(--ink);
+    line-height:1.35;
+    text-indent:.16em;
+  }
+  .hero .sub{
+    margin-top:20px;
+    font-size:13px;
+    letter-spacing:.34em;
+    color:var(--ink-3);
+    text-indent:.34em;
+  }
+  .rule{
+    width:44px;height:1px;background:var(--cinnabar);
+    margin:34px auto;opacity:.55;
+  }
+  .hero .lead{
+    max-width:620px;margin:0 auto;
+    font-size:16.5px;line-height:2.1;color:var(--ink-2);
+    text-align:justify;text-justify:inter-ideograph;
+  }
+  .hero .lead strong{color:var(--cinnabar);font-weight:600;}
+
+  /* 目录 */
+  .toc{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:30px 0 34px;
+    margin-bottom:56px;
+  }
+  .toc-title{
+    font-family:var(--serif);
+    font-size:13px;letter-spacing:.3em;color:var(--ink-3);
+    margin-bottom:18px;text-indent:.3em;
+  }
+  .toc-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+  }
+  .toc-grid a{
+    display:block;
+    padding:10px 8px 10px 0;
+    font-size:14px;
+    color:var(--ink-2);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:.2s;
+  }
+  .toc-grid a span{
+    font-family:var(--serif);color:var(--cinnabar);
+    font-size:12px;margin-right:7px;opacity:.75;
+  }
+  .toc-grid a:hover{color:var(--cinnabar);}
+
+  /* 论点卡片 */
+  .point{
+    position:relative;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    padding:46px 44px 42px;
+    margin-bottom:26px;
+    overflow:hidden;
+  }
+  .point::before{
+    content:"";position:absolute;left:0;top:0;width:100%;height:2px;
+    background:linear-gradient(90deg,var(--cinnabar),rgba(169,59,44,.06));
+  }
+  .big-num{
+    position:absolute;right:26px;top:10px;
+    font-family:var(--serif);font-size:104px;line-height:1;
+    color:rgba(169,59,44,.055);
+    font-weight:700;pointer-events:none;user-select:none;
+  }
+  .point-head{
+    display:flex;align-items:baseline;gap:14px;
+    margin-bottom:6px;position:relative;z-index:1;
+  }
+  .idx{
+    font-family:var(--serif);
+    font-size:13px;letter-spacing:.14em;
+    color:var(--cinnabar);
+    border:1px solid rgba(169,59,44,.35);
+    padding:2px 9px;
+    flex-shrink:0;
+  }
+  .point h2{
+    font-family:var(--serif);
+    font-size:26px;font-weight:600;
+    letter-spacing:.06em;color:var(--ink);
+    line-height:1.5;
+  }
+  .chapter{
+    font-size:12px;letter-spacing:.16em;
+    color:var(--ink-3);
+    margin-bottom:26px;
+    padding-left:2px;
+  }
+
+  .tag{
+    display:inline-block;
+    font-size:11px;letter-spacing:.26em;
+    padding:1px 8px 1px 9px;
+    border-radius:2px;
+    margin-right:11px;
+    vertical-align:2px;
+    font-family:var(--sans);
+    white-space:nowrap;
+  }
+  .t-thesis{background:rgba(169,59,44,.10);color:var(--cinnabar);}
+  .t-source{background:rgba(31,27,22,.06);color:var(--ink-3);}
+  .t-evidence{background:rgba(74,107,86,.10);color:var(--bamboo);}
+  .t-concl{background:var(--bamboo);color:#F7F4EC;}
+
+  .thesis{
+    font-size:17px;line-height:2;color:var(--ink);
+    margin-bottom:26px;
+    text-align:justify;text-justify:inter-ideograph;
+  }
+
+  blockquote{
+    position:relative;
+    background:var(--cinnabar-soft);
+    border-left:2px solid var(--cinnabar);
+    padding:22px 26px 20px;
+    margin:0 0 28px;
+  }
+  blockquote p{
+    font-family:var(--serif);
+    font-size:17.5px;line-height:1.95;
+    color:var(--ink);
+    letter-spacing:.03em;
+  }
+  blockquote cite{
+    display:block;
+    margin-top:12px;
+    font-style:normal;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    color:var(--ink-3);
+    text-align:right;
+  }
+
+  .evidence{
+    margin-bottom:26px;
+  }
+  .evidence p{
+    margin-bottom:13px;
+    padding-left:2px;
+    text-align:justify;text-justify:inter-ideograph;
+  }
+  .evidence p:last-child{margin-bottom:0;}
+  .evidence strong{color:var(--ink);font-weight:600;}
+  .evidence .dot{
+    color:var(--cinnabar);font-weight:700;margin-right:2px;
+  }
+
+  .conclusion{
+    background:var(--bamboo-soft);
+    border-left:3px solid var(--bamboo);
+    padding:20px 24px 18px;
+    font-size:16.5px;
+    line-height:1.9;
+    color:var(--ink);
+  }
+  .conclusion strong{font-weight:600;}
+
+  /* 结尾 */
+  .outro{
+    margin-top:64px;
+    padding:46px 44px;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-top:2px solid var(--ink);
+  }
+  .outro h3{
+    font-family:var(--serif);
+    font-size:21px;font-weight:600;
+    letter-spacing:.1em;color:var(--ink);
+    margin-bottom:20px;
+  }
+  .outro p{margin-bottom:14px;}
+  .outro p:last-child{margin-bottom:0;}
+
+  footer{
+    padding:52px 0 72px;
+    text-align:center;
+    font-size:12.5px;
+    line-height:2.1;
+    color:var(--ink-3);
+    letter-spacing:.04em;
+  }
+  footer .fseal{
+    font-family:var(--serif);
+    color:var(--cinnabar);
+    letter-spacing:.3em;
+    font-size:12px;
+    margin-bottom:14px;opacity:.7;
+  }
+
+  /* 回到顶部 */
+  .fab{
+    position:fixed;right:24px;
+    width:42px;height:42px;
+    border:1px solid var(--line);
+    background:rgba(252,250,245,.92);
+    color:var(--ink-3);
+    font-size:15px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:.25s;
+    backdrop-filter:blur(4px);
+    z-index:20;
+  }
+  .fab:hover{border-color:var(--cinnabar);color:var(--cinnabar);}
+  #top{bottom:28px;opacity:0;pointer-events:none;}
+  #top.show{opacity:1;pointer-events:auto;}
+  #print{bottom:80px;}
+
+  /* 响应式 */
+  @media (max-width:820px){
+    .side-mark{display:none;}
+    .toc-grid{grid-template-columns:repeat(2,1fr);}
+    .point{padding:36px 26px 34px;}
+    .big-num{font-size:78px;right:16px;top:12px;}
+    .point h2{font-size:22px;}
+    .outro{padding:34px 26px;}
+    .hero{padding:78px 0 48px;}
+  }
+  @media (max-width:480px){
+    body{font-size:16px;}
+    .wrap{padding:0 18px;}
+    .point{padding:30px 20px 28px;}
+    blockquote{padding:18px 18px 16px;}
+    blockquote p{font-size:16.5px;}
+    .big-num{font-size:64px;opacity:.8;}
+    .conclusion{padding:18px 18px 16px;font-size:16px;}
+    .hero .lead{font-size:15.5px;line-height:2;}
+    .toc-grid a{font-size:13px;}
+    #print{display:none;}
+    #top{right:12px;bottom:14px;width:36px;height:36px;font-size:13px;}
+    #top.show{opacity:.72;}
+  }
+
+  /* 打印 */
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    #progress,#top,#print,.side-mark,.seal{display:none;}
+    .hero{padding:0 0 18pt;}
+    .point,.outro{
+      break-inside:avoid;
+      page-break-inside:avoid;
+      box-shadow:none;
+      background:#fff;
+      margin-bottom:14pt;
+    }
+    .toc{page-break-after:always;}
+    a{color:inherit;text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="side-mark">The 7 Habits　斯蒂芬·柯维</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="seal">七个习惯</div>
+    <h1>高效能人士的七个习惯</h1>
+    <p class="sub">十二个核心论点 · 现代读法</p>
+    <div class="rule"></div>
+    <p class="lead">
+      《高效能人士的七个习惯》（1989）不是技巧书，而是<strong>一套从个人到公众、再到持续提升的效能操作系统</strong>。
+      前三个习惯（主动积极、以终为始、要事第一）解决“你和自己”的关系；中间三个（双赢思维、知彼解己、统合综效）解决“你和他人”的关系；第七个（不断更新）保证整个系统不崩盘。<br><br>
+      下面十二个模块按原书框架提炼：一句论点、一段原书观点（通行中译本）、一组来自今天生活的论据、一句能直接用的结论。
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <div class="toc-title">目 录</div>
+        <div class="toc-grid">
+      <a href="#p01"><span>01</span>主动积极</a>
+      <a href="#p02"><span>02</span>以终为始</a>
+      <a href="#p03"><span>03</span>要事第一</a>
+      <a href="#p04"><span>04</span>双赢思维</a>
+      <a href="#p05"><span>05</span>知彼解己</a>
+      <a href="#p06"><span>06</span>统合综效</a>
+      <a href="#p07"><span>07</span>不断更新</a>
+      <a href="#p08"><span>08</span>由内而外</a>
+      <a href="#p09"><span>09</span>情感账户</a>
+      <a href="#p10"><span>10</span>P/PC平衡</a>
+      <a href="#p11"><span>11</span>关注影响圈</a>
+      <a href="#p12"><span>12</span>习惯三要素</a>
+    </div>
+  </nav>
+
+    <main>
+
+    <section class="point" id="p01">
+      <div class="big-num">01</div>
+      <div class="point-head">
+        <span class="idx">壹</span>
+        <h2>习惯一：主动积极</h2>
+      </div>
+      <div class="chapter">第一部分 · 个人领域的成功</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>你对外界刺激的反应方式，是可以选择的。</p>
+
+      <blockquote>
+        <p>“在刺激与回应之间，人有选择的自由。”（Between stimulus and response, man has the freedom to choose.）</p>
+        <cite>——《高效能人士的七个习惯》（Stephen Covey 著，通行中译本，下同）习惯一</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>被客户当面否定后，是立刻回怼，还是先记下对方的具体异议，24 小时后再回复——结果完全不同。</p>
+        <p><span class="dot">·</span>通勤堵车的烦躁是刺激，把这段时间换成听书或冥想，是回应。</p>
+        <p><span class="dot">·</span>“我不得不加班”换成“我选择加班，因为我要这个结果”，语言一变，心态就从受害者变负责人。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>你的回应方式，决定了你的自由度。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p02">
+      <div class="big-num">02</div>
+      <div class="point-head">
+        <span class="idx">贰</span>
+        <h2>习惯二：以终为始</h2>
+      </div>
+      <div class="chapter">第一部分 · 个人领域的成功</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>所有重要的事都经过两次创造：先在脑子里想清楚，再在现实里做出来。</p>
+
+      <blockquote>
+        <p>“任何事都经过两次创造。”（All things are created twice.）</p>
+        <cite>——《高效能人士的七个习惯》习惯二</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>装修前先想清楚每个房间的用途，比开工后改三次更省钱——人生也一样。</p>
+        <p><span class="dot">·</span>想象三年后的自己在哪个位置，倒推今年该学什么、该放弃什么，比随波逐流高效得多。</p>
+        <p><span class="dot">·</span>写下个人使命宣言：你想成为什么样的人、做什么样的事、守住什么原则——这是你所有重大选择的锚。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>没有终点的船，任何风都不是顺风。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p03">
+      <div class="big-num">03</div>
+      <div class="point-head">
+        <span class="idx">叁</span>
+        <h2>习惯三：要事第一</h2>
+      </div>
+      <div class="chapter">第一部分 · 个人领域的成功</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>不是没有时间，而是把重要的事排在了紧急的事后面。</p>
+
+      <blockquote>
+        <p>“把最重要的事放在第一位。”（Put first things first.）</p>
+        <cite>——《高效能人士的七个习惯》习惯三</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>时间管理四象限：重要又紧急、重要不紧急、紧急不重要、不重要不紧急——多数人把第二象限让给了第四象限。</p>
+        <p><span class="dot">·</span>每天开工先写三件最重要的事，再处理消息；一周后产出会明显高于先回消息再干活。</p>
+        <p><span class="dot">·</span>重要不紧急的事（学习、锻炼、关系维护）没人催你，但三年后差距全在这里。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>紧急是别人的时间表，重要才是你自己的。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p04">
+      <div class="big-num">04</div>
+      <div class="point-head">
+        <span class="idx">肆</span>
+        <h2>习惯四：双赢思维</h2>
+      </div>
+      <div class="chapter">第二部分 · 公众领域的成功</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>持久合作的前提，是让对方的利益也成立。</p>
+
+      <blockquote>
+        <p>“双赢思维：在互赖关系中寻求互惠互利。”（Think Win-Win.）</p>
+        <cite>——《高效能人士的七个习惯》习惯四</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>谈判里只想着“我要赢”，最后往往是双输：合作破裂，或对方阳奉阴违。</p>
+        <p><span class="dot">·</span>给供应商留出合理利润，换来的是优先排产和长期稳定——压到最低价的人，正在为下一次断供买单。</p>
+        <p><span class="dot">·</span>家庭分工也一样：全让一个人扛，早晚会在情绪和效率上一起还债。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>赢/输是单次博弈的解法，双赢是长期关系的前提。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p05">
+      <div class="big-num">05</div>
+      <div class="point-head">
+        <span class="idx">伍</span>
+        <h2>习惯五：知彼解己</h2>
+      </div>
+      <div class="chapter">第二部分 · 公众领域的成功</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>先听懂别人，再争取被听懂——顺序反了，沟通就是消耗。</p>
+
+      <blockquote>
+        <p>“先求理解别人，再求被人理解。”（Seek first to understand, then to be understood.）</p>
+        <cite>——《高效能人士的七个习惯》习惯五</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>给建议前，先复述对方的观点直到对方点头说“对”，你的建议才听得进去。</p>
+        <p><span class="dot">·</span>父母说“为你好”之前，孩子需要的是先被听见——同理，领导和下属也是。</p>
+        <p><span class="dot">·</span>听是生产力：很多会议超时，是因为发言的人都在等着自己说，而不是在听别人说。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>被听见，是所有说服的前提。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p06">
+      <div class="big-num">06</div>
+      <div class="point-head">
+        <span class="idx">陆</span>
+        <h2>习惯六：统合综效</h2>
+      </div>
+      <div class="chapter">第二部分 · 公众领域的成功</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>差异不是障碍，是产能。</p>
+
+      <blockquote>
+        <p>“统合综效：重视差异，整体大于部分之和。”（Synergize.）</p>
+        <cite>——《高效能人士的七个习惯》习惯六</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>开会时最刺耳的反对意见，往往包含你没看到的盲区——压制它，等于关掉了自己的雷达。</p>
+        <p><span class="dot">·</span>产品、技术、销售三方各执一词时，不要急着“统一口径”，先让差异充分表达，再收敛方案。</p>
+        <p><span class="dot">·</span>婚姻、合伙、团队，凡是长期关系，都是和“不一样”的人一起把事情做成。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>统一是结果，不是前提；差异才是起点。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p07">
+      <div class="big-num">07</div>
+      <div class="point-head">
+        <span class="idx">柒</span>
+        <h2>习惯七：不断更新</h2>
+      </div>
+      <div class="chapter">第三部分 · 持续提升</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>产能决定产出。不磨刀，砍柴会越来越慢。</p>
+
+      <blockquote>
+        <p>“不断更新：在身体、智力、情感、精神四个维度上持续投资。”（Sharpen the Saw.）</p>
+        <cite>——《高效能人士的七个习惯》习惯七</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>身体：连续熬夜一个月，之后三个月都在低效还债——产能支出不能透支。</p>
+        <p><span class="dot">·</span>智力：每年读十本深一点的书，比收藏一万条干货更管用。</p>
+        <p><span class="dot">·</span>情感：定期和重要的人一对一深聊，比事后补救关系便宜得多。</p>
+        <p><span class="dot">·</span>精神：每周留出一段不被打断的独处时间，是给自己“回充”的最低成本方式。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>产能是本金，产出是利息。</strong>本金不动，利息早晚见底。
+      </div>
+    </section>
+
+    <section class="point" id="p08">
+      <div class="big-num">08</div>
+      <div class="point-head">
+        <span class="idx">捌</span>
+        <h2>由内而外</h2>
+      </div>
+      <div class="chapter">导论 · 改变从自我开始</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>改变环境之前，先改变自己——顺序反了，努力会反弹。</p>
+
+      <blockquote>
+        <p>“由内而外地改变。”（Inside-out.）</p>
+        <cite>——《高效能人士的七个习惯》导论</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>想让孩子爱读书，先自己拿起书；想让团队高效，先自己守时——示范是最快的改变。</p>
+        <p><span class="dot">·</span>抱怨公司、伴侣、原生家庭之前，先问“我能控制的部分是什么”，把不可控的放下。</p>
+        <p><span class="dot">·</span>所有“外求”的改变（换工作、换伴侣、换城市），如果“内因”没变，结果常常重演。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>外求是现象，内求才是原因。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p09">
+      <div class="big-num">09</div>
+      <div class="point-head">
+        <span class="idx">玖</span>
+        <h2>情感账户</h2>
+      </div>
+      <div class="chapter">公众领域 · 关系</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>关系里，信任是存款，失信是取款——存多取少，余额见底就透支。</p>
+
+      <blockquote>
+        <p>“情感账户：存入的是理解、善意、守诺，取出的是误解、恶意、失信。”</p>
+        <cite>——《高效能人士的七个习惯》（情感账户）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>答应孩子的家长会没到场，是从账户里大额取款；周末一次全神贯注的陪伴，是定期存款。</p>
+        <p><span class="dot">·</span>职场上，准时交付一次是存款，临时变卦一次是取款——后者利息更高。</p>
+        <p><span class="dot">·</span>道歉、倾听、记住对方的重要日子，都是小额高频的存款。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>别等关系出事才补救。</strong>存款要趁余额还充足时做。
+      </div>
+    </section>
+
+    <section class="point" id="p10">
+      <div class="big-num">10</div>
+      <div class="point-head">
+        <span class="idx">拾</span>
+        <h2>P/PC 平衡</h2>
+      </div>
+      <div class="chapter">效能的定义</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>产出（P）和产能（PC）要平衡：只顾产出，产能会枯竭；只顾产能，产出会归零。</p>
+
+      <blockquote>
+        <p>“效能在于产出与产能的平衡。”（P/PC Balance.）</p>
+        <cite>——《高效能人士的七个习惯》（效能定义）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>杀鸡取卵式的团队：短期指标好看，三个月后骨干离职、客户流失。</p>
+        <p><span class="dot">·</span>只学习不输出（产能过剩），和只输出不学习（产能过剩），都是失衡。</p>
+        <p><span class="dot">·</span>健康同理：连续熬夜是拿产能换产出，体检报告是迟到的账单。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>金蛋重要，下蛋的鹅更重要。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p11">
+      <div class="big-num">11</div>
+      <div class="point-head">
+        <span class="idx">拾壹</span>
+        <h2>关注圈与影响圈</h2>
+      </div>
+      <div class="chapter">习惯一 · 扩展</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>你的精力，该放在你能影响的事上。</p>
+
+      <blockquote>
+        <p>“关注圈大于影响圈的人容易焦虑；把精力放在影响圈内，圈会扩大。”</p>
+        <cite>——《高效能人士的七个习惯》习惯一（影响圈）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>行业涨跌、别人评价、宏观政策——这些是关注圈；你的技能、态度、选择——才是影响圈。</p>
+        <p><span class="dot">·</span>每天刷两小时焦虑资讯，不如用这两小时打磨一件能拿得出手的事。</p>
+        <p><span class="dot">·</span>把“为什么没人帮我”换成“我现在能做什么”，影响圈就开始扩大。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>在关注圈里焦虑是负债，在影响圈里行动是资产。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p12">
+      <div class="big-num">12</div>
+      <div class="point-head">
+        <span class="idx">拾贰</span>
+        <h2>习惯是知识、技巧、意愿的交点</h2>
+      </div>
+      <div class="chapter">导论 · 习惯的定义</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>真正的习惯，不是重复，是三者同时具备。</p>
+
+      <blockquote>
+        <p>“习惯是知识、技巧与意愿的交织。”</p>
+        <cite>——《高效能人士的七个习惯》导论</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>知道要早睡（知识），但不知道怎么做（技巧），也没有动力（意愿），就永远停留在“知道”层面。</p>
+        <p><span class="dot">·</span>健身、写作、理财——任何改变，三者缺一，就只是一个愿望。</p>
+        <p><span class="dot">·</span>补意愿靠环境和动机，补技巧靠练习，补知识靠学习——对症下药才有效。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>“知道”和“做到”之间，隔着技巧和意愿两座桥。</strong>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="outro">
+    <h3>写在最后</h3>
+    <p>这本书最常被误读成“时间管理技巧合集”，其实柯维强调的是<strong>品格先于技巧</strong>：你不是靠方法成功，而是靠“你是谁”来驱动方法。</p>
+    <p>它和《原则》的区别在于视角：《原则》从组织决策切入，《七个习惯》从个人品格切入。一个讲规则，一个讲根基。共同点是都拒绝速成。</p>
+    <p>原书观点引用自通行中译本，个别条目为忠实意译并已在出处标注。这份整理是读书提纲，不替代原书。</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="fseal">品格 · 效能</div>
+  <div>本文所引为《高效能人士的七个习惯》（Stephen Covey 著，通行中译本）核心观点节选；现代解读为生活化类比。</div>
+  <div>内容仅供阅读参考。</div>
+</footer>
+
+<button id="print" class="fab" aria-label="打印或另存为 PDF" title="打印 / 存为 PDF">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9V3h12v6"></path>
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+    <rect x="6" y="14" width="12" height="7"></rect>
+  </svg>
+</button>
+<button id="top" class="fab" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var bar = document.getElementById('progress');
+  var topBtn = document.getElementById('top');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100) + '%';
+    if((h.scrollTop || document.body.scrollTop) > 600){
+      topBtn.classList.add('show');
+    } else {
+      topBtn.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  document.getElementById('print').addEventListener('click', function(){
+    window.print();
+  });
+})();
+</script>
+
+</body>
+</html>

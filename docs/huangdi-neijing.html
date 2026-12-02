@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《黄帝内经》十二个核心论点 · 现代读法</title>
+<style>
+  :root{
+    --paper:#F5F0E6;
+    --paper-2:#FCFAF5;
+    --ink:#1F1B16;
+    --ink-2:#433D35;
+    --ink-3:#7B7268;
+    --cinnabar:#A93B2C;
+    --cinnabar-soft:rgba(169,59,44,.06);
+    --bamboo:#4A6B56;
+    --bamboo-soft:rgba(74,107,86,.07);
+    --line:#E2D8C6;
+    --serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--paper);
+    color:var(--ink-2);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.95;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* 顶部阅读进度 */
+  #progress{
+    position:fixed;top:0;left:0;height:2px;width:0;
+    background:linear-gradient(90deg,var(--cinnabar),#C97A4B);
+    z-index:99;transition:width .12s linear;
+  }
+
+  /* 左侧竖排装饰 */
+  .side-mark{
+    position:fixed;left:34px;top:0;bottom:0;height:max-content;margin:auto 0;
+    writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;
+    font-family:var(--serif);font-size:12px;letter-spacing:.55em;
+    color:#BFB3A0;z-index:5;pointer-events:none;
+  }
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 26px;}
+
+  /* 封面 */
+  .hero{
+    position:relative;
+    padding:110px 0 66px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,122,75,.10), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(74,107,86,.05), transparent 70%);
+  }
+  .seal{
+    display:inline-block;
+    width:62px;height:62px;line-height:62px;
+    background:var(--cinnabar);color:#FCF7EE;
+    font-family:var(--serif);font-size:19px;letter-spacing:2px;
+    border-radius:3px;transform:rotate(-4deg);
+    box-shadow:0 3px 12px rgba(169,59,44,.22);
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(38px,7.4vw,64px);
+    font-weight:600;
+    letter-spacing:.16em;
+    color:var(--ink);
+    line-height:1.35;
+    text-indent:.16em;
+  }
+  .hero .sub{
+    margin-top:20px;
+    font-size:13px;
+    letter-spacing:.34em;
+    color:var(--ink-3);
+    text-indent:.34em;
+  }
+  .rule{
+    width:44px;height:1px;background:var(--cinnabar);
+    margin:34px auto;opacity:.55;
+  }
+  .hero .lead{
+    max-width:620px;margin:0 auto;
+    font-size:16.5px;line-height:2.1;color:var(--ink-2);
+    text-align:justify;text-justify:inter-ideograph;
+  }
+  .hero .lead strong{color:var(--cinnabar);font-weight:600;}
+
+  /* 目录 */
+  .toc{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:30px 0 34px;
+    margin-bottom:56px;
+  }
+  .toc-title{
+    font-family:var(--serif);
+    font-size:13px;letter-spacing:.3em;color:var(--ink-3);
+    margin-bottom:18px;text-indent:.3em;
+  }
+  .toc-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+  }
+  .toc-grid a{
+    display:block;
+    padding:10px 8px 10px 0;
+    font-size:14px;
+    color:var(--ink-2);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:.2s;
+  }
+  .toc-grid a span{
+    font-family:var(--serif);color:var(--cinnabar);
+    font-size:12px;margin-right:7px;opacity:.75;
+  }
+  .toc-grid a:hover{color:var(--cinnabar);}
+
+  /* 论点卡片 */
+  .point{
+    position:relative;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    padding:46px 44px 42px;
+    margin-bottom:26px;
+    overflow:hidden;
+  }
+  .point::before{
+    content:"";position:absolute;left:0;top:0;width:100%;height:2px;
+    background:linear-gradient(90deg,var(--cinnabar),rgba(169,59,44,.06));
+  }
+  .big-num{
+    position:absolute;right:26px;top:10px;
+    font-family:var(--serif);font-size:104px;line-height:1;
+    color:rgba(169,59,44,.055);
+    font-weight:700;pointer-events:none;user-select:none;
+  }
+  .point-head{
+    display:flex;align-items:baseline;gap:14px;
+    margin-bottom:6px;position:relative;z-index:1;
+  }
+  .idx{
+    font-family:var(--serif);
+    font-size:13px;letter-spacing:.14em;
+    color:var(--cinnabar);
+    border:1px solid rgba(169,59,44,.35);
+    padding:2px 9px;
+    flex-shrink:0;
+  }
+  .point h2{
+    font-family:var(--serif);
+    font-size:26px;font-weight:600;
+    letter-spacing:.06em;color:var(--ink);
+    line-height:1.5;
+  }
+  .chapter{
+    font-size:12px;letter-spacing:.16em;
+    color:var(--ink-3);
+    margin-bottom:26px;
+    padding-left:2px;
+  }
+
+  .tag{
+    display:inline-block;
+    font-size:11px;letter-spacing:.26em;
+    padding:1px 8px 1px 9px;
+    border-radius:2px;
+    margin-right:11px;
+    vertical-align:2px;
+    font-family:var(--sans);
+    white-space:nowrap;
+  }
+  .t-thesis{background:rgba(169,59,44,.10);color:var(--cinnabar);}
+  .t-source{background:rgba(31,27,22,.06);color:var(--ink-3);}
+  .t-evidence{background:rgba(74,107,86,.10);color:var(--bamboo);}
+  .t-concl{background:var(--bamboo);color:#F7F4EC;}
+
+  .thesis{
+    font-size:17px;line-height:2;color:var(--ink);
+    margin-bottom:26px;
+    text-align:justify;text-justify:inter-ideograph;
+  }
+
+  blockquote{
+    position:relative;
+    background:var(--cinnabar-soft);
+    border-left:2px solid var(--cinnabar);
+    padding:22px 26px 20px;
+    margin:0 0 28px;
+  }
+  blockquote p{
+    font-family:var(--serif);
+    font-size:17.5px;line-height:1.95;
+    color:var(--ink);
+    letter-spacing:.03em;
+  }
+  blockquote cite{
+    display:block;
+    margin-top:12px;
+    font-style:normal;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    color:var(--ink-3);
+    text-align:right;
+  }
+
+  .evidence{
+    margin-bottom:26px;
+  }
+  .evidence p{
+    margin-bottom:13px;
+    padding-left:2px;
+    text-align:justify;text-justify:inter-ideograph;
+  }
+  .evidence p:last-child{margin-bottom:0;}
+  .evidence strong{color:var(--ink);font-weight:600;}
+  .evidence .dot{
+    color:var(--cinnabar);font-weight:700;margin-right:2px;
+  }
+
+  .conclusion{
+    background:var(--bamboo-soft);
+    border-left:3px solid var(--bamboo);
+    padding:20px 24px 18px;
+    font-size:16.5px;
+    line-height:1.9;
+    color:var(--ink);
+  }
+  .conclusion strong{font-weight:600;}
+
+  /* 结尾 */
+  .outro{
+    margin-top:64px;
+    padding:46px 44px;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-top:2px solid var(--ink);
+  }
+  .outro h3{
+    font-family:var(--serif);
+    font-size:21px;font-weight:600;
+    letter-spacing:.1em;color:var(--ink);
+    margin-bottom:20px;
+  }
+  .outro p{margin-bottom:14px;}
+  .outro p:last-child{margin-bottom:0;}
+
+  footer{
+    padding:52px 0 72px;
+    text-align:center;
+    font-size:12.5px;
+    line-height:2.1;
+    color:var(--ink-3);
+    letter-spacing:.04em;
+  }
+  footer .fseal{
+    font-family:var(--serif);
+    color:var(--cinnabar);
+    letter-spacing:.3em;
+    font-size:12px;
+    margin-bottom:14px;opacity:.7;
+  }
+
+  /* 回到顶部 */
+  .fab{
+    position:fixed;right:24px;
+    width:42px;height:42px;
+    border:1px solid var(--line);
+    background:rgba(252,250,245,.92);
+    color:var(--ink-3);
+    font-size:15px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:.25s;
+    backdrop-filter:blur(4px);
+    z-index:20;
+  }
+  .fab:hover{border-color:var(--cinnabar);color:var(--cinnabar);}
+  #top{bottom:28px;opacity:0;pointer-events:none;}
+  #top.show{opacity:1;pointer-events:auto;}
+  #print{bottom:80px;}
+
+  /* 响应式 */
+  @media (max-width:820px){
+    .side-mark{display:none;}
+    .toc-grid{grid-template-columns:repeat(2,1fr);}
+    .point{padding:36px 26px 34px;}
+    .big-num{font-size:78px;right:16px;top:12px;}
+    .point h2{font-size:22px;}
+    .outro{padding:34px 26px;}
+    .hero{padding:78px 0 48px;}
+  }
+  @media (max-width:480px){
+    body{font-size:16px;}
+    .wrap{padding:0 18px;}
+    .point{padding:30px 20px 28px;}
+    blockquote{padding:18px 18px 16px;}
+    blockquote p{font-size:16.5px;}
+    .big-num{font-size:64px;opacity:.8;}
+    .conclusion{padding:18px 18px 16px;font-size:16px;}
+    .hero .lead{font-size:15.5px;line-height:2;}
+    .toc-grid a{font-size:13px;}
+  }
+
+  /* 打印 */
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    #progress,#top,#print,.side-mark,.seal{display:none;}
+    .hero{padding:0 0 18pt;}
+    .point,.outro{
+      break-inside:avoid;
+      page-break-inside:avoid;
+      box-shadow:none;
+      background:#fff;
+      margin-bottom:14pt;
+    }
+    .toc{page-break-after:always;}
+    a{color:inherit;text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="side-mark">黃帝內經　素問靈樞</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="seal">内经</div>
+    <h1>黄帝内经</h1>
+    <p class="sub">十二个核心论点 · 现代读法</p>
+    <div class="rule"></div>
+    <p class="lead">
+      《黄帝内经》不是一本“治病手册”，而是一套关于<strong>人如何与自然、与自己相处</strong>的系统模型。
+      成书两千余年，它反复在说同一件事：<strong>多数疾病不是突然发生的，而是日常一点点“过用”累积出来的。</strong><br><br>
+      下面十二个模块，每个都包含：一句论点、一段原文、一组来自今天生活的论据、一句可执行的结论。
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <div class="toc-title">目 录</div>
+    <div class="toc-grid">
+      <a href="#p01"><span>01</span>天人相应</a>
+      <a href="#p02"><span>02</span>阴阳平衡</a>
+      <a href="#p03"><span>03</span>治未病</a>
+      <a href="#p04"><span>04</span>正气存内</a>
+      <a href="#p05"><span>05</span>脾胃为本</a>
+      <a href="#p06"><span>06</span>食饮有节</a>
+      <a href="#p07"><span>07</span>恬淡虚无</a>
+      <a href="#p08"><span>08</span>四时养生</a>
+      <a href="#p09"><span>09</span>五劳所伤</a>
+      <a href="#p10"><span>10</span>生病起于过用</a>
+      <a href="#p11"><span>11</span>治病求本</a>
+      <a href="#p12"><span>12</span>三因制宜</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- 01 -->
+    <section class="point" id="p01">
+      <div class="big-num">01</div>
+      <div class="point-head">
+        <span class="idx">壹</span>
+        <h2>天人相应</h2>
+      </div>
+      <div class="chapter">素问 · 四气调神大论 ／ 灵枢 · 岁露论</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>人是自然的一部分，不是自然的对手。昼夜、四时、寒暑的变化，会直接写进你的内分泌、免疫和情绪里。</p>
+
+      <blockquote>
+        <p>「人与天地相参也，与日月相应也。」</p>
+        <cite>——《灵枢·岁露论》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>凌晨一点还在刷手机，屏幕蓝光抑制褪黑素分泌。你以为“只是晚睡”，其实是把生物钟往后拨了两小时——2017 年诺贝尔生理学或医学奖颁给的正是“昼夜节律的分子机制”，它证明：<strong>每个细胞都有自己的钟，这不是意志力问题。</strong></p>
+        <p><span class="dot">·</span>冬天暖气房 26℃、夏天冷气房 18℃，皮肤感受不到季节，但激素、免疫、情绪仍按季节运行。北半球冬季维生素 D 普遍不足，就是“人脱离自然”的账单。</p>
+        <p><span class="dot">·</span>频繁跨时区出差的人，代谢紊乱与情绪低落的发生率明显更高——这是“天人相应”最直白的现代版本。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>顺着节律活，不是玄学，是省力。</strong>该睡的时候睡，该吃的时候吃，比任何补品都便宜。
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="point" id="p02">
+      <div class="big-num">02</div>
+      <div class="point-head">
+        <span class="idx">贰</span>
+        <h2>阴阳平衡</h2>
+      </div>
+      <div class="chapter">素问 · 生气通天论 ／ 阴阳应象大论</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>健康不是把自己拉到“最强状态”，而是让消耗与修复互相对账。阴阳不是好坏，是一对互相制约的力量。</p>
+
+      <blockquote>
+        <p>「阴平阳秘，精神乃治；阴阳离决，精气乃绝。」</p>
+        <cite>——《素问·生气通天论》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>白天交感神经主导（心跳快、血压高、注意力集中），夜里副交感神经接管（消化、修复、免疫）。这就是“阳”与“阴”最接近的现代对应。</p>
+        <p><span class="dot">·</span>很多人白天靠咖啡硬撑——过度调动“阳”；夜里靠酒精助眠——压制“阴”的修复。结果是<strong>越累越睡不着，越睡不好越累</strong>，典型的恶性循环。</p>
+        <p><span class="dot">·</span>健身也一样：肌肉是在休息时才生长的。练是“阳”，恢复是“阴”，只练不休，练出一身伤。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>累了就睡，不是懒，是另一半程序在运行。</strong>健康是动态平衡，不是一次性充满电。
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="point" id="p03">
+      <div class="big-num">03</div>
+      <div class="point-head">
+        <span class="idx">叁</span>
+        <h2>治未病</h2>
+      </div>
+      <div class="chapter">素问 · 四气调神大论</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>最好的治疗，是让病根本没机会发生。高明的医生在病还没成形时就介入，而不是等病重了再抢救。</p>
+
+      <blockquote>
+        <p>「是故圣人不治已病治未病，不治已乱治未乱。」</p>
+        <cite>——《素问·四气调神大论》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>体检报告上写着“轻度脂肪肝”“血压偏高”“空腹血糖 6.3”，大多数人的处理方式是——<strong>塞进抽屉，明年再说</strong>。三年后，同一份报告变成“中度脂肪肝、高血压、糖尿病前期”。</p>
+        <p><span class="dot">·</span>疫苗是最典型的“治未病”：花几十块，省下的是几万块治疗费和不可逆的后遗症。</p>
+        <p><span class="dot">·</span>牙科更直观：洗牙两百，根管两千，种植两万。<strong>同一个问题，越晚处理越贵，而且不可逆。</strong></p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>在“还没病”的阶段花的钱和时间，回报率最高。</strong>别把体检当仪式，把它当预警系统。
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="point" id="p04">
+      <div class="big-num">04</div>
+      <div class="point-head">
+        <span class="idx">肆</span>
+        <h2>正气存内，邪不可干</h2>
+      </div>
+      <div class="chapter">素问 · 刺法论</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>免疫力是攒出来的，不是买来的。身体底子够硬，外邪就进不来；哪里被攻破，哪里本来就虚。</p>
+
+      <blockquote>
+        <p>「正气存内，邪不可干；邪之所凑，其气必虚。」</p>
+        <cite>——《素问·刺法论》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>同一间办公室，流感季有人中招有人没事。差别不在运气，在睡眠、营养、压力这些“正气”。</p>
+        <p><span class="dot">·</span>有研究追踪发现：<strong>每晚睡不足 6 小时的人，接触感冒病毒后发病风险，是睡 7 小时以上者的 4 倍多</strong>（Cohen 等，2015）。病毒没变强，是防线漏了。</p>
+        <p><span class="dot">·</span>连续加班两周后必感冒，几乎是打工人的共同体验——皮质醇长期偏高会抑制免疫细胞活性，这是“其气必虚”的生理版本。</p>
+        <p><span class="dot">·</span>反过来，任何“提高免疫力”的保健品，都补不上每天少睡两小时留下的窟窿。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>免疫力的原料是睡眠、蛋白质、运动和稳定的情绪——货架上买不到。</strong>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="point" id="p05">
+      <div class="big-num">05</div>
+      <div class="point-head">
+        <span class="idx">伍</span>
+        <h2>脾胃为后天之本</h2>
+      </div>
+      <div class="chapter">素问 · 灵兰秘典论 ／ 平人气象论</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>脾胃是身体的“粮仓兼加工厂”。吃进去的东西能不能变成气血，全看这道工序顺不顺。</p>
+
+      <blockquote>
+        <p>「脾胃者，仓廪之官，五味出焉。」</p>
+        <cite>——《素问·灵兰秘典论》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>早餐跳过、午餐外卖、晚餐报复性进食、夜里再来顿烧烤——这套流程运行三年，胃镜报告上大概率会写“慢性浅表性胃炎”。</p>
+        <p><span class="dot">·</span>节食减肥的人常有个困惑：吃得越来越少，体重却不掉，还怕冷、掉头发、月经紊乱。这是“脾胃虚”的现代版——<strong>身体判定你在闹饥荒，主动把代谢调低了。</strong></p>
+        <p><span class="dot">·</span>肠脑轴研究显示，肠道菌群参与情绪调节。长期高油高糖饮食会改变菌群结构，与焦虑、低落相关。“思伤脾”不只是个比喻。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>规律吃、吃够蛋白质、别空腹灌冰饮</strong>——这三件事做到，胜过一柜子健脾产品。
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="point" id="p06">
+      <div class="big-num">06</div>
+      <div class="point-head">
+        <span class="idx">陆</span>
+        <h2>食饮有节，起居有常</h2>
+      </div>
+      <div class="chapter">素问 · 上古天真论</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>最有效的养生，是最朴素的三件事：别暴食、别熬夜、别过劳。简单到没人信，却是证据最硬的三条。</p>
+
+      <blockquote>
+        <p>「食饮有节，起居有常，不妄作劳，故能形与神俱，而尽终其天年，度百岁乃去。」</p>
+        <cite>——《素问·上古天真论》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>膳食指南建议每天盐不超 5 克、油 25～30 克，而一份重油重盐的外卖，含盐量常常一顿就吃掉全天配额。</p>
+        <p><span class="dot">·</span>睡眠时长与全因死亡率呈“U 型”关系：长期少于 6 小时或多于 9 小时，风险都在上升。睡太少和睡太多，都不是好事。</p>
+        <p><span class="dot">·</span>各种“抗衰”“排毒”“轻断食”方案，剥掉包装，内核还是这三条。<strong>换个名字，卖的是同一件事。</strong></p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>养生没有捷径，只有基本功。</strong>把三件事做到 80 分，比把一件做到 100 分有用得多。
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="point" id="p07">
+      <div class="big-num">07</div>
+      <div class="point-head">
+        <span class="idx">柒</span>
+        <h2>恬淡虚无，精神内守</h2>
+      </div>
+      <div class="chapter">素问 · 上古天真论 ／ 阴阳应象大论</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>情绪是生理事件，不是“想开点”就能解决的。过度的怒、思、忧，会实打实地伤到具体系统。</p>
+
+      <blockquote>
+        <p>「恬淡虚无，真气从之，精神内守，病安从来。」<br>「怒伤肝，喜伤心，思伤脾，忧伤肺，恐伤肾。」</p>
+        <cite>——《素问·上古天真论》《素问·阴阳应象大论》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>长期焦虑的人，皮质醇常年偏高 → 腹部脂肪堆积、血压升高、免疫下降。这不是“心态问题”，是内分泌问题。</p>
+        <p><span class="dot">·</span>考试前拉肚子、面试前胃痛、吵完架吃不下饭——“思伤脾”“怒伤肝”在门诊里每天都能见到，医学上叫“功能性胃肠病”。</p>
+        <p><span class="dot">·</span>反过来，正念冥想、规律运动、充足睡眠能实实在在降低焦虑评分。说明<strong>情绪可以被训练，而不只是被劝。</strong></p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>别用“想开点”要求自己或别人。</strong>睡够、动够、少刷让你焦虑的信息流，才是真在调情绪。
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="point" id="p08">
+      <div class="big-num">08</div>
+      <div class="point-head">
+        <span class="idx">捌</span>
+        <h2>春夏养阳，秋冬养阴</h2>
+      </div>
+      <div class="chapter">素问 · 四气调神大论</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>养生方案要跟着季节换。春夏护住生发的阳气，秋冬养护收藏的阴精——没有一套方案能管一年。</p>
+
+      <blockquote>
+        <p>「春夏养阳，秋冬养阴。」</p>
+        <cite>——《素问·四气调神大论》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>夏天最伤“阳气”的事，恰恰是贪凉：空调直吹、冰饮不断、出汗后冲冷水澡。一个夏天过去，肩颈僵、腹泻、痛经全来了——中医叫“寒邪直中”，现代叫冷刺激引起的血管收缩与胃肠痉挛。</p>
+        <p><span class="dot">·</span>冬天最伤“阴”的事，是过度进补配熬夜：火锅、羊肉、酒、补品一起上，配上凌晨两点的手机，第二天口腔溃疡、咽痛、便秘——俗称“上火”。</p>
+        <p><span class="dot">·</span>季节性情绪障碍在冬季高发，与日照减少直接相关；而夏天昼长夜短，本来就该晚睡早起。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>夏天少吹点冷风，冬天少熬点夜</strong>——这就是最朴素、也最被低估的“顺时”。
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="point" id="p09">
+      <div class="big-num">09</div>
+      <div class="point-head">
+        <span class="idx">玖</span>
+        <h2>五劳所伤</h2>
+      </div>
+      <div class="chapter">素问 · 宣明五气</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>问题不在“看、卧、坐、立、行”本身，而在一个“久”字。任何姿势维持太久，都是消耗。</p>
+
+      <blockquote>
+        <p>「久视伤血，久卧伤气，久坐伤肉，久立伤骨，久行伤筋，是谓五劳所伤。」</p>
+        <cite>——《素问·宣明五气》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>从早九点坐到晚六点，微信步数 800——腰椎间盘突出门诊里，三十岁上下的患者越来越多。</p>
+        <p><span class="dot">·</span>一天盯屏幕十小时，眼睛干涩酸胀、看远处发虚——干眼症在年轻人中的检出率逐年上升，这就是“久视伤血”。</p>
+        <p><span class="dot">·</span>“久卧”同样伤人：长假躺七天，起床反而更累，肌肉量和心肺功能都在往下掉。</p>
+        <p><span class="dot">·</span>现代研究还发现：久坐的危害<strong>不能完全靠“下班去健身房”抵消</strong>，关键是打断久坐本身——每小时起身两分钟，比一次练一小时更有效。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>别追求“最健康的姿势”，追求“经常换姿势”。</strong>任何姿势超过一小时，都该动一动。
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="point" id="p10">
+      <div class="big-num">10</div>
+      <div class="point-head">
+        <span class="idx">拾</span>
+        <h2>生病起于过用</h2>
+      </div>
+      <div class="chapter">素问 · 经脉别论</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>四季都可能生病，根本原因常常是“用得过头”。剂量决定毒性，好习惯做过头也会变成伤害。</p>
+
+      <blockquote>
+        <p>「春秋冬夏，四时阴阳，生病起于过用，此为常也。」</p>
+        <cite>——《素问·经脉别论》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>运动过量：平时不练，周末突然打三小时球，第二天横纹肌溶解进急诊——这类病例每年都有。</p>
+        <p><span class="dot">·</span>节食过量：极低热量饮食几个月，掉的是肌肉和头发，反弹回来的是脂肪。</p>
+        <p><span class="dot">·</span>工作过量：连续高压加班后突发心梗、脑卒中的新闻，几乎每年都能看到几条。</p>
+        <p><span class="dot">·</span>连喝水都遵循这个规律：短时间内大量饮水会稀释血钠，引发低钠血症。<strong>“好东西”从来不是越多越好。</strong></p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>适量、渐进、留余地，比“拼命”更可持续。</strong>养生的反义词不是懒惰，是用力过猛。
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="point" id="p11">
+      <div class="big-num">11</div>
+      <div class="point-head">
+        <span class="idx">拾壹</span>
+        <h2>治病必求于本</h2>
+      </div>
+      <div class="chapter">素问 · 阴阳应象大论</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>治疗要找到根源，而不只是消除症状。急症先救急，缓症要治根——别把警报器关掉了，火还在烧。</p>
+
+      <blockquote>
+        <p>「治病必求于本。」<br>「急则治其标，缓则治其本。」</p>
+        <cite>——《素问·阴阳应象大论》《素问·标本病传论》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>反复头痛，止痛药越吃越多，却从没查过血压、颈椎和睡眠——警报器被关掉了，火还在烧。</p>
+        <p><span class="dot">·</span>长期咳嗽，止咳糖浆喝了三瓶，没想过可能是胃食管反流或过敏。</p>
+        <p><span class="dot">·</span>反复口腔溃疡，一直当“上火”喝凉茶，实际可能是维生素 B12 或铁缺乏。</p>
+        <p><span class="dot">·</span>当然，这不等于“什么都别管症状先查因”——急救时先保命，正是“急则治其标”。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>症状是信号，不是敌人。</strong>反复出现的同一个症状，值得花一次钱查清楚，而不是花十次钱压下去。
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="point" id="p12">
+      <div class="big-num">12</div>
+      <div class="point-head">
+        <span class="idx">拾贰</span>
+        <h2>三因制宜</h2>
+      </div>
+      <div class="chapter">素问 · 五常政大论</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>没有普适方案，只有适配方案。同样的病，地域不同、体质不同、季节不同，治法就不该一样。</p>
+
+      <blockquote>
+        <p>「西北之气，散而寒之；东南之气，收而温之，所谓同病异治也。」</p>
+        <cite>——《素问·五常政大论》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>同一个减肥食谱，有人一个月瘦五斤，有人一斤不掉还便秘——肠道菌群、胰岛素敏感性、基因都不同。</p>
+        <p><span class="dot">·</span>同一种药，有人吃了犯困，有人吃了失眠——药物代谢酶存在个体差异，这是“因人制宜”的药理学证据。</p>
+        <p><span class="dot">·</span>南方人到北方：皮肤干裂、流鼻血；北方人到南方：湿疹、关节不适。“水土不服”不是矫情，是有生理基础的。</p>
+        <p><span class="dot">·</span>这也是“精准医疗”的古老版本：<strong>先分清你是谁，再谈怎么调。</strong></p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>别照抄别人的方案。</strong>别人的“有效”，可能是你的“无效”，甚至“有害”。
+      </div>
+    </section>
+
+  </main>
+
+  <div class="outro">
+    <h3>写在最后</h3>
+    <p>《黄帝内经》真正的价值，不在于“预测未来”，而在于它提供了一个<strong>看身体的框架</strong>：把人看成与自然同步、内部互相关联、以平衡为目标的系统，而不是一堆等待修理的零件。</p>
+    <p>两千年过去，解剖学、生理学、分子生物学都换了模样，但这个框架依然好用——因为它问的问题没变：<strong>你怎么吃、怎么睡、怎么动、怎么处理情绪。</strong></p>
+    <p>原文是古人的观察，解读是现代人的翻译。它不能替代诊断，但可以帮你少走一些弯路。</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="fseal">素 问 · 灵 枢</div>
+  <div>本文所引原文为节选，出处标注以通行本为准；现代解读部分参考生理学与流行病学常识。</div>
+  <div>内容为健康科普，不构成诊疗建议，身体不适请就医。</div>
+</footer>
+
+<button id="print" class="fab" aria-label="打印或另存为 PDF" title="打印 / 存为 PDF">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9V3h12v6"></path>
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+    <rect x="6" y="14" width="12" height="7"></rect>
+  </svg>
+</button>
+<button id="top" class="fab" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var bar = document.getElementById('progress');
+  var topBtn = document.getElementById('top');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100) + '%';
+    if((h.scrollTop || document.body.scrollTop) > 600){
+      topBtn.classList.add('show');
+    } else {
+      topBtn.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  document.getElementById('print').addEventListener('click', function(){
+    window.print();
+  });
+})();
+</script>
+
+</body>
+</html>

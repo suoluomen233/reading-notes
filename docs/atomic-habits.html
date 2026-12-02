@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《原子习惯》十二个核心论点 · 现代读法</title>
+<style>
+  :root{
+    --paper:#F5F0E6;
+    --paper-2:#FCFAF5;
+    --ink:#1F1B16;
+    --ink-2:#433D35;
+    --ink-3:#7B7268;
+    --cinnabar:#A93B2C;
+    --cinnabar-soft:rgba(169,59,44,.06);
+    --bamboo:#4A6B56;
+    --bamboo-soft:rgba(74,107,86,.07);
+    --line:#E2D8C6;
+    --serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--paper);
+    color:var(--ink-2);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.95;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* 顶部阅读进度 */
+  #progress{
+    position:fixed;top:0;left:0;height:2px;width:0;
+    background:linear-gradient(90deg,var(--cinnabar),#C97A4B);
+    z-index:99;transition:width .12s linear;
+  }
+
+  /* 左侧竖排装饰 */
+  .side-mark{
+    position:fixed;left:34px;top:0;bottom:0;height:max-content;margin:auto 0;
+    writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;
+    font-family:var(--serif);font-size:12px;letter-spacing:.55em;
+    color:#BFB3A0;z-index:5;pointer-events:none;
+  }
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 26px;}
+
+  /* 封面 */
+  .hero{
+    position:relative;
+    padding:110px 0 66px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,122,75,.10), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(74,107,86,.05), transparent 70%);
+  }
+  .seal{
+    display:inline-block;
+    width:62px;height:62px;line-height:62px;
+    background:var(--cinnabar);color:#FCF7EE;
+    font-family:var(--serif);font-size:19px;letter-spacing:2px;
+    border-radius:3px;transform:rotate(-4deg);
+    box-shadow:0 3px 12px rgba(169,59,44,.22);
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(38px,7.4vw,64px);
+    font-weight:600;
+    letter-spacing:.16em;
+    color:var(--ink);
+    line-height:1.35;
+    text-indent:.16em;
+  }
+  .hero .sub{
+    margin-top:20px;
+    font-size:13px;
+    letter-spacing:.34em;
+    color:var(--ink-3);
+    text-indent:.34em;
+  }
+  .rule{
+    width:44px;height:1px;background:var(--cinnabar);
+    margin:34px auto;opacity:.55;
+  }
+  .hero .lead{
+    max-width:620px;margin:0 auto;
+    font-size:16.5px;line-height:2.1;color:var(--ink-2);
+    text-align:justify;text-justify:inter-ideograph;
+  }
+  .hero .lead strong{color:var(--cinnabar);font-weight:600;}
+
+  /* 目录 */
+  .toc{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:30px 0 34px;
+    margin-bottom:56px;
+  }
+  .toc-title{
+    font-family:var(--serif);
+    font-size:13px;letter-spacing:.3em;color:var(--ink-3);
+    margin-bottom:18px;text-indent:.3em;
+  }
+  .toc-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+  }
+  .toc-grid a{
+    display:block;
+    padding:10px 8px 10px 0;
+    font-size:14px;
+    color:var(--ink-2);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:.2s;
+  }
+  .toc-grid a span{
+    font-family:var(--serif);color:var(--cinnabar);
+    font-size:12px;margin-right:7px;opacity:.75;
+  }
+  .toc-grid a:hover{color:var(--cinnabar);}
+
+  /* 论点卡片 */
+  .point{
+    position:relative;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    padding:46px 44px 42px;
+    margin-bottom:26px;
+    overflow:hidden;
+  }
+  .point::before{
+    content:"";position:absolute;left:0;top:0;width:100%;height:2px;
+    background:linear-gradient(90deg,var(--cinnabar),rgba(169,59,44,.06));
+  }
+  .big-num{
+    position:absolute;right:26px;top:10px;
+    font-family:var(--serif);font-size:104px;line-height:1;
+    color:rgba(169,59,44,.055);
+    font-weight:700;pointer-events:none;user-select:none;
+  }
+  .point-head{
+    display:flex;align-items:baseline;gap:14px;
+    margin-bottom:6px;position:relative;z-index:1;
+  }
+  .idx{
+    font-family:var(--serif);
+    font-size:13px;letter-spacing:.14em;
+    color:var(--cinnabar);
+    border:1px solid rgba(169,59,44,.35);
+    padding:2px 9px;
+    flex-shrink:0;
+  }
+  .point h2{
+    font-family:var(--serif);
+    font-size:26px;font-weight:600;
+    letter-spacing:.06em;color:var(--ink);
+    line-height:1.5;
+  }
+  .chapter{
+    font-size:12px;letter-spacing:.16em;
+    color:var(--ink-3);
+    margin-bottom:26px;
+    padding-left:2px;
+  }
+
+  .tag{
+    display:inline-block;
+    font-size:11px;letter-spacing:.26em;
+    padding:1px 8px 1px 9px;
+    border-radius:2px;
+    margin-right:11px;
+    vertical-align:2px;
+    font-family:var(--sans);
+    white-space:nowrap;
+  }
+  .t-thesis{background:rgba(169,59,44,.10);color:var(--cinnabar);}
+  .t-source{background:rgba(31,27,22,.06);color:var(--ink-3);}
+  .t-evidence{background:rgba(74,107,86,.10);color:var(--bamboo);}
+  .t-concl{background:var(--bamboo);color:#F7F4EC;}
+
+  .thesis{
+    font-size:17px;line-height:2;color:var(--ink);
+    margin-bottom:26px;
+    text-align:justify;text-justify:inter-ideograph;
+  }
+
+  blockquote{
+    position:relative;
+    background:var(--cinnabar-soft);
+    border-left:2px solid var(--cinnabar);
+    padding:22px 26px 20px;
+    margin:0 0 28px;
+  }
+  blockquote p{
+    font-family:var(--serif);
+    font-size:17.5px;line-height:1.95;
+    color:var(--ink);
+    letter-spacing:.03em;
+  }
+  blockquote cite{
+    display:block;
+    margin-top:12px;
+    font-style:normal;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    color:var(--ink-3);
+    text-align:right;
+  }
+
+  .evidence{
+    margin-bottom:26px;
+  }
+  .evidence p{
+    margin-bottom:13px;
+    padding-left:2px;
+    text-align:justify;text-justify:inter-ideograph;
+  }
+  .evidence p:last-child{margin-bottom:0;}
+  .evidence strong{color:var(--ink);font-weight:600;}
+  .evidence .dot{
+    color:var(--cinnabar);font-weight:700;margin-right:2px;
+  }
+
+  .conclusion{
+    background:var(--bamboo-soft);
+    border-left:3px solid var(--bamboo);
+    padding:20px 24px 18px;
+    font-size:16.5px;
+    line-height:1.9;
+    color:var(--ink);
+  }
+  .conclusion strong{font-weight:600;}
+
+  /* 结尾 */
+  .outro{
+    margin-top:64px;
+    padding:46px 44px;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-top:2px solid var(--ink);
+  }
+  .outro h3{
+    font-family:var(--serif);
+    font-size:21px;font-weight:600;
+    letter-spacing:.1em;color:var(--ink);
+    margin-bottom:20px;
+  }
+  .outro p{margin-bottom:14px;}
+  .outro p:last-child{margin-bottom:0;}
+
+  footer{
+    padding:52px 0 72px;
+    text-align:center;
+    font-size:12.5px;
+    line-height:2.1;
+    color:var(--ink-3);
+    letter-spacing:.04em;
+  }
+  footer .fseal{
+    font-family:var(--serif);
+    color:var(--cinnabar);
+    letter-spacing:.3em;
+    font-size:12px;
+    margin-bottom:14px;opacity:.7;
+  }
+
+  /* 回到顶部 */
+  .fab{
+    position:fixed;right:24px;
+    width:42px;height:42px;
+    border:1px solid var(--line);
+    background:rgba(252,250,245,.92);
+    color:var(--ink-3);
+    font-size:15px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:.25s;
+    backdrop-filter:blur(4px);
+    z-index:20;
+  }
+  .fab:hover{border-color:var(--cinnabar);color:var(--cinnabar);}
+  #top{bottom:28px;opacity:0;pointer-events:none;}
+  #top.show{opacity:1;pointer-events:auto;}
+  #print{bottom:80px;}
+
+  /* 响应式 */
+  @media (max-width:820px){
+    .side-mark{display:none;}
+    .toc-grid{grid-template-columns:repeat(2,1fr);}
+    .point{padding:36px 26px 34px;}
+    .big-num{font-size:78px;right:16px;top:12px;}
+    .point h2{font-size:22px;}
+    .outro{padding:34px 26px;}
+    .hero{padding:78px 0 48px;}
+  }
+  @media (max-width:480px){
+    body{font-size:16px;}
+    .wrap{padding:0 18px;}
+    .point{padding:30px 20px 28px;}
+    blockquote{padding:18px 18px 16px;}
+    blockquote p{font-size:16.5px;}
+    .big-num{font-size:64px;opacity:.8;}
+    .conclusion{padding:18px 18px 16px;font-size:16px;}
+    .hero .lead{font-size:15.5px;line-height:2;}
+    .toc-grid a{font-size:13px;}
+    #print{display:none;}
+    #top{right:12px;bottom:14px;width:36px;height:36px;font-size:13px;}
+    #top.show{opacity:.72;}
+  }
+
+  /* 打印 */
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    #progress,#top,#print,.side-mark,.seal{display:none;}
+    .hero{padding:0 0 18pt;}
+    .point,.outro{
+      break-inside:avoid;
+      page-break-inside:avoid;
+      box-shadow:none;
+      background:#fff;
+      margin-bottom:14pt;
+    }
+    .toc{page-break-after:always;}
+    a{color:inherit;text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="side-mark">Atomic Habits　詹姆斯·克利尔</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="seal">习惯</div>
+    <h1>原子习惯</h1>
+    <p class="sub">十二个核心论点 · 现代读法</p>
+    <div class="rule"></div>
+    <p class="lead">
+      《原子习惯》（Atomic Habits，2018）讲的是一件事：<strong>微小习惯如何通过复利、身份和系统，改变一个人的长期轨迹</strong>。
+      全书骨架是“四定律”——让它显而易见、有吸引力、简便易行、令人满足；加上三个支柱：身份认同、环境设计、两分钟规则。<br><br>
+      下面十二个模块按原书的知识框架提炼：一句论点、一段原书观点（通行中译本）、一组来自今天生活的论据、一句能直接用的结论。
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <div class="toc-title">目 录</div>
+        <div class="toc-grid">
+      <a href="#p01"><span>01</span>每天进步1%</a>
+      <a href="#p02"><span>02</span>身份认同</a>
+      <a href="#p03"><span>03</span>系统优于目标</a>
+      <a href="#p04"><span>04</span>显而易见</a>
+      <a href="#p05"><span>05</span>有吸引力</a>
+      <a href="#p06"><span>06</span>简便易行</a>
+      <a href="#p07"><span>07</span>令人满足</a>
+      <a href="#p08"><span>08</span>两分钟规则</a>
+      <a href="#p09"><span>09</span>习惯叠加</a>
+      <a href="#p10"><span>10</span>永不错过两次</a>
+      <a href="#p11"><span>11</span>环境设计</a>
+      <a href="#p12"><span>12</span>反向四定律</a>
+    </div>
+  </nav>
+
+    <main>
+
+    <section class="point" id="p01">
+      <div class="big-num">01</div>
+      <div class="point-head">
+        <span class="idx">壹</span>
+        <h2>每天进步1%</h2>
+      </div>
+      <div class="chapter">第一章 · 微习惯的惊人力量</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>习惯的效果是复利：短期看不见，长期拉开天壤之别。</p>
+
+      <blockquote>
+        <p>“每天进步1%，一年后你会强大37倍；每天退步1%，一年后你会趋近于零。”</p>
+        <cite>——《原子习惯》第一章（通行中译本，下同）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>每天读二十页书的人，一年是二十多本；每天多刷一小时短视频的人，一年也“读”了三百多小时——只是没有沉淀。</p>
+        <p><span class="dot">·</span>体重、存款、英语词汇量，没有一个是在某一天突然拉开差距的。</p>
+        <p><span class="dot">·</span>复利的反直觉在于：曲线在很长一段时间里几乎是平的，多数人死在“平”的那一段。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span>别在第三天问“怎么还没效果”。<strong>复利的账单，总是最后才寄到。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p02">
+      <div class="big-num">02</div>
+      <div class="point-head">
+        <span class="idx">贰</span>
+        <h2>身份认同优先</h2>
+      </div>
+      <div class="chapter">第二章 · 你的习惯如何塑造你的身份</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>持久的改变从“我是谁”开始，不是从“我要什么结果”开始。</p>
+
+      <blockquote>
+        <p>“你采取的每一个行动，都是为你想成为的那种人投出的一票。”</p>
+        <cite>——《原子习惯》第二章</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>说“我在戒烟”的人还在与烟搏斗；说“我不抽烟”的人已经换了身份——拒绝只需要一次。</p>
+        <p><span class="dot">·</span>目标“减重五公斤”达成后极易反弹；身份“我是运动的人”不需要终点。</p>
+        <p><span class="dot">·</span>职场里“把活干完”和“我是解决问题的人”，几年后是两条完全不同的职业曲线。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span>别问“我要坚持多久”，问“我想成为谁”。<strong>行为是身份的投票。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p03">
+      <div class="big-num">03</div>
+      <div class="point-head">
+        <span class="idx">叁</span>
+        <h2>系统优于目标</h2>
+      </div>
+      <div class="chapter">第一章 · 忘记目标，专注系统</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>目标定方向，系统定输赢。赢家和输家常常拥有相同的目标。</p>
+
+      <blockquote>
+        <p>“你不会上升到目标的高度，只会跌落到系统的水平。”</p>
+        <cite>——《原子习惯》第一章</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>每个考研的人目标都是“上岸”，分出胜负的是每天的学习流程，不是决心大小。</p>
+        <p><span class="dot">·</span>两家公司都喊“今年翻倍”，结果取决于流程、工具、例会这些“无聊的东西”。</p>
+        <p><span class="dot">·</span>盯着体重秤的人容易崩溃；只管“今天做了什么饭、走了多少步”的人，体重自己会动。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span>把盯目标的眼睛收回来盯系统。<strong>结果是系统的副产品。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p04">
+      <div class="big-num">04</div>
+      <div class="point-head">
+        <span class="idx">肆</span>
+        <h2>第一定律：让它显而易见</h2>
+      </div>
+      <div class="chapter">第五章 ／ 第七章</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>提示越明显，行为越容易发生。环境比闹钟可靠。</p>
+
+      <blockquote>
+        <p>“习惯改变的第一定律：让它显而易见。”（Make it obvious.）</p>
+        <cite>——《原子习惯》第一定律</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>想晨跑，前一晚把跑鞋放在床边；想少刷手机，把 App 从首屏移除。</p>
+        <p><span class="dot">·</span>水果放餐桌的人吃得多，零食收进柜子的人吃得少——意志力几乎没参与。</p>
+        <p><span class="dot">·</span>办公桌上放一杯水，一天的饮水量就悄悄达标。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span>想做的事放到眼前，不想做的事移出视线。<strong>设计提示，而不是考验记性。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p05">
+      <div class="big-num">05</div>
+      <div class="point-head">
+        <span class="idx">伍</span>
+        <h2>第二定律：让它有吸引力</h2>
+      </div>
+      <div class="chapter">第八章 ／ 第十章</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>把“需要做的事”和“想做的事”绑在一起，让大脑帮你而不是跟你作对。</p>
+
+      <blockquote>
+        <p>“习惯改变的第二定律：让它有吸引力。”（Make it attractive.）</p>
+        <cite>——《原子习惯》第二定律（诱惑绑定）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>只在跑步机上才能听最爱的播客，去健身房突然变成了期待。</p>
+        <p><span class="dot">·</span>把枯燥的报表时间固定在最喜欢的咖啡馆，大脑开始把两件事划等号。</p>
+        <p><span class="dot">·</span>学习打卡群里同伴的进度，比“自律”更能把人拽回书桌——加入把你想养成的习惯当作常态的群体。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span>别硬扛枯燥，给它嫁接一点期待。<strong>这就是“诱惑绑定”。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p06">
+      <div class="big-num">06</div>
+      <div class="point-head">
+        <span class="idx">陆</span>
+        <h2>第三定律：让它简便易行</h2>
+      </div>
+      <div class="chapter">第十一章 ／ 第十三章</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>启动成本决定一切。把阻力降到“不可能失败”的级别。</p>
+
+      <blockquote>
+        <p>“习惯改变的第三定律：让它简便易行。”（Make it easy.）</p>
+        <cite>——《原子习惯》第三定律</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>“每天读书”会失败，“每天读两页”几乎不会失败——而一旦翻开，很少有人真的只读两页。</p>
+        <p><span class="dot">·</span>吉他收在柜子里的人一年弹三次，放在沙发旁的人不知不觉就会了。</p>
+        <p><span class="dot">·</span>外卖比做饭快，所以外卖赢了；想赢回来，就得让做饭的步骤比点外卖还少。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span>别高估动力，低估摩擦。<strong>省力是习惯唯一的通用货币。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p07">
+      <div class="big-num">07</div>
+      <div class="point-head">
+        <span class="idx">柒</span>
+        <h2>第四定律：让它令人满足</h2>
+      </div>
+      <div class="chapter">第十五章 ／ 第十六章</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>大脑只重复有即时回报的行为。给长期习惯装一个即时奖励。</p>
+
+      <blockquote>
+        <p>“习惯改变的第四定律：让它令人满足。”（Make it satisfying.）</p>
+        <cite>——《原子习惯》第四定律（习惯追踪）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>存钱难，是因为回报在二十年后；记账 App 里“本月已存”的进度条，是给大脑的即时糖。</p>
+        <p><span class="dot">·</span>打卡日历上连成串的对勾，让“不想断掉”本身成了动力。</p>
+        <p><span class="dot">·</span>健身房的镜子和体测数据，本质都是把遥远的好处提前摆到眼前。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span>长期习惯活不下去，是因为短期没有反馈。<strong>把未来的好处贴现到今天。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p08">
+      <div class="big-num">08</div>
+      <div class="point-head">
+        <span class="idx">捌</span>
+        <h2>两分钟规则</h2>
+      </div>
+      <div class="chapter">第十三章 · 怎样让好习惯小到不可思议</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>新习惯的第一天，规模必须小到荒谬——因为“先出现”比“做得好”重要。</p>
+
+      <blockquote>
+        <p>“当你开始培养一个新习惯时，它所用的时间不应超过两分钟。”</p>
+        <cite>——《原子习惯》第十三章（两分钟规则）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>“每晚阅读”降级为“每晚读一页”，“做瑜伽”降级为“铺开瑜伽垫”。</p>
+        <p><span class="dot">·</span>健身房最难的是出门，不是训练——把习惯压缩到“换好运动鞋”，后面会自动发生。</p>
+        <p><span class="dot">·</span>写作卡壳时只要求自己写一段烂开头，往往写着写着就顺了。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>先标准化，再优化。</strong>一个天天做的小动作，胜过偶尔做的大动作。
+      </div>
+    </section>
+
+    <section class="point" id="p09">
+      <div class="big-num">09</div>
+      <div class="point-head">
+        <span class="idx">玖</span>
+        <h2>习惯叠加</h2>
+      </div>
+      <div class="chapter">第五章 · 培养新习惯的最佳方式</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>别凭空造习惯，把它挂在你已有的行为后面。</p>
+
+      <blockquote>
+        <p>“习惯叠加公式：在〔当前习惯〕之后，我会〔新习惯〕。”</p>
+        <cite>——《原子习惯》第五章（习惯叠加）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>“刷完牙之后，我做两个俯卧撑”——旧习惯是现成的触发器，比定闹钟可靠。</p>
+        <p><span class="dot">·</span>“倒好早晨第一杯水之后，我写下今天最重要的一件事”，一年后就是三百多个清晰的早晨。</p>
+        <p><span class="dot">·</span>通勤地铁是现成的“阅读触发器”，因为通勤本身雷打不动。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>给新习惯找一个旧锚点。</strong>链条一旦挂上，每一天都在自动续费。
+      </div>
+    </section>
+
+    <section class="point" id="p10">
+      <div class="big-num">10</div>
+      <div class="point-head">
+        <span class="idx">拾</span>
+        <h2>永不错过两次</h2>
+      </div>
+      <div class="chapter">第十六章 · 如何在忙碌中坚持好习惯</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>中断一次是意外，中断两次是新习惯的开始。</p>
+
+      <blockquote>
+        <p>“永远不要错过两次。错过一次是意外，错过两次是一种新习惯的开始。”</p>
+        <cite>——《原子习惯》第十六章</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>健身断一天没关系，断一周就是重来——规则是：漏掉的当天不补偿，第二天必做。</p>
+        <p><span class="dot">·</span>完美主义是习惯的头号杀手：“反正这周已经废了”比懒惰更致命。</p>
+        <p><span class="dot">·</span>快速回到正轨的能力，比从不出错更能预测长期结果。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>允许自己跌倒，不允许自己躺平。</strong>补救的速度决定了习惯的下限。
+      </div>
+    </section>
+
+    <section class="point" id="p11">
+      <div class="big-num">11</div>
+      <div class="point-head">
+        <span class="idx">拾壹</span>
+        <h2>环境大于意志力</h2>
+      </div>
+      <div class="chapter">第十二章 · 环境是看不见的手</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>自律的名声属于那些很少需要自律的人——他们提前改造了环境。</p>
+
+      <blockquote>
+        <p>“自律只是短期策略；长期来看，你需要的是环境设计。”“环境是塑造人类行为的无形之手。”</p>
+        <cite>——《原子习惯》第六、十二章（意译）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>家里不放零食的人，不需要在深夜战胜诱惑；把手机放另一个房间的人，自然睡得早。</p>
+        <p><span class="dot">·</span>开放式办公室里一副降噪耳机，比“努力专注”有效十倍。</p>
+        <p><span class="dot">·</span>和早起的人合租，作息会慢慢被环境校准——圈子是最慢也最强的环境变量。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>别在诱惑旁边测试意志力。</strong>把战场移到对你有利的地方，仗就赢了一半。
+      </div>
+    </section>
+
+    <section class="point" id="p12">
+      <div class="big-num">12</div>
+      <div class="point-head">
+        <span class="idx">拾贰</span>
+        <h2>反向四定律</h2>
+      </div>
+      <div class="chapter">第十七章 · 如何戒掉坏习惯</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>戒坏习惯不用意志力对抗，把四条定律反过来用。</p>
+
+      <blockquote>
+        <p>“破除坏习惯：让它脱离视线，让它缺乏吸引力，让它难以执行，让它令人不满。”</p>
+        <cite>——《原子习惯》第十七章（反向定律）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>卸载短视频、退出登录、开启使用时限——每一步都是给坏习惯加摩擦。</p>
+        <p><span class="dot">·</span>把熬夜的代价写下来贴在床头：第二天上午的低效，就是它的“即时惩罚”。</p>
+        <p><span class="dot">·</span>找一个“问责伙伴”，违约成本从“自己知道”变成“别人也知道”。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>好习惯铺路，坏习惯设障。</strong>同一套力学，方向相反。
+      </div>
+    </section>
+
+  </main>
+
+  <div class="outro">
+    <h3>写在最后</h3>
+    <p>这本书最反常识的一句话是：<strong>你不是缺自律，你是缺设计。</strong>大多数人把改变寄托在“更强的意志力”上，而作者证明的是另一条路——把行为交给环境、提示和身份，让习惯自己运转。</p>
+    <p>它和《道德经》“为学日益，为道日损”讲的是同一种力学：一个用实验证明，一个用直觉表达。建立好习惯用四定律铺路，戒除坏习惯把四定律反过来设障。</p>
+    <p>原书观点引用自通行中译本，个别条目为忠实意译并已在出处标注。这份整理是读书提纲，不替代原书。</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="fseal">四定律 · 复利</div>
+  <div>本文所引为《原子习惯》（James Clear 著，通行中译本）核心观点节选；现代解读为生活化类比。</div>
+  <div>内容仅供阅读参考。</div>
+</footer>
+
+<button id="print" class="fab" aria-label="打印或另存为 PDF" title="打印 / 存为 PDF">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9V3h12v6"></path>
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+    <rect x="6" y="14" width="12" height="7"></rect>
+  </svg>
+</button>
+<button id="top" class="fab" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var bar = document.getElementById('progress');
+  var topBtn = document.getElementById('top');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100) + '%';
+    if((h.scrollTop || document.body.scrollTop) > 600){
+      topBtn.classList.add('show');
+    } else {
+      topBtn.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  document.getElementById('print').addEventListener('click', function(){
+    window.print();
+  });
+})();
+</script>
+
+</body>
+</html>

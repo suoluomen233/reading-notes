@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《易经》十二个核心论点 · 现代读法</title>
+<style>
+  :root{
+    --paper:#F5F0E6;
+    --paper-2:#FCFAF5;
+    --ink:#1F1B16;
+    --ink-2:#433D35;
+    --ink-3:#7B7268;
+    --cinnabar:#A93B2C;
+    --cinnabar-soft:rgba(169,59,44,.06);
+    --bamboo:#4A6B56;
+    --bamboo-soft:rgba(74,107,86,.07);
+    --line:#E2D8C6;
+    --serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--paper);
+    color:var(--ink-2);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.95;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* 顶部阅读进度 */
+  #progress{
+    position:fixed;top:0;left:0;height:2px;width:0;
+    background:linear-gradient(90deg,var(--cinnabar),#C97A4B);
+    z-index:99;transition:width .12s linear;
+  }
+
+  /* 左侧竖排装饰 */
+  .side-mark{
+    position:fixed;left:34px;top:0;bottom:0;height:max-content;margin:auto 0;
+    writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;
+    font-family:var(--serif);font-size:12px;letter-spacing:.55em;
+    color:#BFB3A0;z-index:5;pointer-events:none;
+  }
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 26px;}
+
+  /* 封面 */
+  .hero{
+    position:relative;
+    padding:110px 0 66px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,122,75,.10), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(74,107,86,.05), transparent 70%);
+  }
+  .seal{
+    display:inline-block;
+    width:62px;height:62px;line-height:62px;
+    background:var(--cinnabar);color:#FCF7EE;
+    font-family:var(--serif);font-size:19px;letter-spacing:2px;
+    border-radius:3px;transform:rotate(-4deg);
+    box-shadow:0 3px 12px rgba(169,59,44,.22);
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(38px,7.4vw,64px);
+    font-weight:600;
+    letter-spacing:.16em;
+    color:var(--ink);
+    line-height:1.35;
+    text-indent:.16em;
+  }
+  .hero .sub{
+    margin-top:20px;
+    font-size:13px;
+    letter-spacing:.34em;
+    color:var(--ink-3);
+    text-indent:.34em;
+  }
+  .rule{
+    width:44px;height:1px;background:var(--cinnabar);
+    margin:34px auto;opacity:.55;
+  }
+  .hero .lead{
+    max-width:620px;margin:0 auto;
+    font-size:16.5px;line-height:2.1;color:var(--ink-2);
+    text-align:justify;text-justify:inter-ideograph;
+  }
+  .hero .lead strong{color:var(--cinnabar);font-weight:600;}
+
+  /* 目录 */
+  .toc{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:30px 0 34px;
+    margin-bottom:56px;
+  }
+  .toc-title{
+    font-family:var(--serif);
+    font-size:13px;letter-spacing:.3em;color:var(--ink-3);
+    margin-bottom:18px;text-indent:.3em;
+  }
+  .toc-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+  }
+  .toc-grid a{
+    display:block;
+    padding:10px 8px 10px 0;
+    font-size:14px;
+    color:var(--ink-2);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:.2s;
+  }
+  .toc-grid a span{
+    font-family:var(--serif);color:var(--cinnabar);
+    font-size:12px;margin-right:7px;opacity:.75;
+  }
+  .toc-grid a:hover{color:var(--cinnabar);}
+
+  /* 论点卡片 */
+  .point{
+    position:relative;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    padding:46px 44px 42px;
+    margin-bottom:26px;
+    overflow:hidden;
+  }
+  .point::before{
+    content:"";position:absolute;left:0;top:0;width:100%;height:2px;
+    background:linear-gradient(90deg,var(--cinnabar),rgba(169,59,44,.06));
+  }
+  .big-num{
+    position:absolute;right:26px;top:10px;
+    font-family:var(--serif);font-size:104px;line-height:1;
+    color:rgba(169,59,44,.055);
+    font-weight:700;pointer-events:none;user-select:none;
+  }
+  .point-head{
+    display:flex;align-items:baseline;gap:14px;
+    margin-bottom:6px;position:relative;z-index:1;
+  }
+  .idx{
+    font-family:var(--serif);
+    font-size:13px;letter-spacing:.14em;
+    color:var(--cinnabar);
+    border:1px solid rgba(169,59,44,.35);
+    padding:2px 9px;
+    flex-shrink:0;
+  }
+  .point h2{
+    font-family:var(--serif);
+    font-size:26px;font-weight:600;
+    letter-spacing:.06em;color:var(--ink);
+    line-height:1.5;
+  }
+  .chapter{
+    font-size:12px;letter-spacing:.16em;
+    color:var(--ink-3);
+    margin-bottom:26px;
+    padding-left:2px;
+  }
+
+  .tag{
+    display:inline-block;
+    font-size:11px;letter-spacing:.26em;
+    padding:1px 8px 1px 9px;
+    border-radius:2px;
+    margin-right:11px;
+    vertical-align:2px;
+    font-family:var(--sans);
+    white-space:nowrap;
+  }
+  .t-thesis{background:rgba(169,59,44,.10);color:var(--cinnabar);}
+  .t-source{background:rgba(31,27,22,.06);color:var(--ink-3);}
+  .t-evidence{background:rgba(74,107,86,.10);color:var(--bamboo);}
+  .t-concl{background:var(--bamboo);color:#F7F4EC;}
+
+  .thesis{
+    font-size:17px;line-height:2;color:var(--ink);
+    margin-bottom:26px;
+    text-align:justify;text-justify:inter-ideograph;
+  }
+
+  blockquote{
+    position:relative;
+    background:var(--cinnabar-soft);
+    border-left:2px solid var(--cinnabar);
+    padding:22px 26px 20px;
+    margin:0 0 28px;
+  }
+  blockquote p{
+    font-family:var(--serif);
+    font-size:17.5px;line-height:1.95;
+    color:var(--ink);
+    letter-spacing:.03em;
+  }
+  blockquote cite{
+    display:block;
+    margin-top:12px;
+    font-style:normal;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    color:var(--ink-3);
+    text-align:right;
+  }
+
+  .evidence{
+    margin-bottom:26px;
+  }
+  .evidence p{
+    margin-bottom:13px;
+    padding-left:2px;
+    text-align:justify;text-justify:inter-ideograph;
+  }
+  .evidence p:last-child{margin-bottom:0;}
+  .evidence strong{color:var(--ink);font-weight:600;}
+  .evidence .dot{
+    color:var(--cinnabar);font-weight:700;margin-right:2px;
+  }
+
+  .conclusion{
+    background:var(--bamboo-soft);
+    border-left:3px solid var(--bamboo);
+    padding:20px 24px 18px;
+    font-size:16.5px;
+    line-height:1.9;
+    color:var(--ink);
+    text-wrap:pretty;
+  }
+  .conclusion strong{font-weight:600;}
+
+  /* 结尾 */
+  .outro{
+    margin-top:64px;
+    padding:46px 44px;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-top:2px solid var(--ink);
+  }
+  .outro h3{
+    font-family:var(--serif);
+    font-size:21px;font-weight:600;
+    letter-spacing:.1em;color:var(--ink);
+    margin-bottom:20px;
+  }
+  .outro p{margin-bottom:14px;}
+  .outro p:last-child{margin-bottom:0;}
+
+  footer{
+    padding:52px 0 72px;
+    text-align:center;
+    font-size:12.5px;
+    line-height:2.1;
+    color:var(--ink-3);
+    letter-spacing:.04em;
+  }
+  footer .fseal{
+    font-family:var(--serif);
+    color:var(--cinnabar);
+    letter-spacing:.3em;
+    font-size:12px;
+    margin-bottom:14px;opacity:.7;
+  }
+
+  /* 回到顶部 */
+  .fab{
+    position:fixed;right:24px;
+    width:42px;height:42px;
+    border:1px solid var(--line);
+    background:rgba(252,250,245,.92);
+    color:var(--ink-3);
+    font-size:15px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:.25s;
+    backdrop-filter:blur(4px);
+    z-index:20;
+  }
+  .fab:hover{border-color:var(--cinnabar);color:var(--cinnabar);}
+  #top{bottom:28px;opacity:0;pointer-events:none;}
+  #top.show{opacity:1;pointer-events:auto;}
+  #print{bottom:80px;}
+
+  /* 响应式 */
+  @media (max-width:820px){
+    .side-mark{display:none;}
+    .toc-grid{grid-template-columns:repeat(2,1fr);}
+    .point{padding:36px 26px 34px;}
+    .big-num{font-size:78px;right:16px;top:12px;}
+    .point h2{font-size:22px;}
+    .outro{padding:34px 26px;}
+    .hero{padding:78px 0 48px;}
+  }
+  @media (max-width:480px){
+    body{font-size:16px;}
+    .wrap{padding:0 18px;}
+    .point{padding:30px 20px 28px;}
+    blockquote{padding:18px 18px 16px;}
+    blockquote p{font-size:16.5px;}
+    .big-num{font-size:64px;opacity:.8;}
+    .conclusion{padding:18px 18px 16px;font-size:16px;}
+    .hero .lead{font-size:15.5px;line-height:2;}
+    .toc-grid a{font-size:13px;}
+    #print{display:none;}
+    #top{right:12px;bottom:14px;width:36px;height:36px;font-size:13px;}
+    #top.show{opacity:.72;}
+  }
+
+  /* 打印 */
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    #progress,#top,#print,.side-mark,.seal{display:none;}
+    .hero{padding:0 0 18pt;}
+    .point,.outro{
+      break-inside:avoid;
+      page-break-inside:avoid;
+      box-shadow:none;
+      background:#fff;
+      margin-bottom:14pt;
+    }
+    .toc{page-break-after:always;}
+    a{color:inherit;text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="side-mark">周易　繫辭　十翼</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="seal">易经</div>
+    <h1>易经</h1>
+    <p class="sub">十二个核心论点 · 现代读法</p>
+    <div class="rule"></div>
+    <p class="lead">
+      《易经》常被当成一本算命的书，其实它更像一套<strong>关于变化如何发生、人在变化中如何自处</strong>的决策模型。
+      六十四卦把处境抽象成两件事：<strong>时</strong>（阶段）与<strong>位</strong>（位置），爻辞讲的始终是同一个问题——这一步该进，还是该退。<br><br>
+      两千年过去，卦象没变，但<strong>变化的速度变快了</strong>。下面十二个模块，每个都包含：一句论点、一段原文、一组来自今天生活的论据、一句能直接用的结论。
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <div class="toc-title">目 录</div>
+    <div class="toc-grid">
+      <a href="#p01"><span>01</span>生生之谓易</a>
+      <a href="#p02"><span>02</span>一阴一阳</a>
+      <a href="#p03"><span>03</span>乾坤并建</a>
+      <a href="#p04"><span>04</span>时与位</a>
+      <a href="#p05"><span>05</span>亢龙有悔</a>
+      <a href="#p06"><span>06</span>穷则变</a>
+      <a href="#p07"><span>07</span>安而不忘危</a>
+      <a href="#p08"><span>08</span>履霜坚冰至</a>
+      <a href="#p09"><span>09</span>损益盈虚</a>
+      <a href="#p10"><span>10</span>同人与睽</a>
+      <a href="#p11"><span>11</span>吉凶悔吝</a>
+      <a href="#p12"><span>12</span>易简</a>
+    </div>
+  </nav>
+
+    <main>
+
+    <section class="point" id="p01">
+      <div class="big-num">01</div>
+      <div class="point-head">
+        <span class="idx">壹</span>
+        <h2>生生之谓易</h2>
+      </div>
+      <div class="chapter">系辞上 · 系辞下</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>唯一不变的，是变化本身。稳定不是找到一个不动的位置，而是保持随时能调整的能力。</p>
+
+      <blockquote>
+        <p>「生生之谓易。」<br>「为道也屡迁，变动不居，周流六虚。」</p>
+        <cite>——《系辞上》第五章 ／《系辞下》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>五年前还算“铁饭碗”的岗位，如今被新工具和流程重构；同一份简历，行业上行期与收缩期收到的回音完全不同。</p>
+        <p><span class="dot">·</span>很多人把职业安全理解成“进一个不会变的地方”，结果变化来时整套经验一起贬值；反倒是<strong>持续更新可迁移技能</strong>（表达、数据、协作）的人，换赛道更从容。</p>
+        <p><span class="dot">·</span>手机里的 App 每两三年换一代交互习惯，人不跟着变，就会觉得“世界越来越难用”。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>别押注“不变”，押注“能变”。</strong>真正的安全感来自可迁移的能力，不是一份永不调整的计划书。
+      </div>
+    </section>
+
+    <section class="point" id="p02">
+      <div class="big-num">02</div>
+      <div class="point-head">
+        <span class="idx">贰</span>
+        <h2>一阴一阳之谓道</h2>
+      </div>
+      <div class="chapter">系辞上 · 第五章</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>对立面不是要消灭的敌人，而是彼此成立的条件。看到“两难”，先别急着选边。</p>
+
+      <blockquote>
+        <p>「一阴一阳之谓道。」</p>
+        <cite>——《系辞上》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>产品团队里“拉新”和“留存”互相拉扯：只追增长不管留存，用户来了就走；只守留存不拉新，盘子越做越小。</p>
+        <p><span class="dot">·</span>个人也一样——效率与冗余、进取与休息、存钱与生活。把任何一端推到极致，另一端都会以<strong>生病、倦怠、关系崩掉</strong>的形式回来找你。</p>
+        <p><span class="dot">·</span>作息里交感神经与副交感神经的交替，就是最生理的一对阴阳。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>遇到两难，先问“这两者怎么互相成全”，而不是“该砍掉哪一个”。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p03">
+      <div class="big-num">03</div>
+      <div class="point-head">
+        <span class="idx">叁</span>
+        <h2>乾坤并建</h2>
+      </div>
+      <div class="chapter">象传 · 乾 ／ 象传 · 坤</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>进取和承载是一组配套动作。只讲冲刺、不讲承载，跑不远。</p>
+
+      <blockquote>
+        <p>「天行健，君子以自强不息。」<br>「地势坤，君子以厚德载物。」</p>
+        <cite>——《乾·象传》《坤·象传》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>创业最常见的翻车，不是不够拼，而是<strong>团队、现金流、身体</strong>这三样“承载力”没跟上扩张速度。</p>
+        <p><span class="dot">·</span>个人版本：连续三个月高强度冲刺，第四个月一场大病，把攒下的进度一次性还回去。</p>
+        <p><span class="dot">·</span>反过来，只积累不行动——学了一堆课、收藏了一堆资料，处境纹丝不动，这是“有坤无乾”。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>定目标时同步问一句：我拿什么承载它。</strong>冲得动，也要接得住。
+      </div>
+    </section>
+
+    <section class="point" id="p04">
+      <div class="big-num">04</div>
+      <div class="point-head">
+        <span class="idx">肆</span>
+        <h2>时与位</h2>
+      </div>
+      <div class="chapter">乾卦 · 初九／九五 ／ 系辞下</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>同样的能力、同样的话，放在不同的时机和位置上，结果完全不同。</p>
+
+      <blockquote>
+        <p>「潜龙勿用。」「飞龙在天。」<br>「君子藏器于身，待时而动。」</p>
+        <cite>——《乾卦》初九、九五 ／《系辞下》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>刚入职第一周就提全面改革，和站稳半年、拿出数据后再提，<strong>同一份方案</strong>命运截然不同。</p>
+        <p><span class="dot">·</span>同一个建议，会议开场说和结论已定后说，一个被采纳，一个被当成挑刺。</p>
+        <p><span class="dot">·</span>行业下行期硬按上行期的节奏扩张，不是不努力，是没看“时”。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>动手前先问：什么阶段、什么位置。</strong>很多失败不是能力不够，是时序不对。
+      </div>
+    </section>
+
+    <section class="point" id="p05">
+      <div class="big-num">05</div>
+      <div class="point-head">
+        <span class="idx">伍</span>
+        <h2>亢龙有悔</h2>
+      </div>
+      <div class="chapter">乾卦 · 上九 ／ 丰卦 · 彖传</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>任何系统冲到顶点都会转向下行，所以必须主动留余地。</p>
+
+      <blockquote>
+        <p>「亢龙有悔。」<br>「日中则昃，月盈则食。」</p>
+        <cite>——《乾卦》上九 ／《丰·彖》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>把日程排到 100%，一个迟到的会议就让一整天全乱；<strong>留 20% 空白</strong>的人反而更稳。</p>
+        <p><span class="dot">·</span>杠杆加满，一次正常波动就出局；仓位留余地的人活得过周期。</p>
+        <p><span class="dot">·</span>连续加班把身体透支到极限，往往不是“终于完成了”，而是“完成那天倒下了”。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>别把任何资源用到 100%。</strong>留缓冲不是保守，是给意外留一个落脚点。
+      </div>
+    </section>
+
+    <section class="point" id="p06">
+      <div class="big-num">06</div>
+      <div class="point-head">
+        <span class="idx">陆</span>
+        <h2>穷则变，变则通</h2>
+      </div>
+      <div class="chapter">系辞下</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>撞墙的信号不是“再用力一点”，而是“该换方向了”。</p>
+
+      <blockquote>
+        <p>「《易》穷则变，变则通，通则久。」</p>
+        <cite>——《系辞下》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>投了三十份简历没回音，继续投第三十一份，不如改简历结构、换目标岗位。</p>
+        <p><span class="dot">·</span>产品增长停滞，继续加投放预算不如回头改转化模型——<strong>投放是“用力”，改模型才是“变”</strong>。</p>
+        <p><span class="dot">·</span>关系里反复为同一件事争吵，继续争谁对谁错只会更僵，换一种沟通方式才有出口。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>重复无效动作是最大的浪费。</strong>感到“穷”的时候，先停一下，换一个变量。
+      </div>
+    </section>
+
+    <section class="point" id="p07">
+      <div class="big-num">07</div>
+      <div class="point-head">
+        <span class="idx">柒</span>
+        <h2>安而不忘危</h2>
+      </div>
+      <div class="chapter">系辞下</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>最危险的时候，往往是一切看起来最稳的时候。</p>
+
+      <blockquote>
+        <p>「危者，安其位者也……是故君子安而不忘危，存而不忘亡，治而不忘乱。」</p>
+        <cite>——《系辞下》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>现金流最好的那个季度，正是该谈授信、攒过冬粮的时候；<strong>等到账上紧张再找钱，条件最差</strong>。</p>
+        <p><span class="dot">·</span>身体没毛病时买保险、存应急金最便宜；真出了问题再补，就来不及了。</p>
+        <p><span class="dot">·</span>不少人是在“公司最稳、自己最放松”的那一年被优化的；关系最顺时不做维护，裂痕也常在顺境里悄悄长出来。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>顺境不是放松的许可，是低成本做准备的窗口。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p08">
+      <div class="big-num">08</div>
+      <div class="point-head">
+        <span class="idx">捌</span>
+        <h2>履霜，坚冰至</h2>
+      </div>
+      <div class="chapter">坤卦 · 初六 ／ 文言 · 坤</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>显著的变化从来不是突然发生的，只是你没注意到它一点点累积。</p>
+
+      <blockquote>
+        <p>「履霜，坚冰至。」<br>「积善之家，必有余庆；积不善之家，必有余殃。」</p>
+        <cite>——《坤卦》初六 ／《坤·文言》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>每天多走两千步、每月固定存一笔、每晚读二十分钟，<strong>单天看不出任何差别</strong>，三年后是体态、存款和谈吐的差距。</p>
+        <p><span class="dot">·</span>反过来也一样：每天少睡半小时、每次多花一点、每回敷衍一句，都是“履霜”；等体检报告、账单或关系出问题时，冰已经很厚了。</p>
+        <p><span class="dot">·</span>复利最反直觉的地方，恰恰是它在很长一段时间里“看起来没发生”。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>别盯着结果焦虑，去检查那些看不出变化的日常动作。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p09">
+      <div class="big-num">09</div>
+      <div class="point-head">
+        <span class="idx">玖</span>
+        <h2>损益盈虚</h2>
+      </div>
+      <div class="chapter">损卦 · 彖传 ／ 象传</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>不是所有问题都靠加法解决，定期做“损”是系统维护。</p>
+
+      <blockquote>
+        <p>「损益盈虚，与时偕行。」<br>「山下有泽，损；君子以惩忿窒欲。」</p>
+        <cite>——《损·彖》《损·象》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>日历砍掉三个低价值例会，产出反而比再上一套协作工具更高。</p>
+        <p><span class="dot">·</span>产品删掉一个没人用的功能，比再加三个新功能更能提升体验——<strong>但“删”往往比“加”更难被批准</strong>。</p>
+        <p><span class="dot">·</span>退订十几个信息源、关掉大部分推送之后，注意力才重新回来；过载时代，稀缺的是“不被占用”。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>定期问“哪些可以去掉”，和问“还能加什么”同样重要。</strong>该损则损，也要看时机。
+      </div>
+    </section>
+
+    <section class="point" id="p10">
+      <div class="big-num">10</div>
+      <div class="point-head">
+        <span class="idx">拾</span>
+        <h2>同人与睽</h2>
+      </div>
+      <div class="chapter">系辞上 ／ 睽卦 · 象传</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>协作要“同”的是方向和标准，不必“同”的是每个人的做法。</p>
+
+      <blockquote>
+        <p>「二人同心，其利断金。」<br>「上火下泽，睽；君子以同而异。」</p>
+        <cite>——《系辞上》 ／《睽·象》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>跨部门项目里，强行统一工具和流程常常引发内耗；<strong>把交付标准和截止时间对齐，各自用顺手的方法</strong>，反而更快。</p>
+        <p><span class="dot">·</span>合伙人之间、夫妻分工也是：目标一致、边界清楚，具体节奏可以不一样。</p>
+        <p><span class="dot">·</span>远程团队最怕的不是“做法不同”，而是“目标模糊”——模糊才会让人互相猜。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>把“同”用在目标上，把“异”留给路径。</strong>求同存异不是和稀泥，是分工的前提。
+      </div>
+    </section>
+
+    <section class="point" id="p11">
+      <div class="big-num">11</div>
+      <div class="point-head">
+        <span class="idx">拾壹</span>
+        <h2>吉凶悔吝</h2>
+      </div>
+      <div class="chapter">系辞下 ／ 系辞上</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>《易》给的四种结果里，最值得重视的不是“吉”，是“悔”——它是唯一还能转向的那一格。</p>
+
+      <blockquote>
+        <p>「吉凶悔吝者，生乎动者也。」<br>「无咎者，善补过也。」</p>
+        <cite>——《系辞下》 ／《系辞上》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>做了决定结果不好（凶），改就是了；最怕的是<strong>“吝”</strong>——明知不对还硬撑、不断找理由，把小问题拖成大问题。</p>
+        <p><span class="dot">·</span>职场里最贵的往往不是做错，是沉没成本让人不肯承认做错：项目继续投人、关系继续耗着、方向继续硬扛。</p>
+        <p><span class="dot">·</span>「无咎」在《易》里不是“没犯错”，而是“善于补过”——这个标准比“从不犯错”现实得多。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>把“及时认错调整”当成能力，而不是污点。</strong>允许自己悔，才不会走到凶。
+      </div>
+    </section>
+
+    <section class="point" id="p12">
+      <div class="big-num">12</div>
+      <div class="point-head">
+        <span class="idx">拾贰</span>
+        <h2>易简</h2>
+      </div>
+      <div class="chapter">系辞上 · 第一章</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>真正的规律往往是简单的，复杂常常来自没抓住主变量。</p>
+
+      <blockquote>
+        <p>「乾以易知，坤以简能；易则易知，简则易从……易简而天下之理得矣。」</p>
+        <cite>——《系辞上》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>一张几十行的预算表，真正决定盈亏的常常就两三个变量；<strong>盯住它们，比每天刷全表有用</strong>。</p>
+        <p><span class="dot">·</span>减肥方案写得再细，核心还是热量差和能不能坚持；方案越复杂，越容易第三天就放弃。</p>
+        <p><span class="dot">·</span>团队流程越加越厚，不如回到一句大白话：谁、在什么时间、交付什么、给谁看。</p>
+        <p><span class="dot">·</span>越简单的规则越容易被记住和执行——「易则易知，简则易从」说的正是可执行性。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>面对复杂局面，先问“哪两三件事真正决定结果”。</strong>别被仪表盘淹没。
+      </div>
+    </section>
+
+  </main>
+
+  <div class="outro">
+    <h3>写在最后</h3>
+    <p>《易经》最容易被误读的地方，是把它当成“预测未来的答案”。但它真正训练的，是<strong>在信息不全、局面仍在变动时，判断自己该进还是该退</strong>。</p>
+    <p>六十四卦不提供标准答案，它提供的是六十四种“处境的切片”：时、位、刚柔、进退、盈虚。读得越久越会发现，它反复提醒的其实就一句——<strong>别用一套固定动作应对所有阶段</strong>。</p>
+    <p>原文是古人的模型，解读是现代人的翻译。这份整理不作占卜之用，也不能替代具体决策，只希望在你拿不准的时候，多一个看问题的角度。</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="fseal">经 · 传　十 翼</div>
+  <div>本文所引原文为节选，出处以通行本《周易》及《易传》为准；现代解读为生活化类比，非卦义考释。</div>
+  <div>内容仅供阅读参考，不作占卜或决策依据。</div>
+</footer>
+
+<button id="print" class="fab" aria-label="打印或另存为 PDF" title="打印 / 存为 PDF">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9V3h12v6"></path>
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+    <rect x="6" y="14" width="12" height="7"></rect>
+  </svg>
+</button>
+<button id="top" class="fab" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var bar = document.getElementById('progress');
+  var topBtn = document.getElementById('top');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100) + '%';
+    if((h.scrollTop || document.body.scrollTop) > 600){
+      topBtn.classList.add('show');
+    } else {
+      topBtn.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  document.getElementById('print').addEventListener('click', function(){
+    window.print();
+  });
+})();
+</script>
+
+</body>
+</html>

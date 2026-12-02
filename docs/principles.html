@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《原则》十二个核心论点 · 现代读法</title>
+<style>
+  :root{
+    --paper:#F5F0E6;
+    --paper-2:#FCFAF5;
+    --ink:#1F1B16;
+    --ink-2:#433D35;
+    --ink-3:#7B7268;
+    --cinnabar:#A93B2C;
+    --cinnabar-soft:rgba(169,59,44,.06);
+    --bamboo:#4A6B56;
+    --bamboo-soft:rgba(74,107,86,.07);
+    --line:#E2D8C6;
+    --serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--paper);
+    color:var(--ink-2);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.95;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* 顶部阅读进度 */
+  #progress{
+    position:fixed;top:0;left:0;height:2px;width:0;
+    background:linear-gradient(90deg,var(--cinnabar),#C97A4B);
+    z-index:99;transition:width .12s linear;
+  }
+
+  /* 左侧竖排装饰 */
+  .side-mark{
+    position:fixed;left:34px;top:0;bottom:0;height:max-content;margin:auto 0;
+    writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;
+    font-family:var(--serif);font-size:12px;letter-spacing:.55em;
+    color:#BFB3A0;z-index:5;pointer-events:none;
+  }
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 26px;}
+
+  /* 封面 */
+  .hero{
+    position:relative;
+    padding:110px 0 66px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,122,75,.10), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(74,107,86,.05), transparent 70%);
+  }
+  .seal{
+    display:inline-block;
+    width:62px;height:62px;line-height:62px;
+    background:var(--cinnabar);color:#FCF7EE;
+    font-family:var(--serif);font-size:19px;letter-spacing:2px;
+    border-radius:3px;transform:rotate(-4deg);
+    box-shadow:0 3px 12px rgba(169,59,44,.22);
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(38px,7.4vw,64px);
+    font-weight:600;
+    letter-spacing:.16em;
+    color:var(--ink);
+    line-height:1.35;
+    text-indent:.16em;
+  }
+  .hero .sub{
+    margin-top:20px;
+    font-size:13px;
+    letter-spacing:.34em;
+    color:var(--ink-3);
+    text-indent:.34em;
+  }
+  .rule{
+    width:44px;height:1px;background:var(--cinnabar);
+    margin:34px auto;opacity:.55;
+  }
+  .hero .lead{
+    max-width:620px;margin:0 auto;
+    font-size:16.5px;line-height:2.1;color:var(--ink-2);
+    text-align:justify;text-justify:inter-ideograph;
+  }
+  .hero .lead strong{color:var(--cinnabar);font-weight:600;}
+
+  /* 目录 */
+  .toc{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:30px 0 34px;
+    margin-bottom:56px;
+  }
+  .toc-title{
+    font-family:var(--serif);
+    font-size:13px;letter-spacing:.3em;color:var(--ink-3);
+    margin-bottom:18px;text-indent:.3em;
+  }
+  .toc-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+  }
+  .toc-grid a{
+    display:block;
+    padding:10px 8px 10px 0;
+    font-size:14px;
+    color:var(--ink-2);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:.2s;
+  }
+  .toc-grid a span{
+    font-family:var(--serif);color:var(--cinnabar);
+    font-size:12px;margin-right:7px;opacity:.75;
+  }
+  .toc-grid a:hover{color:var(--cinnabar);}
+
+  /* 论点卡片 */
+  .point{
+    position:relative;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    padding:46px 44px 42px;
+    margin-bottom:26px;
+    overflow:hidden;
+  }
+  .point::before{
+    content:"";position:absolute;left:0;top:0;width:100%;height:2px;
+    background:linear-gradient(90deg,var(--cinnabar),rgba(169,59,44,.06));
+  }
+  .big-num{
+    position:absolute;right:26px;top:10px;
+    font-family:var(--serif);font-size:104px;line-height:1;
+    color:rgba(169,59,44,.055);
+    font-weight:700;pointer-events:none;user-select:none;
+  }
+  .point-head{
+    display:flex;align-items:baseline;gap:14px;
+    margin-bottom:6px;position:relative;z-index:1;
+  }
+  .idx{
+    font-family:var(--serif);
+    font-size:13px;letter-spacing:.14em;
+    color:var(--cinnabar);
+    border:1px solid rgba(169,59,44,.35);
+    padding:2px 9px;
+    flex-shrink:0;
+  }
+  .point h2{
+    font-family:var(--serif);
+    font-size:26px;font-weight:600;
+    letter-spacing:.06em;color:var(--ink);
+    line-height:1.5;
+  }
+  .chapter{
+    font-size:12px;letter-spacing:.16em;
+    color:var(--ink-3);
+    margin-bottom:26px;
+    padding-left:2px;
+  }
+
+  .tag{
+    display:inline-block;
+    font-size:11px;letter-spacing:.26em;
+    padding:1px 8px 1px 9px;
+    border-radius:2px;
+    margin-right:11px;
+    vertical-align:2px;
+    font-family:var(--sans);
+    white-space:nowrap;
+  }
+  .t-thesis{background:rgba(169,59,44,.10);color:var(--cinnabar);}
+  .t-source{background:rgba(31,27,22,.06);color:var(--ink-3);}
+  .t-evidence{background:rgba(74,107,86,.10);color:var(--bamboo);}
+  .t-concl{background:var(--bamboo);color:#F7F4EC;}
+
+  .thesis{
+    font-size:17px;line-height:2;color:var(--ink);
+    margin-bottom:26px;
+    text-align:justify;text-justify:inter-ideograph;
+  }
+
+  blockquote{
+    position:relative;
+    background:var(--cinnabar-soft);
+    border-left:2px solid var(--cinnabar);
+    padding:22px 26px 20px;
+    margin:0 0 28px;
+  }
+  blockquote p{
+    font-family:var(--serif);
+    font-size:17.5px;line-height:1.95;
+    color:var(--ink);
+    letter-spacing:.03em;
+  }
+  blockquote cite{
+    display:block;
+    margin-top:12px;
+    font-style:normal;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    color:var(--ink-3);
+    text-align:right;
+  }
+
+  .evidence{
+    margin-bottom:26px;
+  }
+  .evidence p{
+    margin-bottom:13px;
+    padding-left:2px;
+    text-align:justify;text-justify:inter-ideograph;
+  }
+  .evidence p:last-child{margin-bottom:0;}
+  .evidence strong{color:var(--ink);font-weight:600;}
+  .evidence .dot{
+    color:var(--cinnabar);font-weight:700;margin-right:2px;
+  }
+
+  .conclusion{
+    background:var(--bamboo-soft);
+    border-left:3px solid var(--bamboo);
+    padding:20px 24px 18px;
+    font-size:16.5px;
+    line-height:1.9;
+    color:var(--ink);
+  }
+  .conclusion strong{font-weight:600;}
+
+  /* 结尾 */
+  .outro{
+    margin-top:64px;
+    padding:46px 44px;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-top:2px solid var(--ink);
+  }
+  .outro h3{
+    font-family:var(--serif);
+    font-size:21px;font-weight:600;
+    letter-spacing:.1em;color:var(--ink);
+    margin-bottom:20px;
+  }
+  .outro p{margin-bottom:14px;}
+  .outro p:last-child{margin-bottom:0;}
+
+  footer{
+    padding:52px 0 72px;
+    text-align:center;
+    font-size:12.5px;
+    line-height:2.1;
+    color:var(--ink-3);
+    letter-spacing:.04em;
+  }
+  footer .fseal{
+    font-family:var(--serif);
+    color:var(--cinnabar);
+    letter-spacing:.3em;
+    font-size:12px;
+    margin-bottom:14px;opacity:.7;
+  }
+
+  /* 回到顶部 */
+  .fab{
+    position:fixed;right:24px;
+    width:42px;height:42px;
+    border:1px solid var(--line);
+    background:rgba(252,250,245,.92);
+    color:var(--ink-3);
+    font-size:15px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:.25s;
+    backdrop-filter:blur(4px);
+    z-index:20;
+  }
+  .fab:hover{border-color:var(--cinnabar);color:var(--cinnabar);}
+  #top{bottom:28px;opacity:0;pointer-events:none;}
+  #top.show{opacity:1;pointer-events:auto;}
+  #print{bottom:80px;}
+
+  /* 响应式 */
+  @media (max-width:820px){
+    .side-mark{display:none;}
+    .toc-grid{grid-template-columns:repeat(2,1fr);}
+    .point{padding:36px 26px 34px;}
+    .big-num{font-size:78px;right:16px;top:12px;}
+    .point h2{font-size:22px;}
+    .outro{padding:34px 26px;}
+    .hero{padding:78px 0 48px;}
+  }
+  @media (max-width:480px){
+    body{font-size:16px;}
+    .wrap{padding:0 18px;}
+    .point{padding:30px 20px 28px;}
+    blockquote{padding:18px 18px 16px;}
+    blockquote p{font-size:16.5px;}
+    .big-num{font-size:64px;opacity:.8;}
+    .conclusion{padding:18px 18px 16px;font-size:16px;}
+    .hero .lead{font-size:15.5px;line-height:2;}
+    .toc-grid a{font-size:13px;}
+    #print{display:none;}
+    #top{right:12px;bottom:14px;width:36px;height:36px;font-size:13px;}
+    #top.show{opacity:.72;}
+  }
+
+  /* 打印 */
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    #progress,#top,#print,.side-mark,.seal{display:none;}
+    .hero{padding:0 0 18pt;}
+    .point,.outro{
+      break-inside:avoid;
+      page-break-inside:avoid;
+      box-shadow:none;
+      background:#fff;
+      margin-bottom:14pt;
+    }
+    .toc{page-break-after:always;}
+    a{color:inherit;text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="side-mark">Principles　瑞·达里奥</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="seal">原则</div>
+    <h1>原则</h1>
+    <p class="sub">十二个核心论点 · 现代读法</p>
+    <div class="rule"></div>
+    <p class="lead">
+      《原则》（Principles，2017）是桥水基金创始人瑞·达里奥的决策手册，核心是：<strong>把每一次痛苦复盘成一条可复用的规则，再用极度求真与创意择优，让正确的规则跑赢个人的偏见</strong>。
+      全书分“生活原则”和“工作原则”两部分，骨架是五步流程、可信度加权、痛苦+反思=进步。<br><br>
+      下面十二个模块按原书知识框架提炼：一句论点、一段原书观点（通行中译本）、一组来自今天生活的论据、一句能直接用的结论。
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <div class="toc-title">目 录</div>
+        <div class="toc-grid">
+      <a href="#p01"><span>01</span>拥抱现实</a>
+      <a href="#p02"><span>02</span>痛苦+反思</a>
+      <a href="#p03"><span>03</span>五步流程</a>
+      <a href="#p04"><span>04</span>求真透明</a>
+      <a href="#p05"><span>05</span>创意择优</a>
+      <a href="#p06"><span>06</span>可信度加权</a>
+      <a href="#p07"><span>07</span>极度开放</a>
+      <a href="#p08"><span>08</span>两个你</a>
+      <a href="#p09"><span>09</span>人大不相同</a>
+      <a href="#p10"><span>10</span>写下原则</a>
+      <a href="#p11"><span>11</span>系统当机器</a>
+      <a href="#p12"><span>12</span>原则即护栏</a>
+    </div>
+  </nav>
+
+    <main>
+
+    <section class="point" id="p01">
+      <div class="big-num">01</div>
+      <div class="point-head">
+        <span class="idx">壹</span>
+        <h2>拥抱现实</h2>
+      </div>
+      <div class="chapter">生活原则 · 导言</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>一切改进的前提，是先承认现实本来的样子，而不是你希望的样子。</p>
+
+      <blockquote>
+        <p>“拥抱现实，应对现实。”（Embrace reality and deal with it.）</p>
+        <cite>——《原则》（Ray Dalio 著，通行中译本，下同）生活原则</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>体检报告上的箭头不会因为你不看就消失；现金流紧张的公司，先做出真账再谈融资。</p>
+        <p><span class="dot">·</span>复盘会上把“市场不好”换成“我们的转化率是多少”，问题才变得可解。</p>
+        <p><span class="dot">·</span>承认“我现在的能力配不上这个目标”不丢人，假装配得上才贵。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span>真相是改进的起点。<strong>对现实的每一次美化，都是对未来的透支。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p02">
+      <div class="big-num">02</div>
+      <div class="point-head">
+        <span class="idx">贰</span>
+        <h2>痛苦+反思=进步</h2>
+      </div>
+      <div class="chapter">生活原则 · 第1部分</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>痛苦本身不产出进步，痛苦加上复盘才等于进步。</p>
+
+      <blockquote>
+        <p>“痛苦 + 反思 = 进步。”（Pain + Reflection = Progress.）</p>
+        <cite>——《原则》生活原则</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>同样被项目打脸，有人骂完就忘，有人写下三条“下次必须不同”——三年后差距就在这。</p>
+        <p><span class="dot">·</span>健身后的酸痛、创业失败后的失眠，都是同一笔学费；不复盘的人，等于白交。</p>
+        <p><span class="dot">·</span>心理学里这叫“反刍与反思的区别”：反复咀嚼情绪是内耗，提炼教训才是资产。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>给每一次痛苦开一张发票：</strong>写下教训，才算报销。
+      </div>
+    </section>
+
+    <section class="point" id="p03">
+      <div class="big-num">03</div>
+      <div class="point-head">
+        <span class="idx">叁</span>
+        <h2>五步流程</h2>
+      </div>
+      <div class="chapter">生活原则 · 第1部分</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>达成任何目标都只有五步：定目标、找问题、诊断根因、设计方案、执行到底——且五步分开做。</p>
+
+      <blockquote>
+        <p>“先定目标；再找出阻碍目标的问题；诊断问题的根因；设计方案；最后坚定地执行。”</p>
+        <cite>——《原则》生活原则（五步流程）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>多数人失败在第二步：目标一堆，却从不把“为什么没到”写成一个具体的问题。</p>
+        <p><span class="dot">·</span>诊断根因常被跳过——“销量差”直接跳到“多投广告”，没问过是流量、转化还是复购出了问题。</p>
+        <p><span class="dot">·</span>五步分开做的意思是：定目标时别急着解决问题，诊断时别急着下方案，混着做每一步都做不透。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>卡住的时候，先定位自己在哪一步。</strong>多数人是在第二步假装第四步。
+      </div>
+    </section>
+
+    <section class="point" id="p04">
+      <div class="big-num">04</div>
+      <div class="point-head">
+        <span class="idx">肆</span>
+        <h2>极度求真与透明</h2>
+      </div>
+      <div class="chapter">工作原则 · 导言</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>把真话摆在桌面上，是组织效率最高的状态——藏着掖着的成本远高于尴尬的成本。</p>
+
+      <blockquote>
+        <p>“极度求真、极度透明。”（Radical truth and radical transparency.）</p>
+        <cite>——《原则》工作原则</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>桥水把会议录音向全员公开，代价是短期不适，收益是信息不再靠“猜领导怎么想”传递。</p>
+        <p><span class="dot">·</span>团队里那个“会后私下才敢说”的人，往往掌握最关键的信息——环境让他说不出口，损失是公司的。</p>
+        <p><span class="dot">·</span>家庭同理：把账目、分工、不满摊开谈一次，胜过各自积压一年。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>真话的代价是当下十分钟的不适，假话的代价是此后所有的决策失真。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p05">
+      <div class="big-num">05</div>
+      <div class="point-head">
+        <span class="idx">伍</span>
+        <h2>创意择优</h2>
+      </div>
+      <div class="chapter">工作原则 · 第2部分</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>最好的观点获胜，而不是职位最高的人获胜。</p>
+
+      <blockquote>
+        <p>“创意择优”（Idea Meritocracy）：通过极度求真与极度透明，让最好的想法胜出。</p>
+        <cite>——《原则》工作原则</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>会议室里按职级排队发言，提案质量就被职级过滤了一遍；匿名评审同样的方案，结论常常不同。</p>
+        <p><span class="dot">·</span>让一线最先说话、领导最后表态，是最低成本的“去权威化”。</p>
+        <p><span class="dot">·</span>家庭决定换城市、换工作这类大事，投票前各自写下理由再讨论，比七嘴八舌吵一小时有效。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>好制度不预测谁对谁错，它让对错自己浮出来。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p06">
+      <div class="big-num">06</div>
+      <div class="point-head">
+        <span class="idx">陆</span>
+        <h2>可信度加权</h2>
+      </div>
+      <div class="chapter">生活原则 · 第5部分</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>听意见之前，先给意见打分：这个人的专业度和过往记录，决定他的话该占多大权重。</p>
+
+      <blockquote>
+        <p>“对可信度不同的人的观点进行加权。”（Believability-weighted decision making.）</p>
+        <cite>——《原则》（可信度加权决策）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>理财问题上，问你爸和问持牌顾问，答案都该听，但权重不同。</p>
+        <p><span class="dot">·</span>公司评审方案时，做过同类项目三次的人的反对意见，值得比“直觉不喜欢”多看两眼。</p>
+        <p><span class="dot">·</span>网络上的高赞回答未必可信——点赞数衡量的是受欢迎程度，不是可信度。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>民主讨论，加权决策。</strong>人人有发言权，但权重按可信度分配。
+      </div>
+    </section>
+
+    <section class="point" id="p07">
+      <div class="big-num">07</div>
+      <div class="point-head">
+        <span class="idx">柒</span>
+        <h2>头脑极度开放</h2>
+      </div>
+      <div class="chapter">生活原则 · 第3部分</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>你的目标不是证明自己是对的，而是找到最优答案——哪怕它来自别人。</p>
+
+      <blockquote>
+        <p>“头脑极度开放”（Radical open-mindedness）：不要让自我和盲点阻碍你看到别人眼中的真相。</p>
+        <cite>——《原则》生活原则</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>争论中把“我觉得”换成“你怎么知道？”——只换这一个词，对话就从站队变成探案。</p>
+        <p><span class="dot">·</span>开会前写下自己 70% 确信的观点，然后主动去找那个最反对它的人聊十分钟。</p>
+        <p><span class="dot">·</span>“知道自己不知道”比“知道”值钱得多：投资、转行、看病，重大决策前先假设自己有盲点。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>你是在寻找最好的答案，不是在寻找“你自己的答案”。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p08">
+      <div class="big-num">08</div>
+      <div class="point-head">
+        <span class="idx">捌</span>
+        <h2>自我意识的两层战争</h2>
+      </div>
+      <div class="chapter">生活原则 · 第3部分</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>阻碍你的不是无知，而是“有意识的自我”和“潜意识的防御”之间的内战。</p>
+
+      <blockquote>
+        <p>“理解你大脑里‘两个你’的斗争：有逻辑的你和有情绪的你。”</p>
+        <cite>——《原则》生活原则（两个你）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>明知道该听批评，听到第一句还是忍不住辩解——这是系统 1 和系统 2 在抢方向盘。</p>
+        <p><span class="dot">·</span>戒烟、早睡失败，往往不是计划错了，是情绪的你和逻辑的你没谈拢。</p>
+        <p><span class="dot">·</span>给情绪的自己留出“缓冲五分钟”再回怼邮件，多数冲突会降级。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>别假装自己没有情绪。</strong>看见它，是让它闭嘴的第一步。
+      </div>
+    </section>
+
+    <section class="point" id="p09">
+      <div class="big-num">09</div>
+      <div class="point-head">
+        <span class="idx">玖</span>
+        <h2>人与人大不相同</h2>
+      </div>
+      <div class="chapter">工作原则 · 第4部分</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>每个人看到的世界都不一样，所以“换位思考”不是美德，是刚需。</p>
+
+      <blockquote>
+        <p>“因为思维方式不同，人们对同一现实的感知完全不同。”</p>
+        <cite>——《原则》工作原则（理解人与人大不相同）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>同一个需求评审，工程师看到工作量，销售看到承诺，财务看到成本——分歧不是对错，是视角。</p>
+        <p><span class="dot">·</span>管理的第一步不是统一看法，而是先让每个人说清自己看到了什么。</p>
+        <p><span class="dot">·</span>夫妻吵架常是“频道不同”：一个在谈事实，一个在谈感受，互不接收。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>先接受“别人不是错了，是看到的和你不一样”，协作才开始。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p10">
+      <div class="big-num">10</div>
+      <div class="point-head">
+        <span class="idx">拾</span>
+        <h2>把原则写下来</h2>
+      </div>
+      <div class="chapter">导言 · 原则本身</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>原则只有写下来、被使用、被修订，才真正存在。</p>
+
+      <blockquote>
+        <p>“把原则写下来，并在实践中不断完善它们。”</p>
+        <cite>——《原则》导言（意译）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>每年复盘一次自己的“决策清单”：什么情况下我加仓、什么情况我辞职、什么人我不合作——写下来的才不会漂移。</p>
+        <p><span class="dot">·</span>桥水的《原则》本身就是这样来的：每一次错误，改一条规则，而不是换一个说法。</p>
+        <p><span class="dot">·</span>个人也一样：把踩过的坑转成一条一条的“如果……就……”，才是经验，否则只是经历。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>经历不会自动变成经验。</strong>写下来，它才是你的；不写，它只是故事。
+      </div>
+    </section>
+
+    <section class="point" id="p11">
+      <div class="big-num">11</div>
+      <div class="point-head">
+        <span class="idx">拾壹</span>
+        <h2>把系统当机器</h2>
+      </div>
+      <div class="chapter">生活原则 · 总结</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>把自己当作一台机器的设计者：结果不好，先改设计，别怪执行。</p>
+
+      <blockquote>
+        <p>“像设计者一样俯视你的机器，评估和改进它。”</p>
+        <cite>——《原则》生活原则（意译）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>连续三个月熬夜，与其骂自己不自律，不如改“设计”：换通勤方式、调会议时间、重排优先级。</p>
+        <p><span class="dot">·</span>团队反复在同一个环节出错，先改流程和工具，而不是换人——机器的问题，别归咎于零件。</p>
+        <p><span class="dot">·</span>把生活里的重复问题列出来，每一条改一个变量，是“设计者视角”的最低配版。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>结果不佳时，先问设计哪里错了，再问执行哪里错了。</strong>顺序反了，永远在救火。
+      </div>
+    </section>
+
+    <section class="point" id="p12">
+      <div class="big-num">12</div>
+      <div class="point-head">
+        <span class="idx">拾贰</span>
+        <h2>五步之外：护栏</h2>
+      </div>
+      <div class="chapter">生活原则 · 总结</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>原则不是鸡汤，是护栏：它的价值在出事前就标定了边界。</p>
+
+      <blockquote>
+        <p>“原则是在相似情况下反复使用的、经过验证的决策依据。”</p>
+        <cite>——《原则》导言（意译）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>投资亏 20% 前你不需要纪律，亏到 20% 你才发现纪律是唯一没到场的东西。</p>
+        <p><span class="dot">·</span>写下“不做什么”清单（不投不懂的、不借超出偿还能力的钱、不在情绪里做决定），是给未来的自己留的刹车。</p>
+        <p><span class="dot">·</span>公司把价值观写成制度而不是口号，是因为口号约束不了危机。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>原则的价格，总在危机时一次性付清——要么提前付，要么加倍付。</strong>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="outro">
+    <h3>写在最后</h3>
+    <p>这本书最容易被读成“成功学”，其实它讲的是<strong>失败工程学</strong>：把痛苦标准化、把反思制度化、把决策加权化，让每一次摔跤都转化为规则。</p>
+    <p>它和《原子习惯》是上下半场：《原子习惯》解决“个体如何养成”，《原则》解决“个体与组织如何迭代”。一个是习惯的复利，一个是反思的复利。</p>
+    <p>原书观点引用自通行中译本，个别条目为忠实意译并已在出处标注。这份整理是读书提纲，不替代原书。</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="fseal">求真 · 择优</div>
+  <div>本文所引为《原则》（Ray Dalio 著，通行中译本）核心观点节选；现代解读为生活化类比。</div>
+  <div>内容仅供阅读参考。</div>
+</footer>
+
+<button id="print" class="fab" aria-label="打印或另存为 PDF" title="打印 / 存为 PDF">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9V3h12v6"></path>
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+    <rect x="6" y="14" width="12" height="7"></rect>
+  </svg>
+</button>
+<button id="top" class="fab" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var bar = document.getElementById('progress');
+  var topBtn = document.getElementById('top');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100) + '%';
+    if((h.scrollTop || document.body.scrollTop) > 600){
+      topBtn.classList.add('show');
+    } else {
+      topBtn.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  document.getElementById('print').addEventListener('click', function(){
+    window.print();
+  });
+})();
+</script>
+
+</body>
+</html>

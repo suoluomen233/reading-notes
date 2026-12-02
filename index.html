@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>读书笔记 · 现代读法｜七本书与一套认知系统</title>
+<meta name="description" content="《黄帝内经》《易经》《道德经》《原子习惯》《原则》《高效能人士的七个习惯》《富兰克林自传》与《个人认知操作系统 v1.0》——论点·原文·今证·结论。">
+<style>
+  :root{
+    --paper:#faf7f0;
+    --paper-2:#f3eee3;
+    --ink:#1c1a17;
+    --ink-2:#4a453d;
+    --ink-3:#7a7367;
+    --cinnabar:#8c2b25;
+    --green:#3f5a4f;
+    --line:#ddd5c6;
+    --serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.8;
+    background-image:
+      radial-gradient(circle at 18% 12%,rgba(140,43,37,.035) 0 1px,transparent 1px),
+      radial-gradient(circle at 76% 62%,rgba(63,90,79,.035) 0 1px,transparent 1px);
+    background-size:7px 7px,9px 9px;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:76px 30px 90px;}
+
+  /* 页眉 */
+  header{text-align:center;margin-bottom:64px;position:relative;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.42em;color:var(--ink-3);
+    text-indent:.42em;margin-bottom:26px;
+  }
+  h1{
+    font-family:var(--serif);
+    font-size:56px;font-weight:500;letter-spacing:.14em;
+    text-indent:.14em;line-height:1.25;
+  }
+  .rule{
+    width:72px;height:1px;background:var(--cinnabar);
+    margin:26px auto 24px;position:relative;
+  }
+  .rule::before,.rule::after{
+    content:"";position:absolute;top:-2px;width:4px;height:4px;
+    background:var(--cinnabar);transform:rotate(45deg);
+  }
+  .rule::before{left:-10px;}
+  .rule::after{right:-10px;}
+  .sub{
+    font-size:14px;color:var(--ink-3);letter-spacing:.16em;
+    text-indent:.16em;
+  }
+  .stamp{
+    position:absolute;right:6px;top:4px;
+    width:56px;height:56px;border:1.5px solid var(--cinnabar);
+    color:var(--cinnabar);font-family:var(--serif);
+    font-size:19px;letter-spacing:2px;
+    display:flex;align-items:center;justify-content:center;
+    writing-mode:vertical-rl;text-orientation:upright;
+    opacity:.82;border-radius:3px;
+    padding:6px 0;
+  }
+
+  /* 分组标题 */
+  .group{margin-bottom:46px;}
+  .g-head{
+    display:flex;align-items:center;gap:16px;margin-bottom:22px;
+  }
+  .g-head span{
+    font-family:var(--serif);font-size:15px;letter-spacing:.22em;
+    color:var(--cinnabar);white-space:nowrap;
+  }
+  .g-head i{
+    flex:1;height:1px;background:var(--line);
+  }
+  .g-head em{
+    font-style:normal;font-size:12px;color:var(--ink-3);letter-spacing:.1em;
+  }
+
+  /* 卡片 */
+  .list{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .card{
+    display:block;text-decoration:none;color:inherit;
+    background:#fffdf8;
+    border:1px solid var(--line);
+    padding:24px 26px 22px;
+    transition:.22s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+    background:var(--cinnabar);transform:scaleY(0);transform-origin:top;
+    transition:transform .28s ease;
+  }
+  .card:hover{
+    border-color:#cdc3b0;
+    box-shadow:0 6px 22px rgba(60,48,30,.07);
+    transform:translateY(-2px);
+  }
+  .card:hover::after{transform:scaleY(1);}
+  .c-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;}
+  .c-num{
+    font-family:var(--serif);font-size:12px;color:var(--ink-3);
+    letter-spacing:.1em;
+  }
+  .c-title{
+    font-family:var(--serif);font-size:23px;font-weight:600;
+    letter-spacing:.04em;line-height:1.4;margin-bottom:8px;
+  }
+  .c-desc{
+    font-size:13.5px;line-height:1.85;color:var(--ink-2);
+    text-align:justify;text-justify:inter-ideograph;
+  }
+  .c-meta{
+    margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:11.5px;color:var(--ink-3);letter-spacing:.06em;
+  }
+  .c-author{font-style:normal;}
+  .c-arrow{color:var(--cinnabar);opacity:0;transform:translateX(-4px);transition:.22s;}
+  .card:hover .c-arrow{opacity:1;transform:translateX(0);}
+
+  /* 系统卡片通栏 */
+  .card.wide{grid-column:1 / -1;background:var(--paper-2);}
+  .card.wide .c-title{font-size:26px;}
+
+  /* 页脚 */
+  footer{
+    margin-top:70px;padding-top:26px;border-top:1px solid var(--line);
+    text-align:center;font-size:12px;color:var(--ink-3);line-height:2;
+  }
+  footer .fseal{
+    font-family:var(--serif);font-size:13px;letter-spacing:.3em;
+    color:var(--cinnabar);margin-bottom:10px;
+  }
+
+  @media(max-width:760px){
+    .wrap{padding:48px 20px 64px;}
+    h1{font-size:34px;letter-spacing:.1em;text-indent:.1em;}
+    .eyebrow{font-size:11px;letter-spacing:.3em;text-indent:.3em;margin-bottom:20px;}
+    .sub{font-size:12.5px;letter-spacing:.08em;text-indent:.08em;}
+    .stamp{position:static;margin:0 auto 20px;width:46px;height:46px;font-size:15px;padding:4px 0;}
+    header{margin-bottom:44px;}
+    .list{grid-template-columns:1fr;gap:12px;}
+    .card{padding:20px 20px 18px;}
+    .c-title{font-size:20px;}
+    .card.wide .c-title{font-size:21px;}
+    .c-desc{font-size:13px;line-height:1.8;}
+    .group{margin-bottom:36px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="stamp">读书</div>
+    <div class="eyebrow">READING NOTES</div>
+    <h1>读书笔记</h1>
+    <div class="rule"></div>
+    <div class="sub">七本书 · 一套认知系统 · 论点与今证</div>
+  </header>
+
+  <div class="group">
+    <div class="g-head">
+      <span>东方经典</span><i></i><em>身体 · 变化 · 处世</em>
+    </div>
+    <div class="list">
+
+      <a class="card" href="docs/huangdi-neijing.html">
+        <div class="c-top"><span class="c-num">壹</span></div>
+        <div class="c-title">黄帝内经</div>
+        <p class="c-desc">十二个核心论点：天人相应、阴阳平衡、治未病、脾胃为本、五劳所伤……每一条都落到今天的作息、饮食与久坐上。</p>
+        <div class="c-meta"><span class="c-author">素问 · 灵枢</span><span class="c-arrow">→</span></div>
+      </a>
+
+      <a class="card" href="docs/yijing.html">
+        <div class="c-top"><span class="c-num">贰</span></div>
+        <div class="c-title">易经</div>
+        <p class="c-desc">把六十四卦读成一套决策模型：时与位、亢龙有悔、穷则变、履霜坚冰至——讲的是同一步该进还是该退。</p>
+        <div class="c-meta"><span class="c-author">周易 · 系辞 · 十翼</span><span class="c-arrow">→</span></div>
+      </a>
+
+      <a class="card" href="docs/daodejing.html">
+        <div class="c-top"><span class="c-num">叁</span></div>
+        <div class="c-title">道德经</div>
+        <p class="c-desc">道法自然、无为而治、上善若水、知足知止。五千言里最容易被误读成“躺平”的部分，恰恰最讲方法。</p>
+        <div class="c-meta"><span class="c-author">老子</span><span class="c-arrow">→</span></div>
+      </a>
+
+      <a class="card" href="docs/cognitive-os-v1.html">
+        <div class="c-top"><span class="c-num">肆</span></div>
+        <div class="c-title">个人认知操作系统 v1.0</div>
+        <p class="c-desc">100 个思维模型、30 条认知偏误、四档决策 SOP、50 条个人原则、知识内化机制与 30 天上手计划。以上七本书的总纲。</p>
+        <div class="c-meta"><span class="c-author">3.7 万字 · 六部分</span><span class="c-arrow">→</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="g-head">
+      <span>西方方法</span><i></i><em>习惯 · 决策 · 品格</em>
+    </div>
+    <div class="list">
+
+      <a class="card" href="docs/atomic-habits.html">
+        <div class="c-top"><span class="c-num">伍</span></div>
+        <div class="c-title">原子习惯</div>
+        <p class="c-desc">按原书框架提炼：身份认同、行为改变四定律、习惯叠加、两分钟规则、环境设计、永不错过两次。</p>
+        <div class="c-meta"><span class="c-author">James Clear</span><span class="c-arrow">→</span></div>
+      </a>
+
+      <a class="card" href="docs/principles.html">
+        <div class="c-top"><span class="c-num">陆</span></div>
+        <div class="c-title">原则</div>
+        <p class="c-desc">五步流程、痛苦 + 反思 = 进步、创意择优、可信度加权、极度开放与极度透明——一套可复用的决策机器。</p>
+        <div class="c-meta"><span class="c-author">Ray Dalio</span><span class="c-arrow">→</span></div>
+      </a>
+
+      <a class="card" href="docs/seven-habits.html">
+        <div class="c-top"><span class="c-num">柒</span></div>
+        <div class="c-title">高效能人士的七个习惯</div>
+        <p class="c-desc">积极主动、以终为始、要事第一、双赢思维、知彼解己、统合综效、不断更新，外加情感账户与 P/PC 平衡。</p>
+        <div class="c-meta"><span class="c-author">Stephen Covey</span><span class="c-arrow">→</span></div>
+      </a>
+
+      <a class="card" href="docs/franklin-autobiography.html">
+        <div class="c-top"><span class="c-num">捌</span></div>
+        <div class="c-title">富兰克林自传</div>
+        <p class="c-desc">十三美德计划、一次只练一项、每日打卡表、Junto 读书会、仿写练笔、谦逊表达——最早的个人管理系统。</p>
+        <div class="c-meta"><span class="c-author">Benjamin Franklin</span><span class="c-arrow">→</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="fseal">读 · 思 · 行</div>
+    <div>各篇均为读书提纲与生活化解读，非原文全译，不替代原书与专业意见。</div>
+    <div>单文件网页，断网可读；桌面端可按右下角打印机图标另存 A4 PDF。</div>
+  </footer>
+
+</div>
+</body>
+</html>

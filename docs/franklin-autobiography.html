@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《富兰克林自传》十二个核心论点 · 现代读法</title>
+<style>
+  :root{
+    --paper:#F5F0E6;
+    --paper-2:#FCFAF5;
+    --ink:#1F1B16;
+    --ink-2:#433D35;
+    --ink-3:#7B7268;
+    --cinnabar:#A93B2C;
+    --cinnabar-soft:rgba(169,59,44,.06);
+    --bamboo:#4A6B56;
+    --bamboo-soft:rgba(74,107,86,.07);
+    --line:#E2D8C6;
+    --serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--paper);
+    color:var(--ink-2);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.95;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* 顶部阅读进度 */
+  #progress{
+    position:fixed;top:0;left:0;height:2px;width:0;
+    background:linear-gradient(90deg,var(--cinnabar),#C97A4B);
+    z-index:99;transition:width .12s linear;
+  }
+
+  /* 左侧竖排装饰 */
+  .side-mark{
+    position:fixed;left:34px;top:0;bottom:0;height:max-content;margin:auto 0;
+    writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;
+    font-family:var(--serif);font-size:12px;letter-spacing:.55em;
+    color:#BFB3A0;z-index:5;pointer-events:none;
+  }
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 26px;}
+
+  /* 封面 */
+  .hero{
+    position:relative;
+    padding:110px 0 66px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,122,75,.10), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(74,107,86,.05), transparent 70%);
+  }
+  .seal{
+    display:inline-block;
+    width:62px;height:62px;line-height:62px;
+    background:var(--cinnabar);color:#FCF7EE;
+    font-family:var(--serif);font-size:19px;letter-spacing:2px;
+    border-radius:3px;transform:rotate(-4deg);
+    box-shadow:0 3px 12px rgba(169,59,44,.22);
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(38px,7.4vw,64px);
+    font-weight:600;
+    letter-spacing:.16em;
+    color:var(--ink);
+    line-height:1.35;
+    text-indent:.16em;
+  }
+  .hero .sub{
+    margin-top:20px;
+    font-size:13px;
+    letter-spacing:.34em;
+    color:var(--ink-3);
+    text-indent:.34em;
+  }
+  .rule{
+    width:44px;height:1px;background:var(--cinnabar);
+    margin:34px auto;opacity:.55;
+  }
+  .hero .lead{
+    max-width:620px;margin:0 auto;
+    font-size:16.5px;line-height:2.1;color:var(--ink-2);
+    text-align:justify;text-justify:inter-ideograph;
+  }
+  .hero .lead strong{color:var(--cinnabar);font-weight:600;}
+
+  /* 目录 */
+  .toc{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:30px 0 34px;
+    margin-bottom:56px;
+  }
+  .toc-title{
+    font-family:var(--serif);
+    font-size:13px;letter-spacing:.3em;color:var(--ink-3);
+    margin-bottom:18px;text-indent:.3em;
+  }
+  .toc-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+  }
+  .toc-grid a{
+    display:block;
+    padding:10px 8px 10px 0;
+    font-size:14px;
+    color:var(--ink-2);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:.2s;
+  }
+  .toc-grid a span{
+    font-family:var(--serif);color:var(--cinnabar);
+    font-size:12px;margin-right:7px;opacity:.75;
+  }
+  .toc-grid a:hover{color:var(--cinnabar);}
+
+  /* 论点卡片 */
+  .point{
+    position:relative;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    padding:46px 44px 42px;
+    margin-bottom:26px;
+    overflow:hidden;
+  }
+  .point::before{
+    content:"";position:absolute;left:0;top:0;width:100%;height:2px;
+    background:linear-gradient(90deg,var(--cinnabar),rgba(169,59,44,.06));
+  }
+  .big-num{
+    position:absolute;right:26px;top:10px;
+    font-family:var(--serif);font-size:104px;line-height:1;
+    color:rgba(169,59,44,.055);
+    font-weight:700;pointer-events:none;user-select:none;
+  }
+  .point-head{
+    display:flex;align-items:baseline;gap:14px;
+    margin-bottom:6px;position:relative;z-index:1;
+  }
+  .idx{
+    font-family:var(--serif);
+    font-size:13px;letter-spacing:.14em;
+    color:var(--cinnabar);
+    border:1px solid rgba(169,59,44,.35);
+    padding:2px 9px;
+    flex-shrink:0;
+  }
+  .point h2{
+    font-family:var(--serif);
+    font-size:26px;font-weight:600;
+    letter-spacing:.06em;color:var(--ink);
+    line-height:1.5;
+  }
+  .chapter{
+    font-size:12px;letter-spacing:.16em;
+    color:var(--ink-3);
+    margin-bottom:26px;
+    padding-left:2px;
+  }
+
+  .tag{
+    display:inline-block;
+    font-size:11px;letter-spacing:.26em;
+    padding:1px 8px 1px 9px;
+    border-radius:2px;
+    margin-right:11px;
+    vertical-align:2px;
+    font-family:var(--sans);
+    white-space:nowrap;
+  }
+  .t-thesis{background:rgba(169,59,44,.10);color:var(--cinnabar);}
+  .t-source{background:rgba(31,27,22,.06);color:var(--ink-3);}
+  .t-evidence{background:rgba(74,107,86,.10);color:var(--bamboo);}
+  .t-concl{background:var(--bamboo);color:#F7F4EC;}
+
+  .thesis{
+    font-size:17px;line-height:2;color:var(--ink);
+    margin-bottom:26px;
+    text-align:justify;text-justify:inter-ideograph;
+  }
+
+  blockquote{
+    position:relative;
+    background:var(--cinnabar-soft);
+    border-left:2px solid var(--cinnabar);
+    padding:22px 26px 20px;
+    margin:0 0 28px;
+  }
+  blockquote p{
+    font-family:var(--serif);
+    font-size:17.5px;line-height:1.95;
+    color:var(--ink);
+    letter-spacing:.03em;
+  }
+  blockquote cite{
+    display:block;
+    margin-top:12px;
+    font-style:normal;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    color:var(--ink-3);
+    text-align:right;
+  }
+
+  .evidence{
+    margin-bottom:26px;
+  }
+  .evidence p{
+    margin-bottom:13px;
+    padding-left:2px;
+    text-align:justify;text-justify:inter-ideograph;
+  }
+  .evidence p:last-child{margin-bottom:0;}
+  .evidence strong{color:var(--ink);font-weight:600;}
+  .evidence .dot{
+    color:var(--cinnabar);font-weight:700;margin-right:2px;
+  }
+
+  .conclusion{
+    background:var(--bamboo-soft);
+    border-left:3px solid var(--bamboo);
+    padding:20px 24px 18px;
+    font-size:16.5px;
+    line-height:1.9;
+    color:var(--ink);
+  }
+  .conclusion strong{font-weight:600;}
+
+  /* 结尾 */
+  .outro{
+    margin-top:64px;
+    padding:46px 44px;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-top:2px solid var(--ink);
+  }
+  .outro h3{
+    font-family:var(--serif);
+    font-size:21px;font-weight:600;
+    letter-spacing:.1em;color:var(--ink);
+    margin-bottom:20px;
+  }
+  .outro p{margin-bottom:14px;}
+  .outro p:last-child{margin-bottom:0;}
+
+  footer{
+    padding:52px 0 72px;
+    text-align:center;
+    font-size:12.5px;
+    line-height:2.1;
+    color:var(--ink-3);
+    letter-spacing:.04em;
+  }
+  footer .fseal{
+    font-family:var(--serif);
+    color:var(--cinnabar);
+    letter-spacing:.3em;
+    font-size:12px;
+    margin-bottom:14px;opacity:.7;
+  }
+
+  /* 回到顶部 */
+  .fab{
+    position:fixed;right:24px;
+    width:42px;height:42px;
+    border:1px solid var(--line);
+    background:rgba(252,250,245,.92);
+    color:var(--ink-3);
+    font-size:15px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:.25s;
+    backdrop-filter:blur(4px);
+    z-index:20;
+  }
+  .fab:hover{border-color:var(--cinnabar);color:var(--cinnabar);}
+  #top{bottom:28px;opacity:0;pointer-events:none;}
+  #top.show{opacity:1;pointer-events:auto;}
+  #print{bottom:80px;}
+
+  /* 响应式 */
+  @media (max-width:820px){
+    .side-mark{display:none;}
+    .toc-grid{grid-template-columns:repeat(2,1fr);}
+    .point{padding:36px 26px 34px;}
+    .big-num{font-size:78px;right:16px;top:12px;}
+    .point h2{font-size:22px;}
+    .outro{padding:34px 26px;}
+    .hero{padding:78px 0 48px;}
+  }
+  @media (max-width:480px){
+    body{font-size:16px;}
+    .wrap{padding:0 18px;}
+    .point{padding:30px 20px 28px;}
+    blockquote{padding:18px 18px 16px;}
+    blockquote p{font-size:16.5px;}
+    .big-num{font-size:64px;opacity:.8;}
+    .conclusion{padding:18px 18px 16px;font-size:16px;}
+    .hero .lead{font-size:15.5px;line-height:2;}
+    .toc-grid a{font-size:13px;}
+    #print{display:none;}
+    #top{right:12px;bottom:14px;width:36px;height:36px;font-size:13px;}
+    #top.show{opacity:.72;}
+  }
+
+  /* 打印 */
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    #progress,#top,#print,.side-mark,.seal{display:none;}
+    .hero{padding:0 0 18pt;}
+    .point,.outro{
+      break-inside:avoid;
+      page-break-inside:avoid;
+      box-shadow:none;
+      background:#fff;
+      margin-bottom:14pt;
+    }
+    .toc{page-break-after:always;}
+    a{color:inherit;text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="side-mark">Autobiography　本杰明·富兰克林</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="seal">富兰克林</div>
+    <h1>富兰克林自传</h1>
+    <p class="sub">十二个核心论点 · 现代读法</p>
+    <div class="rule"></div>
+    <p class="lead">
+      《富兰克林自传》（1791）是美国最早的“个人成长方法论”：<strong>一个印刷学徒如何通过自律、自学、写作和公共事务，成为科学家、外交家和建国者</strong>。
+      全书骨架是十三项美德计划、Junto 读书会、写作练习、谦逊表达和公益事业——每一条都可量化、可复用。<br><br>
+      下面十二个模块按原书框架提炼：一句论点、一段原书观点（通行中译本）、一组来自今天生活的论据、一句能直接用的结论。
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <div class="toc-title">目 录</div>
+        <div class="toc-grid">
+      <a href="#p01"><span>01</span>十三美德</a>
+      <a href="#p02"><span>02</span>一次一项</a>
+      <a href="#p03"><span>03</span>每日自省</a>
+      <a href="#p04"><span>04</span>节俭勤勉</a>
+      <a href="#p05"><span>05</span>早睡早起</a>
+      <a href="#p06"><span>06</span>Junto 读书会</a>
+      <a href="#p07"><span>07</span>写作练习</a>
+      <a href="#p08"><span>08</span>谦逊表达</a>
+      <a href="#p09"><span>09</span>善行声誉</a>
+      <a href="#p10"><span>10</span>节制饮食</a>
+      <a href="#p11"><span>11</span>避免争论</a>
+      <a href="#p12"><span>12</span>印刷复利</a>
+    </div>
+  </nav>
+
+    <main>
+
+    <section class="point" id="p01">
+      <div class="big-num">01</div>
+      <div class="point-head">
+        <span class="idx">壹</span>
+        <h2>十三项美德计划</h2>
+      </div>
+      <div class="chapter">自传 · 道德完善计划</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>品格不是天生的，是可以拆解、训练、量化的。</p>
+
+      <blockquote>
+        <p>“我提出了十三种德行……希望在某个阶段能够做到这一切。”</p>
+        <cite>——《富兰克林自传》（Benjamin Franklin 著，通行中译本，下同）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>十三项美德：节制、缄默、秩序、决心、节俭、勤奋、真诚、正直、中庸、清洁、平静、贞洁、谦逊——每项都对应一个可观察的行为。</p>
+        <p><span class="dot">·</span>现代人把它翻译成 KPI：不是“我要变好”，而是“本周我要做到哪几条”。</p>
+        <p><span class="dot">·</span>品格像肌肉，不量化就练不出来。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>把“我想成为什么样的人”拆成十三条，品格就从愿望变成了计划。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p02">
+      <div class="big-num">02</div>
+      <div class="point-head">
+        <span class="idx">贰</span>
+        <h2>一次只专注一项美德</h2>
+      </div>
+      <div class="chapter">自传 · 道德完善计划</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>贪多嚼不烂。一次练一项，让每一项都内化成习惯。</p>
+
+      <blockquote>
+        <p>“我一次只专注于一项美德……当我掌握了一项，再开始下一项。”</p>
+        <cite>——《富兰克林自传》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>同时戒烟、早起、健身、存钱的人，大多在第三周全部放弃；一次只练一项，成功率天差地别。</p>
+        <p><span class="dot">·</span>富兰克林用十三周完成一轮，一年循环四次——慢，但每一项都真正留下。</p>
+        <p><span class="dot">·</span>现代行为科学证实：习惯堆叠的成功率，远低于单点突破。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>少即是多。</strong>一次练透一项，胜过十三项一起崩盘。
+      </div>
+    </section>
+
+    <section class="point" id="p03">
+      <div class="big-num">03</div>
+      <div class="point-head">
+        <span class="idx">叁</span>
+        <h2>每日自省与打卡</h2>
+      </div>
+      <div class="chapter">自传 · 道德完善计划</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>不记录，就不存在；记录了，才知道哪里破了洞。</p>
+
+      <blockquote>
+        <p>“我做了一本小册子，每一项美德占一页……我用黑点标记当天的过失。”</p>
+        <cite>——《富兰克林自传》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>富兰克林的表格是原始的“打卡 App”：每天对照，黑点即破功，比模糊的“感觉自己最近还行”精确得多。</p>
+        <p><span class="dot">·</span>现代人用备忘录、习惯追踪 App 复刻同一件事：没有记录，记忆会替你说谎。</p>
+        <p><span class="dot">·</span>自省不是自责，是定位——知道哪里破了，才知道补哪里。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>每天 30 秒的复盘，胜过一年一次的悔恨。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p04">
+      <div class="big-num">04</div>
+      <div class="point-head">
+        <span class="idx">肆</span>
+        <h2>节俭与勤勉</h2>
+      </div>
+      <div class="chapter">自传 · 早年经历</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>富兰克林的原始资本不是天赋，是勤勉加节俭——这两样人人可得。</p>
+
+      <blockquote>
+        <p>“勤勉是好运之母。”（Diligence is the mother of good luck.）</p>
+        <cite>——《富兰克林自传》（意译，源自 Poor Richard）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>从印刷学徒到出版商，他的第一桶金不是靠风口，是靠每天早开工、晚收工、周末不歇。</p>
+        <p><span class="dot">·</span>节俭不是抠门，是把“可花可不花”的钱省下来，换成“必须花”的投资——这是普通人唯一可控的杠杆。</p>
+        <p><span class="dot">·</span>现代对应：主业之外建立第二收入曲线的第一步，是先存下 6 个月生活费的安全垫。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>天赋决定上限，勤勉和节俭决定下限。</strong>下限高的人，上限不会低。
+      </div>
+    </section>
+
+    <section class="point" id="p05">
+      <div class="big-num">05</div>
+      <div class="point-head">
+        <span class="idx">伍</span>
+        <h2>早睡早起</h2>
+      </div>
+      <div class="chapter">自传 · 日常作息</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>规律作息不是老年人的专利，是生产率的底层基础设施。</p>
+
+      <blockquote>
+        <p>“早睡早起使人健康、富有、明智。”（Early to bed and early to rise makes a man healthy, wealthy, and wise.）</p>
+        <cite>——Poor Richard's Almanack（富兰克林化名谚语集）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>富兰克林把早晨定为“问问自己今天要做什么好事”，晚上定为“今天我做了什么好事”——两段安静时间，是他一天的框架。</p>
+        <p><span class="dot">·</span>现代研究：睡眠规律者比睡眠时长相同但不规律者，认知表现更高、情绪更稳。</p>
+        <p><span class="dot">·</span>早起的关键不在“早”，在“规律”——生物钟喜欢可预测性。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>不是早起的神话，是规律的复利。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p06">
+      <div class="big-num">06</div>
+      <div class="point-head">
+        <span class="idx">陆</span>
+        <h2>终身自学：Junto 读书会</h2>
+      </div>
+      <div class="chapter">自传 · 费城时期</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>没有大学文凭，就用读书会和实践把自己“自定义毕业”。</p>
+
+      <blockquote>
+        <p>“我们成立了一个俱乐部……每周五晚上聚会，讨论道德、政治或哲学问题。”</p>
+        <cite>——《富兰克林自传》（Junto 读书会）</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>富兰克林没上过大学，但他和 12 个志同道合的年轻人每周互相提问、互相辩论、互相督促——这是 18 世纪的“学习社群”。</p>
+        <p><span class="dot">·</span>现代对应：读书会、学习小组、付费社群，本质都是 Junto；区别在于是否真讨论、真输出。</p>
+        <p><span class="dot">·</span>一个人走得快，一群人走得久——找到你的 Junto。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>学历可以没有，学习不能没有。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p07">
+      <div class="big-num">07</div>
+      <div class="point-head">
+        <span class="idx">柒</span>
+        <h2>写作改变命运</h2>
+      </div>
+      <div class="chapter">自传 · 早年写作练习</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>写作不是文采，是思维的训练场，也是普通人最便宜的杠杆。</p>
+
+      <blockquote>
+        <p>“我非常喜欢读书……写作对我大有裨益。”</p>
+        <cite>——《富兰克林自传》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>富兰克林把《旁观者》文章改写成诗，再改写回散文，对比原文找差距——这是刻意的“仿写练习”。</p>
+        <p><span class="dot">·</span>写作倒逼思考：说不清楚的，往往也是没想清楚的。</p>
+        <p><span class="dot">·</span>现代杠杆：写作是少数“一次劳动、多次分发”的技能，一篇好文章的影响力可以持续多年。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>写作是普通人最便宜的“自我出版”。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p08">
+      <div class="big-num">08</div>
+      <div class="point-head">
+        <span class="idx">捌</span>
+        <h2>谦逊表达</h2>
+      </div>
+      <div class="chapter">自传 · 谈话风格</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>少用“肯定”“无疑”，多用“我猜想”“在我看来”——姿态放低，说服力反而上升。</p>
+
+      <blockquote>
+        <p>“我从不使用‘肯定地’‘无疑地’……而说‘我猜想’‘在我看来’。”</p>
+        <cite>——《富兰克林自传》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>富兰克林发现，强硬表达激起对抗，谦逊表达反而让人认真考虑——说服的胜负手不在内容，在姿态。</p>
+        <p><span class="dot">·</span>现代沟通里，把“你错了”换成“我有个不同看法，想听听你的意见”，冲突立刻降级。</p>
+        <p><span class="dot">·</span>谦逊不是示弱，是给对方的自尊心留出空间。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>说服的最高境界，是让对方觉得结论是他自己得出的。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p09">
+      <div class="big-num">09</div>
+      <div class="point-head">
+        <span class="idx">玖</span>
+        <h2>用善行建立声誉</h2>
+      </div>
+      <div class="chapter">自传 · 公共事务</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>声誉不是宣传出来的，是一件一件具体的事做出来的。</p>
+
+      <blockquote>
+        <p>“我开始为公众做些有益的事……这是我一生中最愉快的时光。”</p>
+        <cite>——《富兰克林自传》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>富兰克林创办费城第一家公共图书馆、第一支消防队、第一所大学——每一件都是具体的公共产品，不是口号。</p>
+        <p><span class="dot">·</span>现代对应：个人品牌不是自我介绍，是持续输出的“可复用价值”——一篇文章、一个工具、一次分享。</p>
+        <p><span class="dot">·</span>声誉是复利，你做的每一件具体的事，都是给未来存的本金。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>声誉是做出来的，不是喊出来的。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p10">
+      <div class="big-num">10</div>
+      <div class="point-head">
+        <span class="idx">拾</span>
+        <h2>节制饮食</h2>
+      </div>
+      <div class="chapter">自传 · 十三美德之首</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>节制不是苦行，是让身体和大脑始终保持在“可用状态”。</p>
+
+      <blockquote>
+        <p>“吃不至于呆滞，喝不至于高扬。”（Eat not to dullness; drink not to elevation.）</p>
+        <cite>——《富兰克林自传》十三美德之一</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>富兰克林把节制放在十三美德之首，因为它直接决定另外十二项的执行质量。</p>
+        <p><span class="dot">·</span>现代对应：过量咖啡因、酒精、高糖饮食，都在悄悄降低你的认知带宽——节制是保持“硬件”可用。</p>
+        <p><span class="dot">·</span>“不吃到呆滞”比“吃什么”更重要——多数人的问题不是营养不均衡，是过量。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>身体是你所有计划的硬件。</strong>硬件不过热，软件才能跑。
+      </div>
+    </section>
+
+    <section class="point" id="p11">
+      <div class="big-num">11</div>
+      <div class="point-head">
+        <span class="idx">拾壹</span>
+        <h2>避免争论</h2>
+      </div>
+      <div class="chapter">自传 · 谈话风格</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>争论赢了道理，输了关系；不争论，才能赢到最后。</p>
+
+      <blockquote>
+        <p>“我避免一切直接反驳……采用‘我猜想’‘我认为’的表达方式。”</p>
+        <cite>——《富兰克林自传》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>富兰克林发现，当众指出对方错误会激起防御，用提问和暗示让对方自己发现，效果反而更好。</p>
+        <p><span class="dot">·</span>现代沟通里，“你说得对，但我补充一点”比“你错了”更能达成共识。</p>
+        <p><span class="dot">·</span>争论的胜负是零和的，共识的达成是正和的。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>不争，是最高的争。</strong>
+      </div>
+    </section>
+
+    <section class="point" id="p12">
+      <div class="big-num">12</div>
+      <div class="point-head">
+        <span class="idx">拾贰</span>
+        <h2>印刷与复利</h2>
+      </div>
+      <div class="chapter">自传 · 出版事业</div>
+
+      <p class="thesis"><span class="tag t-thesis">论点</span>声誉、技能、人脉，一旦建立，会像印刷机一样自动复制价值。</p>
+
+      <blockquote>
+        <p>“我从事印刷业……它使我结识了许多有用的人。”</p>
+        <cite>——《富兰克林自传》</cite>
+      </blockquote>
+
+      <div class="evidence">
+        <span class="tag t-evidence">今证</span>
+        <p><span class="dot">·</span>印刷机是 18 世纪的“自媒体”：一次排版，多次印刷，成本递减，影响力递增。</p>
+        <p><span class="dot">·</span>富兰克林用报纸、年鉴、公共事务不断放大自己的声誉——这是最早的“内容复利”。</p>
+        <p><span class="dot">·</span>现代对应：写作、开源、演讲，都是“印刷机”——关键是持续输出，让价值自动复制。</p>
+      </div>
+
+      <div class="conclusion">
+        <span class="tag t-concl">结论</span><strong>找到你的“印刷机”，让价值自己复制。</strong>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="outro">
+    <h3>写在最后</h3>
+    <p>这本书最动人的地方在于：<strong>富兰克林没有天赋异禀，他只是把普通人能做的事做到了极致</strong>——每天记录、每周讨论、每次练习、每年复盘。</p>
+    <p>它和《原子习惯》是同一套力学：富兰克林用 18 世纪的打卡表格，验证了 21 世纪的行为科学。区别在于，他不仅改变自己，还用公共事务改变了社会。</p>
+    <p>原书观点引用自通行中译本，个别条目为忠实意译并已在出处标注。这份整理是读书提纲，不替代原书。</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="fseal">美德 · 复利</div>
+  <div>本文所引为《富兰克林自传》（Benjamin Franklin 著，通行中译本）核心观点节选；现代解读为生活化类比。</div>
+  <div>内容仅供阅读参考。</div>
+</footer>
+
+<button id="print" class="fab" aria-label="打印或另存为 PDF" title="打印 / 存为 PDF">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9V3h12v6"></path>
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+    <rect x="6" y="14" width="12" height="7"></rect>
+  </svg>
+</button>
+<button id="top" class="fab" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var bar = document.getElementById('progress');
+  var topBtn = document.getElementById('top');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100) + '%';
+    if((h.scrollTop || document.body.scrollTop) > 600){
+      topBtn.classList.add('show');
+    } else {
+      topBtn.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  document.getElementById('print').addEventListener('click', function(){
+    window.print();
+  });
+})();
+</script>
+
+</body>
+</html>

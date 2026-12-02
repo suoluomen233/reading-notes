@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人认知操作系统 v1.0</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#fffdf8; --ink:#2b2620; --ink2:#5c5548; --ink3:#8c8577;
+  --line:#e6e0d2; --red:#b03a2e; --teal:#2f6f6a; --gold:#a8873d;
+  --redbg:#f7ebe7; --tealbg:#e9f1ef; --goldbg:#f6f1e4;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.9;font-size:15.5px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px 80px}
+header.hero{padding:64px 22px 40px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#faf7f0,var(--bg))}
+.hero .kicker{display:inline-block;font-size:12.5px;letter-spacing:.35em;color:var(--gold);border:1px solid var(--gold);padding:4px 14px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-family:var(--serif);font-size:40px;font-weight:700;letter-spacing:.04em;color:var(--ink);margin-bottom:10px}
+.hero .sub{font-size:15px;color:var(--ink2);letter-spacing:.1em}
+.hero .meta{margin-top:22px;font-size:13px;color:var(--ink3);display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
+.hero .meta span b{color:var(--ink2);font-weight:600}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 30px;margin:34px 0 8px}
+nav.toc h2{font-size:13px;letter-spacing:.2em;color:var(--ink3);margin-bottom:16px;font-weight:600}
+nav.toc ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+nav.toc a{color:var(--ink2);text-decoration:none;font-size:14.5px;border-bottom:1px dashed transparent;padding:3px 0;display:inline-flex;gap:10px}
+nav.toc a:hover{color:var(--red);border-bottom-color:var(--red)}
+nav.toc a i{color:var(--gold);font-style:normal;font-weight:700}
+section.block{margin-top:52px}
+.block-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:26px}
+.block-head .no{font-family:var(--serif);font-size:15px;color:var(--red);font-weight:700;letter-spacing:.08em}
+.block-head h2{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:.03em}
+.block-head .en{font-size:12px;color:var(--ink3);letter-spacing:.12em;margin-left:auto}
+.block-intro{font-size:15px;color:var(--ink2);margin-bottom:26px;padding:14px 18px;background:var(--goldbg);border-left:3px solid var(--gold);border-radius:0 8px 8px 0}
+.sec-title{margin:34px 0 18px;font-size:18px;font-weight:700;color:var(--teal);display:flex;align-items:center;gap:10px}
+.sec-title::before{content:"";width:6px;height:20px;background:var(--teal);border-radius:3px}
+.model{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:22px;break-inside:avoid}
+.model.core{border:1.5px solid var(--red);box-shadow:0 2px 16px rgba(176,58,46,.06)}
+.model .m-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.model .m-head .rank{font-family:var(--serif);font-size:15px;color:var(--red);font-weight:700}
+.model .m-head h3{font-size:19px;font-weight:700;letter-spacing:.02em}
+.model .m-head .src{font-size:12.5px;color:var(--ink3);background:var(--tealbg);padding:2px 10px;border-radius:999px}
+.model.core .m-head .src{background:var(--redbg);color:var(--red)}
+.model .tag{display:inline-block;font-size:11px;color:#fff;padding:2px 8px;border-radius:4px;margin-right:6px;font-weight:600}
+.model .tag.core{background:var(--red)}
+.model .field{margin-top:10px}
+.model .field .k{font-weight:700;color:var(--ink);font-size:14px;display:block;margin-bottom:2px}
+.model .field .k b{color:var(--teal);font-weight:700}
+.model .field ul{margin:2px 0 0 0;padding-left:0;list-style:none}
+.model .field ul li{padding:2px 0 2px 16px;position:relative;color:var(--ink2);font-size:14.5px}
+.model .field ul li::before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.model .def{background:var(--tealbg);border-radius:8px;padding:10px 14px;font-size:14.5px;color:var(--ink);margin-top:8px}
+.model .def b{color:var(--teal)}
+.model .formula{font-family:var(--serif);background:var(--goldbg);border-radius:8px;padding:10px 14px;font-size:14.5px;margin-top:8px;color:var(--ink)}
+.model .formula b{color:var(--gold)}
+.model .case{background:#fbf7ee;border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:9px 14px;font-size:14px;color:var(--ink2);margin-top:8px}
+.model .case b{color:var(--gold)}
+.model .drill{font-size:14px;color:var(--ink2);margin-top:8px;background:var(--redbg);border-radius:8px;padding:9px 14px}
+.model .drill b{color:var(--red)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw::before{content:"← 表格可左右滑动查看完整内容 →";display:none}
+table{width:100%;border-collapse:collapse;background:var(--card);margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--tealbg);color:var(--teal);font-weight:700;font-size:13.5px}
+td .k{font-weight:700;color:var(--ink)}
+tr:nth-child(even) td{background:#fbf9f3}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.step .n{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;margin-right:10px}
+.step h4{display:inline;font-size:16px;font-weight:700}
+.step .body{margin-top:8px;color:var(--ink2);font-size:14.5px}
+.step .tpl{margin-top:10px;background:#fbf7ee;border:1px dashed var(--gold);border-radius:8px;padding:12px 14px;font-size:13.5px;font-family:var(--serif);color:var(--ink2);white-space:pre-wrap}
+.principle{background:var(--card);border-left:3px solid var(--teal);border-radius:0 10px 10px 0;padding:11px 16px;margin-bottom:9px;font-size:14.5px;color:var(--ink2);break-inside:avoid}
+.principle b{color:var(--teal)}
+.principle .pno{color:var(--gold);font-weight:700;margin-right:8px;font-size:13px}
+.notice{background:var(--redbg);border:1px solid #e8c9c0;border-radius:10px;padding:14px 18px;margin:16px 0;font-size:14.5px;color:var(--ink)}
+.notice b{color:var(--red)}
+.checklist{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:12px 0}
+.checklist li{margin:6px 0 6px 4px;list-style:none;padding-left:26px;position:relative;font-size:14.5px;color:var(--ink2)}
+.checklist li::before{content:"☐";position:absolute;left:0;color:var(--teal);font-size:15px}
+.outro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-top:52px}
+.outro h3{font-family:var(--serif);font-size:22px;margin-bottom:16px;color:var(--red)}
+.outro p{font-size:14.5px;color:var(--ink2);margin-bottom:10px}
+footer{margin-top:60px;text-align:center;font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:24px}
+footer .fseal{font-family:var(--serif);font-size:16px;color:var(--gold);letter-spacing:.2em;margin-bottom:8px}
+.fab{position:fixed;right:22px;width:42px;height:42px;border:1px solid var(--line);background:rgba(255,253,248,.94);color:var(--ink3);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s;backdrop-filter:blur(4px);z-index:20;border-radius:10px}
+.fab:hover{border-color:var(--red);color:var(--red)}
+#top{bottom:26px;opacity:0;pointer-events:none}
+#top.show{opacity:1;pointer-events:auto}
+#print{bottom:78px}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--red);width:0;z-index:50}
+@media(max-width:820px){
+  nav.toc ol{grid-template-columns:1fr}
+  .hero h1{font-size:30px}
+}
+@media(max-width:480px){
+  body{font-size:14.5px}
+  .wrap{padding:0 14px 60px}
+  nav.toc{padding:20px 18px}
+  .model{padding:18px 16px}
+  nav.toc a{font-size:13.5px}
+  #print{display:none}
+  #top{right:12px;bottom:14px;width:36px;height:36px;font-size:13px}
+  #top.show{opacity:.72}
+}
+@media print{
+  .fab,#progress{display:none}
+  body{background:#fff;font-size:12px;line-height:1.7}
+  .model,.principle,.step{box-shadow:none}
+  .wrap{max-width:100%;padding:0}
+  section.block{margin-top:26px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero">
+  <span class="kicker">PERSONAL COGNITIVE OPERATING SYSTEM</span>
+  <h1>个人认知操作系统 v1.0</h1>
+  <div class="sub">基于七部经典读书笔记的系统化整理</div>
+  <div class="meta">
+    <span>版本 <b>v1.0</b></span>
+    <span>模块 <b>六大部分</b></span>
+    <span>素材 <b>7 本书</b></span>
+    <span>字数 <b>约 3.5 万字</b></span>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc">
+  <h2>系统总目录</h2>
+  <ol>
+    <li><a href="#p1"><i>壹</i>思维模型库 · 100 个</a></li>
+    <li><a href="#p2"><i>贰</i>认知偏误对照表 · 30 条</a></li>
+    <li><a href="#p3"><i>叁</i>决策流程 SOP</a></li>
+    <li><a href="#p4"><i>肆</i>个人原则清单 · 50 条</a></li>
+    <li><a href="#p5"><i>伍</i>知识内化机制</a></li>
+    <li><a href="#p6"><i>陆</i>使用手册</a></li>
+  </ol>
+</nav>
+
+<div class="block-intro" style="margin-top:26px">
+  <b>这套系统是什么：</b>把散落在《黄帝内经》《易经》《道德经》《原子习惯》《原则》《高效能人士的七个习惯》《富兰克林自传》七本书里的方法，收敛成一套可每天调用的操作系统——<b>100 个思维模型</b>用来理解世界，<b>30 条偏误</b>用来防坑，<b>决策 SOP</b>用来做选择，<b>50 条原则</b>用来约束行为，<b>知识内化机制</b>用来把输入变成能力，<b>使用手册</b>用来让整套系统转起来。<br><br>
+  <b>怎么读：</b>第一部分是"词典"，不必一次读完，遇到具体问题再查；第二部分到第六部分是"操作手册"，建议按顺序读一遍，然后落地到每天。
+</div>
+<section class="block" id="p1">
+  <div class="block-head">
+    <span class="no">壹</span>
+    <h2>思维模型库 · 100 个</h2>
+    <span class="en">MENTAL MODELS</span>
+  </div>
+  <div class="block-intro">
+    按重要性排序，<b>前 20 个为核心模型</b>（详细展开），后 80 个为常用模型（保持完整格式、精简表述）。每个模型均包含：名称与出处、一句话定义、底层逻辑公式、适用场景 3 个、误用场景 2 个、真实案例拆解、5 分钟自测练习。
+  </div>
+
+  <div class="sec-title">核心模型 · 前 20</div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">01</span><h3>复利效应</h3><span class="src">出处：《原子习惯》James Clear</span></div>
+    <div class="field def"><b>一句话定义：</b>微小的持续改进，经过时间指数放大后，会变成天壤之别的结果。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>结果 = 起点 × (1 + r)<sup>n</sup>。r 是每天的小改进，n 是持续的天数；r 越大 n 越长，差距越夸张。逆向同理：每天退步 1%，一年后趋近于零。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>每天用 30 分钟打磨一项核心技能（写、讲、数据），一年后成为团队里不可替代的人。</li>
+      <li><b>生活：</b>每月固定存下收入的 10%，复利不是本金翻倍，而是"存"这个动作养成的纪律。</li>
+      <li><b>学习：</b>每天读 20 页专业书，一年 20 多本，三年后形成别人难以追赶的认知密度。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>用在"不可积累"的事上：刷短视频"学碎片知识"，看似每天输入，实为 n 无限大、r 接近零。</li>
+      <li>误以为复利是线性的：前 90% 时间里曲线几乎是平的，因"没效果"而中途放弃，恰好错过拐点。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>巴菲特 99% 的财富在 50 岁后获得——不是因为晚年突然开窍，而是 10 岁开始投资、年化 20% 左右跑了 70 年。结论：起点普通不重要，重要的是 <b>r 为正 + n 足够长 + 从不打断</b>。</div>
+    <div class="field drill"><b>5 分钟自测：</b>写下你每天雷打不动做的一件事（哪怕是 10 分钟），再算一笔账——如果坚持 3 年，它会累积成什么？如果现在停掉，3 年后会失去什么？</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">02</span><h3>第一性原理</h3><span class="src">出处：亚里士多德／马斯克</span></div>
+    <div class="field def"><b>一句话定义：</b>回到事物不可再分的底层事实重新推导，而不是在别人的结论上继续类比。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>问题 → 拆解到"不可再分的基本事实" → 从事实重新推理 → 得出新解。类比是"别人怎么做，我照着改"；第一性原理是"这件事本质上是什么，我重做一遍"。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>产品定价被"行业惯例"绑架时，拆到成本 + 客户愿意付的价值，往往能重构出全新方案。</li>
+      <li><b>生活：</b>纠结"要不要买房"时，回到"房子对我的核心功能是什么"，答案比跟着舆论走清晰。</li>
+      <li><b>学习：</b>记不住公式时，回到定义和最基础的定律自己推一遍，胜过背十遍结论。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>把"拆解"当成"抬杠"：无休止地问"为什么"却没有产出，拆到底是为了重新搭，不是为了拆碎。</li>
+      <li>用在人际、审美、情感等不可量化的领域——那里没有"基本事实"，硬拆只会显得不通人情。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>马斯克造火箭时，同行报价"买一枚 6500 万美元"；他拆到原材料成本（铝合金、钛、燃料）只占约 2%，于是自造，成本降到几千万。他拆的不是"别人卖多少"，而是"火箭本质由什么构成"。</div>
+    <div class="field drill"><b>5 分钟自测：</b>选一个你最近纠结的决策，问三遍"这件事最底层的事实是什么"，把每一层都写下来，看最后一行和最初的想法差多远。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">03</span><h3>二八法则（帕累托法则）</h3><span class="src">出处：帕累托／经济学</span></div>
+    <div class="field def"><b>一句话定义：</b>多数结果由少数关键因素决定，找到并重仓那 20%。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>20% 的投入 → 80% 的产出。它不是精确比例，而是一个方向：<b>产出分布极度不均匀，抓主要矛盾比均匀用力更划算</b>。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>复盘业绩时找出贡献 80% 收入的 20% 客户，把服务资源向它们倾斜。</li>
+      <li><b>生活：</b>衣柜里常穿的永远是那 20%，精简掉其余，省下的时间和决策力远超想象。</li>
+      <li><b>学习：</b>考试 80% 的分数来自 20% 的核心考点，先吃透它们再刷边角。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>用它逃避"长尾但必要"的事：安全检查、基础维护虽不产生 80% 收益，省略却会带来灾难。</li>
+      <li>机械套"20% 就够"：把本应做满 100% 的关键环节（手术、质检）也砍到 20%。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>一家 SaaS 公司盘点发现 20% 的功能贡献了 80% 的使用时长，而 80% 的功能只被 20% 的人偶尔打开。砍掉低使用功能后，维护成本降一半、体验反升——因为用户要的不是多，是顺。</div>
+    <div class="field drill"><b>5 分钟自测：</b>把本周做过的事列出来，标出真正推动结果的 20%；再问自己：下周能否把省下的 80% 时间，多投给那 20%？</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">04</span><h3>系统思维</h3><span class="src">出处：《原则》／系统论</span></div>
+    <div class="field def"><b>一句话定义：</b>看要素之间的连接与反馈回路，而不是只看孤立的零件。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>结果 ← 结构 ← 反馈回路。系统由"要素 + 连接 + 目标"构成；改变单个要素往往无效，<b>改变连接方式或目标才是杠杆点</b>。常见的回路：正反馈（自我强化）、负反馈（自我校正）。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>团队反复出错，别急着换人，先看流程、工具、激励机制这些"连接"哪里断了。</li>
+      <li><b>生活：</b>减肥失败不是意志问题，是"熬夜→外卖→不运动"的反馈回路，改回路比改决心有效。</li>
+      <li><b>学习：</b>学不会不是脑子笨，是"输入→练习→反馈"链条里缺了反馈环节。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>把简单问题复杂化：一句话能说清的事，非要画成系统图，反而制造沟通成本。</li>
+      <li>只画图不动手：沉迷分析结构，却从不改动任何一条连接，系统图成了拖延的借口。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>公司业绩下滑，老板直觉是"销售不努力"。用系统视角一看，链条是"产品缺陷→客户流失→销售背锅→士气下降→更卖不动"。真正杠杆点是修产品，不是再压销售。</div>
+    <div class="field drill"><b>5 分钟自测：</b>挑一个反复出现的问题，画三个圈（要素），用箭头连起来（连接），标注每条箭头是"增强"还是"抑制"，找出那条最关键的回路。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">05</span><h3>二阶思维</h3><span class="src">出处：霍华德·马克斯《投资最重要的事》</span></div>
+    <div class="field def"><b>一句话定义：</b>不只问"做了会怎样"，还要问"然后呢、再然后呢"。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>决策价值 = 直接结果 + 二阶结果 + 三阶结果（加总）。<b>一阶直觉常常与二阶后果相反</b>：眼前舒服的，长期往往有害；眼前难受的，长期常常有益。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>接一个"钱多但会拖垮身体/口碑"的项目前，想清楚二阶代价是什么。</li>
+      <li><b>生活：</b>刷手机的一阶是爽，二阶是晚睡，三阶是第二天低效——想清链子再决定。</li>
+      <li><b>学习：</b>抄答案一阶是省时间，二阶是没学会，三阶是考试和未来还债。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>无限推演到"蝴蝶效应"：二阶够用，推到十阶只会瘫痪决策。</li>
+      <li>用"可能有坏后果"否决一切新尝试——二阶思维是评估，不是恐吓。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>公司为冲季度销量打五折，一阶是销量暴增；二阶是品牌变"便宜货"、老客户觉得被耍；三阶是下季度恢复原价卖不动。看清三阶的人，宁可用别的方式冲量，也不透支价格。</div>
+    <div class="field drill"><b>5 分钟自测：</b>拿一个你正想做的决定，写下"直接结果 → 然后 → 再然后"，至少推两层，看最深处的结果你能否接受。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">06</span><h3>机会成本</h3><span class="src">出处：经济学</span></div>
+    <div class="field def"><b>一句话定义：</b>做一件事的真正代价，是你因此放弃的那个最好选择。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>真实成本 = 显性成本 + 隐性机会成本。时间、注意力、精力都是稀缺资源；<b>"免费"的东西往往最贵，因为你付出了本可用于别处的时间</b>。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>接私活前算一算：这几个小时若用来做主业，会不会升值更多？</li>
+      <li><b>生活：</b>纠结"要不要为了省钱多花 2 小时排队"，本质是在问这 2 小时值不值。</li>
+      <li><b>学习：</b>报一门课之前，先问"同样的时间和钱，有没有回报更高的选择"。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>把"我本可以"当悔恨工具：机会成本是决策前的标尺，不是决策后的自责。</li>
+      <li>过度计算导致无法选择：连吃饭都算机会成本，反而耗尽决策力。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>有人为了"免费"的赠品去排队两小时，看似没花钱；若他把这两小时用来做一小时 200 元的副业，机会成本就是 400 元。所谓免费，其实是把时间打折卖掉了。</div>
+    <div class="field drill"><b>5 分钟自测：</b>写出你下周最花时间的 3 件事，各自标一个"如果不做它，我能做的最有价值的事是什么"，比一比真实收益。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">07</span><h3>反脆弱</h3><span class="src">出处：纳西姆·塔勒布《反脆弱》</span></div>
+    <div class="field def"><b>一句话定义：</b>让自己不是"扛得住"波动，而是"从波动和压力中获益"。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>脆弱：波动→受损；强韧：波动→不变；反脆弱：波动→更强。构建方式：<b>保留冗余 + 可选的杠杆 + 小步试错 + 避免"致命一击"的下行风险</b>。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>在岗时保持"可被需要的第二技能"，让裁员从灾难变成换赛道的机会。</li>
+      <li><b>生活：</b>存 6 个月应急金——它不是收益，是让你在市场下跌时不被迫贱卖的"冗余"。</li>
+      <li><b>学习：</b>用"小步快试"学新技能：快速做个小作品暴露问题，比闷头学半年更反脆弱。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>把它当成"故意冒险"的借口：反脆弱的前提是控制下行（最多输多少），不是无限上杠杆。</li>
+      <li>用"要反脆弱"逃避稳定积累——没有底子的折腾，只是脆弱的另一种形态。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>同一场行业波动，只靠单一客户的公司倒下（脆弱），有备选方案的公司没受影响（强韧），而提前布局多渠道的公司反而抢到对手腾出的市场（反脆弱）。差异不在运气，在结构。</div>
+    <div class="field drill"><b>5 分钟自测：</b>写下你最大的一个风险点，问自己：如果它明天发生，我受损、不变还是反而有机会？再设计一个"让坏事变成机会"的结构。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">08</span><h3>沉没成本谬误</h3><span class="src">出处：行为经济学</span></div>
+    <div class="field def"><b>一句话定义：</b>已经花掉、无法收回的成本，不该影响你接下来的决策。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>理性决策 = 只看未来增量（还值不值得继续），不看过去存量（已经花了多少）。<b>"我都坚持这么久了"是亏损，不是坚持的理由</b>。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>项目投入很大但方向已被证伪，果断止损，而不是"再投一点挽回"。</li>
+      <li><b>生活：</b>电影不好看就离场、股票基本面变了就卖、买了不穿的衣服就捐——过去的钱已经沉没。</li>
+      <li><b>学习：</b>学了一年的方向发现不适合，换赛道不等于浪费，硬撑才是浪费。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>把"短期没起色"误判为"该止损"：复利和刻意练习的前期都很难看，需要区分"平台期"和"死路"。</li>
+      <li>用来逃避责任："已经这样了"不该成为不收拾烂摊子的理由。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>恋爱里常见的"在一起五年了舍不得分"，是把五年当成了继续的理由。真正的问法是：<b>如果今天刚认识这个人，我还会选择 ta 吗？</b>会，就继续；不会，五年的沉没成本不该绑架余生。</div>
+    <div class="field drill"><b>5 分钟自测：</b>找一件你因为"已经投入很多"而硬撑的事，写下："假如我今天从零开始，我会怎么选？"对比现在的坚持，看差距。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">09</span><h3>能力圈</h3><span class="src">出处：巴菲特／芒格</span></div>
+    <div class="field def"><b>一句话定义：</b>知道自己懂什么、不懂什么，只在懂的地方下重注。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>长期赢 = 待在能力圈内 × 足够次数。圈的大小不重要，<b>知道自己圈子的边界在哪儿，比圈子大小更重要</b>。圈外的事，不碰或少碰。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>接项目、换岗位前，先判断这是不是你的能力圈，还是只是"看起来能学"。</li>
+      <li><b>生活：</b>投资只投自己看得懂的资产；看不懂的，涨再多也不是你的钱。</li>
+      <li><b>学习：</b>先在一个领域建立深度，再谈跨界——跨界是能力圈的迁移，不是跳出去裸泳。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>把能力圈当成"舒适区"的遮羞布：能力圈可以且应该缓慢扩大，但不是拒绝成长的借口。</li>
+      <li>高估自己的圈子：一次成功就以为懂了，最容易在圈外栽大跟头。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>巴菲特在 2000 年互联网泡沫时不投科技股，被嘲笑"老了"；后来泡沫破裂，他毫发无损。不是他不懂科技，而是他清楚地知道那不在自己圈内，并克制住了"错过"的焦虑。</div>
+    <div class="field drill"><b>5 分钟自测：</b>写下 3 件你真正"说得清底层逻辑"的事，和 3 件你"只是听过、其实不懂"的事。把后 3 件标上"谨慎进入"。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">10</span><h3>逆向思维（反过来想）</h3><span class="src">出处：查理·芒格</span></div>
+    <div class="field def"><b>一句话定义：</b>想得到 X，先研究"怎样会得不到 X"，然后避开它。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>成功 = 避开失败清单。与其列"我要做什么才能成功"，不如列"做什么一定会失败"，然后统统不做。芒格："如果我知道自己会死在哪儿，我就不去那儿。"</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>做方案时先问"怎样会让这个方案彻底失败"，把致命因素先堵上。</li>
+      <li><b>生活：</b>想幸福，先列"怎样会毁掉一段关系"（冷暴力、失信、比较），然后避开。</li>
+      <li><b>学习：</b>想考好，先列"怎样一定考砸"（熬夜、不刷题、押题），反着执行。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>只列风险不做正事：逆向是"补漏洞"，不是替代正向努力，两者要并行。</li>
+      <li>把"避免失败"变成"过度保守"：规避的是致命错误，不是所有风险。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>芒格经营公司，从不先想"怎么大赚"，而是先想"怎么让公司死掉"——高负债、坏账、押错单品、忽视客户。把这些逐条写进"不做清单"，公司反而活得久。</div>
+    <div class="field drill"><b>5 分钟自测：</b>为一个目标写一份"反向清单"：列出 5 件"只要做了就一定会失败"的事，贴在最显眼处，每周检查一次。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">11</span><h3>五步流程</h3><span class="src">出处：《原则》Ray Dalio</span></div>
+    <div class="field def"><b>一句话定义：</b>达成任何目标，都是五步的循环，且五步要分开做。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>目标 → 问题 → 诊断根因 → 设计方案 → 执行到底 → 回到目标。<b>多数人卡住，是因为跳步</b>：没定义清楚问题就出方案，或诊断到一半就急着执行。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>季度目标没达成，按五步走：是目标定错？问题没找到？根因没挖？方案没落地？执行没坚持？</li>
+      <li><b>生活：</b>想早起却总失败，用五步定位到底断在哪一环，而不是反复骂自己不自律。</li>
+      <li><b>学习：</b>考试失利，别急着"多刷题"，先诊断是知识没懂、题型不熟还是时间不够。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>五步混着做：定目标时想方案、诊断时想执行，结果每一步都做不透。</li>
+      <li>把五步流程当成"万能公式"生搬硬套到情感、艺术等非线性领域。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>达里奥要求公司复盘时严格走五步，尤其是"诊断根因"要问到"是能力问题还是流程问题"。一个交易员连续亏损，最终诊断出是"决策时缺乏可信度加权"，改流程后扭亏——找对根因，比加码努力有用。</div>
+    <div class="field drill"><b>5 分钟自测：</b>拿一件"想了很久没做成"的事，写下它现在停在第几步。绝大多数人停在第二、三步。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">12</span><h3>痛苦 + 反思 = 进步</h3><span class="src">出处：《原则》Ray Dalio</span></div>
+    <div class="field def"><b>一句话定义：</b>痛苦是学费，反思是报销单；只痛不反思，等于白交学费。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>进步 = 痛苦 × 反思质量。痛苦本身不产生进步，<b>把"情绪的反刍"转化成"教训的提炼"，痛苦才变成资产</b>。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>项目失败后写"三条下次必改"，而不是发一条情绪朋友圈。</li>
+      <li><b>生活：</b>吵架后复盘"我哪句话把事态推向恶化"，而不是只顾委屈。</li>
+      <li><b>学习：</b>做错题后建立"错题本"，每一道都标注错误类型，而不是看一眼答案就过。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>把"反思"变成"自我攻击"：反思指向行为，自我攻击指向人格，后者只会让人更不敢行动。</li>
+      <li>只反思不行动：写满本子却从不改，反思就成了另一种形式的内耗。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>达里奥 1982 年押注美国经济崩溃，结果大错，公司几乎破产、遣散员工。他没有一蹶不振，而是把这次失败提炼成"可信度加权"等一系列原则，最终让桥水成为全球最大对冲基金。这一次痛苦，成了他一生的方法论源头。</div>
+    <div class="field drill"><b>5 分钟自测：</b>回想最近一次让你难受的挫败，用三行写：发生了什么（事实）、我哪里错了（责任）、下次怎么改（动作）。写完才算数。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">13</span><h3>身份认同习惯法</h3><span class="src">出处：《原子习惯》James Clear</span></div>
+    <div class="field def"><b>一句话定义：</b>持久的改变从"我想成为谁"开始，而不是从"我要什么结果"开始。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>身份 → 行为 → 结果。每一个行动都是"为你想成为的那种人投的一票"。<b>目标驱动会因达成而停止，身份驱动没有终点</b>。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>把"我要升职"换成"我是解决问题的人"，行为会自然向这个身份靠拢。</li>
+      <li><b>生活：</b>说"我不抽烟"（身份）比说"我在戒烟"（挣扎）更容易拒绝。</li>
+      <li><b>学习：</b>把自己定义为"终身学习者"，读书就不再是需要坚持的任务。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>只改身份不改行为：天天说"我是自律的人"却从不行动，身份会变成自我欺骗。</li>
+      <li>身份标签化过度：把自己锁死在"我是某类人"里，拒绝成长和变化。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>两个想戒糖的人，一个说"我在戒糖"（还在与诱惑搏斗），一个说"我不吃甜食"（身份已变）。后者在生日蛋糕端上来时，只需说一句"我不吃甜食"，拒绝几乎不消耗意志力。</div>
+    <div class="field drill"><b>5 分钟自测：</b>写下你想养成的 1 个习惯，把目标句"我要做到 X"改写成身份句"我是一个 X 的人"，念三遍，感受区别。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">14</span><h3>习惯四定律</h3><span class="src">出处：《原子习惯》James Clear</span></div>
+    <div class="field def"><b>一句话定义：</b>让好习惯显而易见、有吸引力、简便易行、令人满足；坏习惯则反着来。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>行为 = 提示 + 渴望 + 反应 + 奖励。四定律对应四要素：<b>提示要明显、渴望要勾人、反应要省力、奖励要及时</b>。戒坏习惯就把它倒过来：看不见、没兴趣、很难做、无奖励。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>想养成"每日复盘"习惯，把模板贴在电脑旁（明显）、写完给自己一杯好咖啡（满足）。</li>
+      <li><b>生活：</b>想多喝水，桌上放一杯水（明显）；想少刷手机，把 App 移出首屏（看不见）。</li>
+      <li><b>学习：</b>想学英语，把单词卡放枕边（明显）、只背 5 个（省力）、打卡记录（满足）。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>四个定律只用一个：只让习惯明显，但不让它省力，还是坚持不下去。</li>
+      <li>把"奖励"变成"自我放纵"：运动后奖励一顿火锅，奖励抵消了行为本身。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>有人想培养晨跑：前一晚把跑鞋放床边（明显）、约了跑友（有吸引力）、路线只设计 1 公里（省力）、跑完发打卡（满足）。四管齐下，晨跑从"坚持"变成了"顺手"。</div>
+    <div class="field drill"><b>5 分钟自测：</b>选一个你一直没养成的习惯，对照四定律逐条打分（0-10），看哪一条最弱，只补那一条。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">15</span><h3>两分钟规则</h3><span class="src">出处：《原子习惯》James Clear</span></div>
+    <div class="field def"><b>一句话定义：</b>新习惯的启动动作，压缩到两分钟以内，先让"开始"变得不可能失败。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>开始 → 惯性 → 超额完成。<b>门槛越低，启动越易；一旦启动，惯性会带你超过两分钟</b>。目标不是只做两分钟，而是用两分钟骗过大脑的抗拒。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>写报告卡壳时，只要求自己写三行烂草稿——写着写着就顺了。</li>
+      <li><b>生活：</b>"每天健身"降级为"每天换好运动鞋"，出门那一步自动发生。</li>
+      <li><b>学习：</b>"每天读书"降级为"每天读一页"，翻开后很少有人真只读一页。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>永远停在两分钟：两分钟是启动器，不是终点，习惯要随熟练度逐步加码。</li>
+      <li>用"两分钟"给拖延找借口："我就做两分钟"说完又去刷手机，是伪启动。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>一个从不运动的人，靠"每天只做 1 个俯卧撑"起步。因为门槛低到没理由拒绝，几周后他每天已经能做几十个——不是意志力变强了，是惯性接管了。</div>
+    <div class="field drill"><b>5 分钟自测：</b>把一个你迟迟不开始的目标，改写成"两分钟版本"，今天就做这版，只做这版。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">16</span><h3>要事第一（时间四象限）</h3><span class="src">出处：《高效能人士的七个习惯》／艾森豪威尔</span></div>
+    <div class="field def"><b>一句话定义：</b>把时间优先给"重要但不紧急"的事，而不是被"紧急"牵着走。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>四象限 = 紧急 × 重要。高效能者活在<b>第二象限（重要不紧急）</b>：规划、学习、锻炼、关系维护——这些事没人催，却决定 3 年后的你。第一象限（重要且紧急）越少越好，说明预防做得好。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>每天开工先做最重要的 3 件事，再处理邮件和消息（紧急不重要）。</li>
+      <li><b>生活：</b>把"陪家人"列为第二象限并排进日程，而不是等"有空再说"。</li>
+      <li><b>学习：</b>把"深度阅读"排进固定时段，而不是等碎片时间。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>把"紧急"错当"重要"：接不完的电话、回不完的消息，往往是别人的优先级。</li>
+      <li>砍掉所有"不重要不紧急"的放松：完全无休反而降低可持续性，休息是第二象限的维护。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>两个人同样忙碌一年，一个整天救火（第一象限），一个每天先做第二象限的"技能提升"。一年后，前者还在救火，后者因为能力上来了，第一象限的事越来越少。</div>
+    <div class="field drill"><b>5 分钟自测：</b>列出明天要做的所有事，画进四象限，看看你有几件在第二象限。若几乎没有，说明你在为别人的紧急而活。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">17</span><h3>以终为始</h3><span class="src">出处：《高效能人士的七个习惯》Stephen Covey</span></div>
+    <div class="field def"><b>一句话定义：</b>先在头脑里把终点想清楚，再在现实里朝它走。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>两次创造 = 心智创造（想清楚）→ 实体创造（做出来）。<b>没有终点的努力，任何方向都是逆风</b>。工具是"个人使命宣言"：你想成为谁、做什么事、守什么原则。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>接手项目先写"项目成功的最终画面"，再倒推里程碑。</li>
+      <li><b>生活：</b>想象 80 岁生日上亲友如何评价你，用这个画面校准今天的选择。</li>
+      <li><b>学习：</b>学一门技能前先想"学会后我能用它做什么"，再倒推学什么、不学什么。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>只画蓝图不迈步：终想得再清楚，不落地就是白日梦。</li>
+      <li>把"以终为始"变成"僵化计划"：终点可以锚定，路径必须随现实调整。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>柯维的经典问题："想象你葬礼上，家人、朋友、同事各自如何评价你的一生。"很多人写着写着发现，自己每天忙的事和想被记住的样子几乎无关——这个落差，就是该调整的方向。</div>
+    <div class="field drill"><b>5 分钟自测：</b>用一段话写下"我想被如何记住"（个人使命宣言第一版），贴在每天看得到的地方。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">18</span><h3>情感账户</h3><span class="src">出处：《高效能人士的七个习惯》Stephen Covey</span></div>
+    <div class="field def"><b>一句话定义：</b>关系像银行账户，善意是存款、失信是取款，余额决定你能否"透支"。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>关系余额 = 存款（守诺、倾听、尊重、道歉）− 取款（失信、忽视、指责）。<b>小额高频存款，胜过一次性大额</b>；余额不足时，一次取款就可能崩盘。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>平时多帮同事小忙、兑现承诺，关键时候需要别人搭把手才有人应。</li>
+      <li><b>生活：</b>夫妻之间每天几分钟认真倾听，比纪念日的大礼更能维持余额。</li>
+      <li><b>学习：</b>向导师提问前先"存款"——提前做好功课、表达感谢，对方才愿意持续帮。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>把"存款"变成"交易"：记账式的付出会让人反感，真心才是存款的货币。</li>
+      <li>以为一次大额存款能无限透支：长期失信后再怎么补偿，信任也难回来。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>一位管理者平时对下属尊重、守诺，偶尔一次发火，下属能理解（余额充足）；另一位管理者常年冷漠，偶尔一次"关心"，下属反而警惕——因为账户早已透支。</div>
+    <div class="field drill"><b>5 分钟自测：</b>选 3 段重要关系，各写一笔"最近一次存款"和"最近一次取款"，判断当前余额是正还是负。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">19</span><h3>P/PC 平衡（产出与产能平衡）</h3><span class="src">出处：《高效能人士的七个习惯》Stephen Covey</span></div>
+    <div class="field def"><b>一句话定义：</b>既要金蛋（产出），也要养鹅（产能），只取金蛋会杀掉下蛋的鹅。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>效能 = 产出（P）与产能（PC）的平衡。<b>只重 P 会透支（杀鸡取卵），只重 PC 会空转（养鹅不生蛋）</b>。健康、能力、关系、品牌都是"鹅"。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>连续加班赶项目（取蛋），要同步安排休息和技能提升（养鹅），否则下个项目就崩。</li>
+      <li><b>生活：</b>存钱（P）之外，投资自己的健康和能力（PC）才是长期产出。</li>
+      <li><b>学习：</b>考试冲刺（P）不能挤掉睡眠和复习方法（PC），否则考完就废。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>用"要养鹅"拖延产出：只学习不输出、只休息不干活，是产能过剩的空转。</li>
+      <li>把"平衡"理解为"五五开"：不同阶段重心不同，关键是两边都别归零。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>一个团队为完成季度目标连续三个月 996，短期产出漂亮（金蛋到手），但两名骨干离职、一名病倒（鹅死了）。下季度产出暴跌，还多花两倍成本招人。杀鹅取蛋，蛋是一次性的。</div>
+    <div class="field drill"><b>5 分钟自测：</b>列出你当前最重要的 1 个"产出目标"和支撑它的 1 个"产能资产"，检查两者是否都在投入，哪边被忽略了。</div>
+  </div>
+
+  <div class="model core">
+    <div class="m-head"><span class="rank">20</span><h3>可信度加权决策</h3><span class="src">出处：《原则》Ray Dalio</span></div>
+    <div class="field def"><b>一句话定义：</b>不是一人一票，而是按"谁在这件事上更可信"给意见加权。</div>
+    <div class="field formula"><b>底层逻辑公式：</b>决策 = Σ(意见 × 可信度权重)。可信度 = 在该领域反复成功的记录 + 清晰的逻辑。<b>民主讨论，加权决策</b>：人人可发言，但权重按过往可信度分配。</div>
+    <div class="field"><span class="k"><b>适用场景 3 个</b></span><ul>
+      <li><b>工作：</b>技术方案评审时，让做过同类项目的人的意见占更大权重，而不是看职级。</li>
+      <li><b>生活：</b>理财问题上，持牌顾问的意见权重应高于"听说很准"的亲戚。</li>
+      <li><b>学习：</b>选学习资料时，优先看该领域有产出记录的人推荐，而不是高赞营销号。</li>
+    </ul></div>
+    <div class="field"><span class="k"><b>误用场景 2 个</b></span><ul>
+      <li>把"可信度"等同于"职位/名气"：权威也可能在圈外发言，要看他是不是"这个具体问题上"的可信者。</li>
+      <li>加权变成"一言堂"：如果权重分配不透明，可信度加权会沦为权威压制。</li>
+    </ul></div>
+    <div class="field case"><b>真实案例拆解：</b>桥水的决策会议上，一个刚入职的分析师只要在某个问题上反复预测准确，他的意见权重就会上升，甚至盖过资深经理。因为系统看的是"过往记录"，不是"头衔"。</div>
+    <div class="field drill"><b>5 分钟自测：</b>回想一个你最近听信了错误建议的决策，问：当时我是按"可信度"还是按"熟悉度/亲密度/头衔"决定听谁的？</div>
+  </div>
+  <div class="sec-title">常用模型 · 21–60</div>
+
+  <div class="model"><div class="m-head"><span class="rank">21</span><h3>确认偏误</h3><span class="src">出处：心理学／卡尼曼</span></div>
+    <div class="field def"><b>定义：</b>只找支持自己观点的证据，忽略相反证据。</div>
+    <div class="field formula"><b>公式：</b>已有结论 → 选择性寻找证据 → 越找越确信。先有立场，后有证据。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：给方案找依据时，主动去读"反对这个方案"的材料。</li><li>生活：认定某人不好后，只注意 ta 的缺点。</li><li>学习：只收藏认同自己的观点，从不读挑战自己的书。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"我早有预感"当成判断力强，其实是只记得应验的部分。</li><li>用"我研究过"自证，却只研究了一面。</li></ul></div>
+    <div class="field case"><b>案例：</b>相信"某投资必涨"的人，专看利好新闻，屏蔽利空，越跌越补，直到爆仓。</div>
+    <div class="field drill"><b>自测：</b>为一个你深信的观点，认真写 3 条"它可能是错的"理由。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">22</span><h3>可得性启发</h3><span class="src">出处：卡尼曼</span></div>
+    <div class="field def"><b>定义：</b>用"容易想到"代替"真实概率"来判断风险。</div>
+    <div class="field formula"><b>公式：</b>记忆鲜活性 → 感知频率 → 错误概率判断。越容易被想起，越被高估。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：评估项目风险时，别被最近一次事故的阴影主导。</li><li>生活：飞机失事被高估，车祸被低估——因为前者更上新闻。</li><li>学习：押题只押"老师反复强调的"，忽略真实考纲分布。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>用"我身边就有一个"反驳统计概率。</li><li>因个例热搜而过度恐慌或过度乐观。</li></ul></div>
+    <div class="field case"><b>案例：</b>某地发生一起空难后，很多人改乘更危险的自驾——因为空难画面"可得性"太高。</div>
+    <div class="field drill"><b>自测：</b>问自己：我最近怕的这件事，真实数据概率是多少？去找数据而不是靠印象。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">23</span><h3>锚定效应</h3><span class="src">出处：卡尼曼／特沃斯基</span></div>
+    <div class="field def"><b>定义：</b>先出现的数字会像锚一样，把后续判断钉住。</div>
+    <div class="field formula"><b>公式：</b>初始数字（锚）→ 后续估计向锚靠拢。锚越极端，偏差越大。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：谈判时先报价的数字会主导整场谈判。</li><li>生活：商场"原价 999 现价 299"，原价就是锚。</li><li>学习：给自己估分时，常被第一次模考成绩锚定。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把别人给的第一个数当真，而不是自己先算清楚。</li><li>用"锚"压价伤了长期合作。</li></ul></div>
+    <div class="field case"><b>案例：</b>买二手车，卖家开口 20 万，你便围绕 20 万还价；若先查市场均价 15 万，再谈，结果完全不同。</div>
+    <div class="field drill"><b>自测：</b>下次谈价格/薪资前，先独立算一个合理区间，再听对方报价。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">24</span><h3>损失厌恶</h3><span class="src">出处：卡尼曼《思考，快与慢》</span></div>
+    <div class="field def"><b>定义：</b>失去的痛苦，是得到同等东西的快乐的约 2 倍。</div>
+    <div class="field formula"><b>公式：</b>|损失带来的痛| ≈ 2 × |等额收益带来的乐|。因此人宁愿不赚，也不愿承受"可能亏"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：员工更怕被扣，胜过渴望奖励——激励设计要考虑"损失框架"。</li><li>生活：套牢的股票舍不得卖，因为卖出才把"浮亏"变成"实亏"。</li><li>学习：怕丢脸不敢提问，错失进步。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>因怕损失而拒绝所有风险，错失机会。</li><li>被"限时优惠，错过涨价"话术胁迫消费。</li></ul></div>
+    <div class="field case"><b>案例：</b>健身房"办卡后不来就浪费"的恐惧，让很多人续费——为"不损失"而持续付钱。</div>
+    <div class="field drill"><b>自测：</b>写下一件你因"怕失去"而没做的事，算算真实的下行到底有多大。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">25</span><h3>框架效应</h3><span class="src">出处：卡尼曼／特沃斯基</span></div>
+    <div class="field def"><b>定义：</b>同一件事，换个说法（得 vs 失），人的选择就变。</div>
+    <div class="field formula"><b>公式：</b>表述框架（得利框架 vs 损失框架）→ 改变风险偏好。得利时保守，损失时冒险。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：提案用"若不改将损失 X"比"改了能赚 X"更有推动力。</li><li>生活："90% 存活率"和"10% 死亡率"是同一手术，感受天差地别。</li><li>学习：把目标写成"避免挂科"还是"冲刺高分"，动力不同。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>被商家话术带着走而不自知。</li><li>用恐吓式框架操纵他人，透支信任。</li></ul></div>
+    <div class="field case"><b>案例：</b>两种疫苗表述——"有效率 90%"与"失败率 10%"，前者让接种意愿显著更高，数据完全相同。</div>
+    <div class="field drill"><b>自测：</b>把一个你正纠结的选择，分别用"得到"和"失去"两种说法写出来，看你的倾向是否变化。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">26</span><h3>幸存者偏差</h3><span class="src">出处：统计学（二战飞机分析）</span></div>
+    <div class="field def"><b>定义：</b>只看到活下来的样本，看不到沉默的失败者。</div>
+    <div class="field formula"><b>公式：</b>样本被"存活"过滤 → 只观察成功者 → 得出错误归因。失败的样本不会发声。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：学"大厂经验"前，先想有多少小厂照做却死了。</li><li>生活：看到"辍学创业成功"，忽略了千万个辍学失败者。</li><li>学习：学"学霸方法"前，先确认方法还是天赋在起作用。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"幸存者的共同特征"当成功法则（如成功者都爱早起）。</li><li>忽略时代、运气等不可复制因素。</li></ul></div>
+    <div class="field case"><b>案例：</b>二战时军方想给返航飞机中弹多的地方加固，统计学家指出：该加固的是没中弹的地方——因为中弹还回得来的，恰恰不是致命部位。</div>
+    <div class="field drill"><b>自测：</b>看一个成功案例时，追问：有多少用同样方法的人失败了？他们为什么失败？</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">27</span><h3>基础概率</h3><span class="src">出处：贝叶斯／统计学</span></div>
+    <div class="field def"><b>定义：</b>先看大样本的普遍概率，再谈个案的例外。</div>
+    <div class="field formula"><b>公式：</b>判断 = 基础概率（先验）× 新证据（似然）。忽略基础概率，会被个案带偏。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：评估创业成功率前，先知道 90% 创业失败的基准。</li><li>生活：判断某养生偏方是否有效，先看大样本临床试验。</li><li>学习：选专业时先看该专业的整体就业率，而非个别年薪百万的学长。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>用基础概率否定所有个体努力（"反正大部分失败"）。</li><li>把相关性误当因果性来套用。</li></ul></div>
+    <div class="field case"><b>案例：</b>有人听说"某行业月入十万"就转行，没看这个行业的中位数收入和淘汰率——被尖子个案骗走了基础概率。</div>
+    <div class="field drill"><b>自测：</b>为一个重大选择，先查一个"基础概率"数据，再看你手上这个个案的特殊性。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">28</span><h3>贝叶斯更新</h3><span class="src">出处：贝叶斯定理</span></div>
+    <div class="field def"><b>定义：</b>信念不是一次定死，而是随着新证据不断修正。</div>
+    <div class="field formula"><b>公式：</b>后验概率 ∝ 先验概率 × 新证据强度。证据越强、越可信，修正幅度越大。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：市场反馈和数据出来，及时更新对产品的判断。</li><li>生活：对一个人的评价随相处更新，而不是被第一印象锁死。</li><li>学习：学习方法无效就换，别守着旧方法死磕。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>被单条新证据剧烈翻转（过度反应），忽略证据质量。</li><li>嘴上说更新，实际只接收强化旧观点的证据。</li></ul></div>
+    <div class="field case"><b>案例：</b>投资里"先有 60% 信心→财报超预期→上调到 70%→再遇利空→下调到 55%"，是一个动态校准，而不是一次性押注。</div>
+    <div class="field drill"><b>自测：</b>写下一个你当前的判断（附信心百分比），再写"什么证据出现，我会改变它"。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">29</span><h3>均值回归</h3><span class="src">出处：统计学</span></div>
+    <div class="field def"><b>定义：</b>极端表现之后，往往会向平均水平回归。</div>
+    <div class="field formula"><b>公式：</b>极端值 → 下一次向均值靠近。成绩、业绩、情绪的"好到离谱"常含运气成分，会回落。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：季度业绩爆表后，别把超常当常态来定目标。</li><li>生活：孩子考了第一别狂喜过度，下次可能回落；考砸也别崩溃。</li><li>学习：一次模考超常发挥，别当成真实水平。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把均值回归当宿命论，否定真正的能力提升。</li><li>对"回归"做错误归因（如孩子成绩回落后指责他退步）。</li></ul></div>
+    <div class="field case"><b>案例：</b>某球员得了"最佳新秀"后第二年数据下滑，媒体说他"飘了"，其实更多是首年含运气成分，向真实水平回归。</div>
+    <div class="field drill"><b>自测：</b>回想一个"巅峰时刻"，判断其中几分是实力、几分是运气，据此校准预期。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">30</span><h3>大数定律与小数定律</h3><span class="src">出处：统计学／卡尼曼</span></div>
+    <div class="field def"><b>定义：</b>样本越大越接近真实概率；小样本得出的规律靠不住。</div>
+    <div class="field formula"><b>公式：</b>大数定律：n 越大，均值越稳；小数定律（错觉）：人总想从小样本里找规律。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：别用 3 个用户反馈就下产品结论，等样本足够。</li><li>生活：一次聚餐不好吃不代表餐厅差，可能只是那天点错了。</li><li>学习：别用一次小测验给一门学科下"我不擅长"的判决。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>迷信"三连红"的股神、"连赢三场"的策略。</li><li>用大样本的均值去否定一个个体的真实差异。</li></ul></div>
+    <div class="field case"><b>案例：</b>投币连出 5 次正面，很多人觉得"下次该反面了"——其实每次仍是 50%，这是把小样本幻觉当规律。</div>
+    <div class="field drill"><b>自测：</b>问自己：我这个结论的样本量是多少？够大吗？不够就再等等。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">31</span><h3>相关 ≠ 因果</h3><span class="src">出处：统计学</span></div>
+    <div class="field def"><b>定义：</b>两件事一起变化，不代表一个导致了另一个。</div>
+    <div class="field formula"><b>公式：</b>相关可能是：A→B、B→A、C→A 且 C→B（共同原因）、或纯巧合。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：销量和广告投放相关，但可能都是"旺季"导致的。</li><li>生活："吃早餐的人更健康"，也可能是健康的人才有规律吃早餐。</li><li>学习：成绩好和上补习班相关，未必是补习班导致的。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>看到"研究表明 A 与 B 相关"就当成"A 导致 B"。</li><li>忽略混杂变量和反向因果。</li></ul></div>
+    <div class="field case"><b>案例：</b>数据显示"冰淇淋销量高时溺水人数多"，但两者都由"夏天"这个共同原因驱动，不是冰淇淋导致溺水。</div>
+    <div class="field drill"><b>自测：</b>下次看到"某某导致某某"的结论，追问一句：有没有第三个共同原因？</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">32</span><h3>汉隆剃刀</h3><span class="src">出处：Robert Hanlon</span></div>
+    <div class="field def"><b>定义：</b>能用愚蠢、疏忽解释的，就不要归因于恶意。</div>
+    <div class="field formula"><b>公式：</b>别把"过失"当"恶意"。多数让你不爽的事，是对方疏忽或没想清楚，不是针对你。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：同事没回消息，先假设 ta 忙，而不是"看不起我"。</li><li>生活：家人忘记你的嘱咐，多是忘了，不是不在乎。</li><li>学习：老师批评严厉，多是想让你改进，不是讨厌你。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把明显的恶意也洗成"他不懂"，纵容伤害。</li><li>用"他不是故意的"来逃避设立边界。</li></ul></div>
+    <div class="field case"><b>案例：</b>同事在群里@你却没@领导，你纠结"他是不是故意绕开我"；真相多半是 ta 当时只记得你。先按疏忽处理，沟通成本低得多。</div>
+    <div class="field drill"><b>自测：</b>回想一件让你觉得"被针对"的事，尝试给出 2 个"非恶意"的解释。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">33</span><h3>奥卡姆剃刀</h3><span class="src">出处：奥卡姆的威廉</span></div>
+    <div class="field def"><b>定义：</b>解释同样的现象，假设最少的那个更可能是对的。</div>
+    <div class="field formula"><b>公式：</b>简单解释 ≥ 复杂解释（在解释力相同时）。别让不必要的假设堆满你的判断。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：排查 bug 先试最简单的原因（没连网、没保存），再怀疑复杂架构。</li><li>生活：症状异常先想常见病，别先怀疑罕见绝症。</li><li>学习：解题先找最直接的思路，别一上来就套复杂方法。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>用"简单"否定真正复杂的真相（简单不等于正确）。</li><li>把"偷懒的解释"当"简洁的解释"。</li></ul></div>
+    <div class="field case"><b>案例：</b>电脑开不了机，新手怀疑中毒、硬件损坏；老手先检查电源线——最简单的假设往往命中。</div>
+    <div class="field drill"><b>自测：</b>为一个现象列出 2 个解释，先验证假设更少的那个，验证成本最低。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">34</span><h3>双系统理论</h3><span class="src">出处：卡尼曼《思考，快与慢》</span></div>
+    <div class="field def"><b>定义：</b>大脑有"快系统"（直觉、自动）和"慢系统"（理性、费力）。</div>
+    <div class="field formula"><b>公式：</b>快系统默认接管 → 慢系统只在必要时介入。多数偏误来自快系统的自动反应，慢系统又懒于核查。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：重要决策强制"慢下来"，别用第一反应拍板。</li><li>生活：冲动消费是快系统，付款前停 24 小时是慢系统。</li><li>学习：考试检查时调用慢系统，逐题验证直觉答案。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>事事调用慢系统，累垮自己、失去直觉的判断力。</li><li>把"慢系统"的结论当绝对正确，忽略它也会被喂错信息。</li></ul></div>
+    <div class="field case"><b>案例：</b>看到一个"全场 1 折"的按钮，快系统想点，慢系统问"你需要吗？原价多少？"——慢系统的价值就是给快系统踩刹车。</div>
+    <div class="field drill"><b>自测：</b>下次情绪上头时，对自己说"让慢系统接管 5 分钟"，再决定。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">35</span><h3>心智模型栅格</h3><span class="src">出处：查理·芒格</span></div>
+    <div class="field def"><b>定义：</b>用多个学科的模型交叉看问题，避免"锤子思维"。</div>
+    <div class="field formula"><b>公式：</b>多元模型交叉验证 → 逼近真相。手里只有锤子，看什么都像钉子。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：商业决策用经济学 + 心理学 + 工程学多视角交叉。</li><li>生活：教育孩子同时懂心理学、营养学、沟通学。</li><li>学习：学一个概念，用不同学科的语言各讲一遍。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>浅尝辄止地堆模型，每个都懂一点，没一个能深用。</li><li>用"多元"为犹豫找借口，最后不决策。</li></ul></div>
+    <div class="field case"><b>案例：</b>芒格分析一家公司，会用会计、心理、物理、生物多个模型交叉看，避免单一视角的盲区——这就是本手册"100 个模型"存在的意义。</div>
+    <div class="field drill"><b>自测：</b>拿一个难题，强迫自己用"经济学"和"心理学"两个模型各解释一次，找交叉点。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">36</span><h3>囚徒困境</h3><span class="src">出处：博弈论</span></div>
+    <div class="field def"><b>定义：</b>各自追求最优，反而导致集体最差。</div>
+    <div class="field formula"><b>公式：</b>个人理性 → 集体非理性。信息不对称 + 无法合作时，人人自保，结果双输。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：两个部门互相甩锅，都不合作，最终一起背锅。</li><li>生活：价格战中两家都降价，最后一起亏。</li><li>学习：小组作业人人想搭便车，最后集体低分。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>只算单次博弈，忽略长期合作里"信任"会改变结果。</li><li>把一切竞争都当零和，错过合作空间。</li></ul></div>
+    <div class="field case"><b>案例：</b>两家相邻商家打价格战，最后都无利可图；若默契分工（一家做高端一家做大众），反而都能活。</div>
+    <div class="field drill"><b>自测：</b>找一段"互相防备"的关系，想想有没有"先释放善意、建立合作"的空间。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">37</span><h3>以牙还牙策略</h3><span class="src">出处：博弈论（阿克塞尔罗德实验）</span></div>
+    <div class="field def"><b>定义：</b>先合作，对方合作我合作，对方背叛我立刻反击，之后再给合作机会。</div>
+    <div class="field formula"><b>公式：</b>善意开场 + 即时对等回应 + 既往不咎。长期博弈中最稳健的策略。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：合作先拿出诚意，对方耍赖就立刻止损，但 ta 改过就恢复。</li><li>生活：对人先信任，被辜负就设边界，但不过度记仇。</li><li>学习：先认真投入学习，方法不对就换，但不放弃学习本身。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"即时反击"变成"加倍报复"，陷入无休止对抗。</li><li>把"既往不咎"变成"没有底线"，反复被同一人辜负。</li></ul></div>
+    <div class="field case"><b>案例：</b>阿克塞尔罗德让多个策略互相博弈，最终"以牙还牙"胜出：它不主动背叛，但也不纵容背叛，且给对方回头路。</div>
+    <div class="field drill"><b>自测：</b>检查你在一段关系里是"一味忍让"还是"一次背叛终身拉黑"，校准到"对等回应"。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">38</span><h3>公地悲剧</h3><span class="src">出处：加勒特·哈丁</span></div>
+    <div class="field def"><b>定义：</b>公共资源人人可用却无人负责，最终被过度消耗。</div>
+    <div class="field formula"><b>公式：</b>公共资源 + 无规则 + 个人理性 → 资源枯竭。共享的东西，最容易被糟蹋。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：公共文档没人维护，大家各改各的，最后混乱。</li><li>生活：公共楼道堆满杂物，因为"不占白不占"。</li><li>学习：免费资料群没人整理，越堆越乱。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"公共"等同于"无主"，自己也不负责任。</li><li>用一刀切的禁令解决，反而扼杀协作。</li></ul></div>
+    <div class="field case"><b>案例：</b>公司共享盘无人管，文件版本混乱、重复严重；指定一个"负责人 + 命名规则"后，效率立刻回升——规则是对公地的护栏。</div>
+    <div class="field drill"><b>自测：</b>找一个你在用的"公共资源"（共享盘、群、会议室），问自己有没有尽到维护责任。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">39</span><h3>承诺机制</h3><span class="src">出处：行为经济学</span></div>
+    <div class="field def"><b>定义：</b>提前给自己设限，让未来的冲动无法得逞。</div>
+    <div class="field formula"><b>公式：</b>预先承诺（锁死选项）→ 约束未来的自己。利用"当下理性"管住"未来冲动"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：把目标公开给团队，制造"做不到会丢脸"的约束。</li><li>生活：把零食从家里清空，深夜想吃也没得吃。</li><li>学习：报一个带押金的打卡班，用钱约束坚持。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>承诺太狠，失败后彻底摆烂。</li><li>只靠外部约束，不培养内在动机，约束一撤就反弹。</li></ul></div>
+    <div class="field case"><b>案例：</b>有人想存钱，设置"工资到账自动转 20% 到不可随时取出的账户"，用机制管住了月光冲动。</div>
+    <div class="field drill"><b>自测：</b>为一件你反复失败的事，设计一个"让未来的自己无法反悔"的承诺机制。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">40</span><h3>信息不对称</h3><span class="src">出处：经济学（阿克洛夫）</span></div>
+    <div class="field def"><b>定义：</b>一方比另一方掌握更多信息，会扭曲交易和决策。</div>
+    <div class="field formula"><b>公式：</b>信息差 → 逆向选择（劣币驱逐良币）+ 道德风险（偷懒/隐瞒）。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：招人时求职者比 HR 更了解自己，所以要背调、试用期。</li><li>生活：买二手车怕被坑，因卖家更懂车况。</li><li>学习：选课选老师前，先问上过的人，弥补信息差。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>试图消除所有信息差，成本高到不划算。</li><li>利用信息差坑人，短期得利长期失信。</li></ul></div>
+    <div class="field case"><b>案例：</b>二手车市场里，卖家知道是"问题车"，买家不知道，好车卖不出好价、坏车充斥市场——信息差让市场失灵，第三方检测就是为此而生。</div>
+    <div class="field drill"><b>自测：</b>在一个你即将做的交易/决策里，问：对方知道而我不知道的是什么？我该如何补上？</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">41</span><h3>委托-代理问题</h3><span class="src">出处：经济学</span></div>
+    <div class="field def"><b>定义：</b>代理人（帮你做事的人）的利益，可能和你（委托人）不一致。</div>
+    <div class="field formula"><b>公式：</b>目标不一致 + 信息不对称 → 代理人追求自身利益而损害委托人。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：员工可能更关注"看起来忙"，而非真正产出——需要对齐激励。</li><li>生活：装修公司可能偷工减料，因为你不懂。</li><li>学习：外包作业/代笔，代理人不会像你一样在乎学习效果。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>以为"给钱就一定会用心"，忽视激励设计。</li><li>过度监督，把代理人的主动性也管没了。</li></ul></div>
+    <div class="field case"><b>案例：</b>公司给销售按"拜访次数"发奖金，销售就狂刷拜访量而不追成交；改成按"签约额"发，行为立刻对齐。</div>
+    <div class="field drill"><b>自测：</b>检查你委托出去的一件事，对方的激励是否和你的目标一致？不一致就改激励。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">42</span><h3>正反馈 / 负反馈</h3><span class="src">出处：系统论</span></div>
+    <div class="field def"><b>定义：</b>正反馈让变化自我放大，负反馈让系统自我稳定。</div>
+    <div class="field formula"><b>公式：</b>正反馈：A↑→B↑→A↑（滚雪球）；负反馈：A↑→B↓→A 回落（恒温器）。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：口碑好→客户多→资源多→口碑更好（正反馈）。</li><li>生活：焦虑→失眠→更焦虑（恶性正反馈）。</li><li>学习：懂一点→更有信心→更爱学→更懂（正反馈）。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>只看到正反馈的复利，忽略它也可能滚向深渊。</li><li>忽略负反馈的"纠偏"价值，一味追求增长。</li></ul></div>
+    <div class="field case"><b>案例：</b>睡眠不足→白天靠咖啡→晚上更睡不着→白天更累，是恶性正反馈；打破它只需切断一环（如戒掉下午咖啡）。</div>
+    <div class="field drill"><b>自测：</b>找一个你身上的"循环"，判断它是正反馈还是负反馈，找到能切断/强化的一环。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">43</span><h3>临界点（引爆点）</h3><span class="src">出处：马尔科姆·格拉德威尔</span></div>
+    <div class="field def"><b>定义：</b>量变积累到某个临界点，会突然引发质变。</div>
+    <div class="field formula"><b>公式：</b>缓慢累积 → 跨过临界点 → 突然爆发/崩盘。临界点之前"看起来没变化"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：产品冷启动，用户过了一个临界点后自然增长。</li><li>生活：健康恶化是长期积累，某天体检突然"爆雷"。</li><li>学习：语言学到某个量，突然"开窍"能听懂。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>以为临界点会自动到来，只等待不积累。</li><li>在临界点前因"没变化"而放弃（与复利同源）。</li></ul></div>
+    <div class="field case"><b>案例：</b>烧水到 99℃ 还是水，再 1℃ 就沸腾；很多人在 99℃ 时以为没戏，其实离临界点只差一点。</div>
+    <div class="field drill"><b>自测：</b>识别一个你正在积累但还没"爆发"的事，确认方向对，就继续加到临界点。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">44</span><h3>杠杆点</h3><span class="src">出处：德内拉·梅多斯《系统之美》</span></div>
+    <div class="field def"><b>定义：</b>系统里某些点，小改动能撬动大变化。</div>
+    <div class="field formula"><b>公式：</b>找准杠杆点（规则/目标/反馈回路）→ 小投入撬动大改变。最高杠杆是"改变目标"，其次"改规则"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：与其催每个人，不如改一条流程规则，全员受益。</li><li>生活：改"睡前放手机的位置"这一杠杆，撬动早睡。</li><li>学习：改"先做最难科目"的顺序，撬动整天效率。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>在低杠杆点用力（如反复催、贴标语），事倍功半。</li><li>误判杠杆点，动了反而更糟。</li></ul></div>
+    <div class="field case"><b>案例：</b>公司想提升效率，与其全员加班，不如把"例会从 1 小时砍到 25 分钟"——一个规则改动，撬动所有人时间。</div>
+    <div class="field drill"><b>自测：</b>为一个反复出现的问题，问：哪个"规则或目标"一改，能让它自动消失？</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">45</span><h3>约束理论（瓶颈）</h3><span class="src">出处：高德拉特《目标》</span></div>
+    <div class="field def"><b>定义：</b>系统的产出由最慢的环节决定，先解决瓶颈，其他优化才有效。</div>
+    <div class="field formula"><b>公式：</b>系统产出 = 瓶颈环节的产出。非瓶颈处的改进，若瓶颈不动，总产出不变。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：项目卡在某个环节，先给那个环节加资源，而不是平均用力。</li><li>生活：减肥卡在"总吃夜宵"这个瓶颈，先解决它。</li><li>学习：总分上不去，先补最拖后腿的那一科。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>没找准瓶颈就全面优化，浪费资源。</li><li>解决一个瓶颈后，新瓶颈出现却没继续识别。</li></ul></div>
+    <div class="field case"><b>案例：</b>工厂里机器 A 日产 100 件、机器 B 日产 50 件，总产出是 50；给 A 升级到 200 毫无意义，该升级的是 B。</div>
+    <div class="field drill"><b>自测：</b>找出你当前目标里"最拖后腿的那一环"，本周只集中火力攻它。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">46</span><h3>边际收益递减</h3><span class="src">出处：经济学</span></div>
+    <div class="field def"><b>定义：</b>同一件事，投入越多，每新增一份投入带来的收益越少。</div>
+    <div class="field formula"><b>公式：</b>边际收益随投入量递减。超过某个点，再加投入就"不划算"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：加班前 2 小时高效，第 4 小时后开始磨洋工。</li><li>生活：第二口冰淇淋比第一口满足感低，第十口可能反胃。</li><li>学习：刷题刷到后面，边际提升越来越小，该换方法。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>见收益递减就立刻停，忽略了"再坚持一下"可能跨过临界点。</li><li>把"边际递减"当"不要投入"的理由，早期投入往往边际递增。</li></ul></div>
+    <div class="field case"><b>案例：</b>复习到深夜，最后 2 小时记住的东西还没前 1 小时多，还牺牲了睡眠——边际收益已经转负。</div>
+    <div class="field drill"><b>自测：</b>评估你当前最花时间的一件事，问：再加 1 小时，能多换来多少？值不值？</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">47</span><h3>规模效应</h3><span class="src">出处：经济学</span></div>
+    <div class="field def"><b>定义：</b>规模越大，单位成本越低、竞争力越强。</div>
+    <div class="field formula"><b>公式：</b>产量↑ → 固定成本摊薄 → 单位成本↓。但过了头也会"规模不经济"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：标准化流程让团队复制项目越来越快。</li><li>生活：批量采购日用品比单买便宜。</li><li>学习：搭建"知识模板"，每学一块都能复用到下一块。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>盲目扩张，规模上去了管理却崩了（规模不经济）。</li><li>忽略规模带来的"大企业病"。</li></ul></div>
+    <div class="field case"><b>案例：</b>连锁店开 10 家比 1 家采购成本低、品牌强；但开到 1000 家若供应链失控，反而单店亏损。</div>
+    <div class="field drill"><b>自测：</b>检查你的工作/学习有没有可"复用、摊薄"的部分，把它模板化。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">48</span><h3>网络效应</h3><span class="src">出处：经济学／科技</span></div>
+    <div class="field def"><b>定义：</b>用的人越多，产品对每个用户越有价值。</div>
+    <div class="field formula"><b>公式：</b>用户数↑ → 产品价值↑ → 吸引更多用户。价值与网络规模正相关。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：平台型产品要尽快跨过"临界用户数"。</li><li>生活：社交软件人越多越好用，但也越难离开。</li><li>学习：加入活跃的学习社群，氛围会放大个人动力。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>以为所有产品都能靠网络效应，忽略"多边"冷启动难题。</li><li>网络效应也可能形成垄断，伤害用户。</li></ul></div>
+    <div class="field case"><b>案例：</b>微信的价值不在软件本身，而在"所有人都在用"；换个新聊天软件，功能再好也难迁移，这就是网络效应筑的墙。</div>
+    <div class="field drill"><b>自测：</b>评估你所在的产品/社群，是否具有"越多人用越值钱"的特性。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">49</span><h3>路径依赖</h3><span class="src">出处：经济学／历史</span></div>
+    <div class="field def"><b>定义：</b>过去的选择会锁定未来的方向，哪怕那条路并非最优。</div>
+    <div class="field formula"><b>公式：</b>早期选择 → 沉没成本/惯性 → 锁定路径。QWERTY 键盘就是被历史锁死的低效设计。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：公司沿用旧系统，明知低效也难迁移。</li><li>生活：在一个城市、行业待久了，迁移成本越来越高。</li><li>学习：用了错误的学习方法，改起来比从零学还难。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>用"路径依赖"当不改变的借口。</li><li>忽视路径依赖，在错误方向上越走越远。</li></ul></div>
+    <div class="field case"><b>案例：</b>键盘 QWERTY 布局是为防机械卡键设计的，早已过时却沿用至今——因为全世界都学会了，迁移成本高到没人敢改。</div>
+    <div class="field drill"><b>自测：</b>问自己：我现在的某个习惯/选择，是"最优解"还是"历史惯性"？</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">50</span><h3>黑天鹅</h3><span class="src">出处：塔勒布</span></div>
+    <div class="field def"><b>定义：</b>极罕见、影响巨大、事后才能解释的事件。</div>
+    <div class="field formula"><b>公式：</b>不可预测 + 巨大冲击 + 事后合理化。黑天鹅无法预测，只能靠"冗余和反脆弱"扛过去。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：留足现金和备选方案，防止黑天鹅（政策、疫情）一击致命。</li><li>生活：保险、应急金是对黑天鹅的"冗余"。</li><li>学习：培养可迁移能力，避免单一技能被黑天鹅淘汰。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>试图精确预测黑天鹅，浪费精力。</li><li>把普通风险也当黑天鹅，过度恐慌。</li></ul></div>
+    <div class="field case"><b>案例：</b>2020 年疫情是黑天鹅：没人预测到，却重创了无数"零冗余"的企业；有现金流和线上能力的公司反而受益。</div>
+    <div class="field drill"><b>自测：</b>假设一个你从未预料的大冲击发生，你的"冗余"够撑多久？</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">51</span><h3>灰犀牛</h3><span class="src">出处：米歇尔·渥克</span></div>
+    <div class="field def"><b>定义：</b>明显存在、大概率发生却被忽视的大风险。</div>
+    <div class="field formula"><b>公式：</b>高概率 + 大冲击 + 被拖延忽视。与黑天鹅相反，灰犀牛是可以预见的，只是人们不愿面对。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：技术债务、核心人员单点依赖，都是看得见的灰犀牛。</li><li>生活：不规律的作息、拖延的体检，是健康灰犀牛。</li><li>学习：偏科严重，是考试的灰犀牛。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>知道却不当回事，直到灰犀牛撞上来。</li><li>把灰犀牛当黑天鹅，声称"不可预测"而推卸责任。</li></ul></div>
+    <div class="field case"><b>案例：</b>很多企业的"单一客户占比过高"是典型的灰犀牛——人人都知道危险，却因利润诱人而拖延调整，直到客户流失。</div>
+    <div class="field drill"><b>自测：</b>列出你生活中 3 只"看得见却拖着没处理"的灰犀牛，选一只本周动手。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">52</span><h3>熵增定律</h3><span class="src">出处：热力学第二定律</span></div>
+    <div class="field def"><b>定义：</b>封闭系统会自发走向混乱，维持秩序需要持续输入能量。</div>
+    <div class="field formula"><b>公式：</b>不投入能量 → 混乱度（熵）↑。房间不收拾会乱、团队不管会散、技能不练会废。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：流程、文档要定期维护，否则自然退化。</li><li>生活：房间、作息、健康都需要持续投入"整理"的能量。</li><li>学习：学过的知识不复习，就会遗忘（熵增）。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>用"熵增不可逆"当摆烂借口。</li><li>过度对抗熵增，把自己累垮（适度有序即可）。</li></ul></div>
+    <div class="field case"><b>案例：</b>健身停三个月，肌肉退化、体能下降——不是"之前白练了"，而是维持秩序的能量断了，熵增接管。</div>
+    <div class="field drill"><b>自测：</b>找一个正在"变乱"的领域（房间/技能/关系），本周投入 30 分钟"降熵"。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">53</span><h3>冗余</h3><span class="src">出处：工程学／塔勒布</span></div>
+    <div class="field def"><b>定义：</b>刻意保留多余的能力和备份，以应对不确定性。</div>
+    <div class="field formula"><b>公式：</b>冗余 = 用短期效率换长期安全。看似"浪费"，却是抗风险的保险。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：关键岗位要有备份人选，否则一人请假全盘停摆。</li><li>生活：应急金、备用钥匙、备份数据都是冗余。</li><li>学习：掌握第二技能，避免单一能力失效。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>冗余过度，效率低下、资源浪费。</li><li>用"追求效率"砍掉所有冗余，系统变得脆弱。</li></ul></div>
+    <div class="field case"><b>案例：</b>飞机的双发动机是冗余——平时看是"多耗油"，一旦单发故障，冗余就是生死的差别。</div>
+    <div class="field drill"><b>自测：</b>检查你最关键的一个系统（钱/健康/工作），有没有"万一失效就完蛋"的单点。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">54</span><h3>蝴蝶效应</h3><span class="src">出处：混沌理论</span></div>
+    <div class="field def"><b>定义：</b>初始条件的微小差异，会被系统放大成巨大不同。</div>
+    <div class="field formula"><b>公式：</b>微小输入 → 非线性放大 → 巨大差异。在复杂系统里，小变量可能撬动大结果。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：一句话的措辞，可能改变一场谈判的走向。</li><li>生活：一个微小的好习惯，长期放大成人生差异。</li><li>学习：早期一个基础概念没懂，后面越学越吃力。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>用它为"宿命论"辩护（一个失误毁一生）。</li><li>过度关注微小变量，忽略主因。</li></ul></div>
+    <div class="field case"><b>案例：</b>每天多读 20 分钟书，单看是小事；放大到十年，认知差距就是蝴蝶效应的体现（也与复利同源）。</div>
+    <div class="field drill"><b>自测：</b>找一个"微小但可能被放大"的变量（睡眠、语气、习惯），本周有意识地调整它。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">55</span><h3>MECE 原则</h3><span class="src">出处：麦肯锡</span></div>
+    <div class="field def"><b>定义：</b>分类时做到"相互独立、完全穷尽"，不重不漏。</div>
+    <div class="field formula"><b>公式：</b>好分类 = 不重叠（ME）+ 不遗漏（CE）。用于拆解问题时，让结构完整且清晰。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：拆解目标时用 MECE（如按时间/部门/产品线分）。</li><li>生活：整理物品分类，避免"有的没处放、有的放两处"。</li><li>学习：复习时把知识点分门别类，避免遗漏。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>为了 MECE 而生硬分类，脱离实际。</li><li>把 MECE 当思考本身，其实它只是表达结构。</li></ul></div>
+    <div class="field case"><b>案例：</b>分析"销量下降"，按"新客减少/老客流失/客单价下降"三分，不重不漏，问题立刻清晰。</div>
+    <div class="field drill"><b>自测：</b>把一个复杂问题按 MECE 拆成 3-4 类，检查是否"不重不漏"。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">56</span><h3>金字塔原理</h3><span class="src">出处：芭芭拉·明托</span></div>
+    <div class="field def"><b>定义：</b>结论先行，再分层展开论据，自上而下表达。</div>
+    <div class="field formula"><b>公式：</b>结论 → 分论点 → 论据。先给答案，再给理由，节省对方理解成本。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：汇报先说结论，再说三点理由，最后说数据。</li><li>生活：表达诉求先讲"我要什么"，再解释为什么。</li><li>学习：答题先亮观点，再分点论证。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>在需要铺垫和共情的场合也"结论先行"，显得生硬。</li><li>只有结论没有论证，变成空喊。</li></ul></div>
+    <div class="field case"><b>案例：</b>一份优秀周报："本周核心结论：项目可按时上线。支撑：① 需求冻结 ② 测试完成 80% ③ 风险已备预案。"先给答案，一目了然。</div>
+    <div class="field drill"><b>自测：</b>把最近一次"啰嗦的汇报"，用"结论→三点理由"重写一遍。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">57</span><h3>六顶思考帽</h3><span class="src">出处：爱德华·德博诺</span></div>
+    <div class="field def"><b>定义：</b>用六种视角轮流思考，避免一个人同时既批判又创意。</div>
+    <div class="field formula"><b>公式：</b>白（事实）→红（感受）→黑（风险）→黄（好处）→绿（创意）→蓝（控场），依次戴帽。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：会议陷入争执时，让大家统一"先戴黑帽说风险，再戴黄帽说好处"。</li><li>生活：重大决策前，分别用六顶帽子审视一遍。</li><li>学习：写作文时，用不同帽子组织论点。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>帽子换来换去，讨论更乱（需要有人控场）。</li><li>把它当固定流程生搬硬套到日常闲聊。</li></ul></div>
+    <div class="field case"><b>案例：</b>团队为一个方案吵成一团，主持人让所有人先戴"黑帽"集中说风险，再戴"黄帽"说机会——视角分离后，讨论立刻有序。</div>
+    <div class="field drill"><b>自测：</b>为一个决定，分别用"风险（黑）"和"机会（黄）"各写 3 条，看视角是否被打开。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">58</span><h3>SMART 目标</h3><span class="src">出处：管理学</span></div>
+    <div class="field def"><b>定义：</b>目标要具体、可衡量、可实现、相关、有时限。</div>
+    <div class="field formula"><b>公式：</b>好目标 = Specific + Measurable + Achievable + Relevant + Time-bound。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：把"提升业绩"改成"Q2 新客转化率从 8% 提到 12%"。</li><li>生活：把"多运动"改成"每周 3 次、每次 30 分钟、坚持 8 周"。</li><li>学习：把"学好英语"改成"3 个月过四级、每天背 30 词"。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>目标定得过度量化，失去了方向感（指标绑架）。</li><li>用 SMART 框住一切，扼杀探索性目标。</li></ul></div>
+    <div class="field case"><b>案例：</b>"减肥"这个目标基本无效；"12 周内减 5 公斤、每周运动 4 次、每天热量控制在 1800 千卡"才是可执行目标。</div>
+    <div class="field drill"><b>自测：</b>把你当前最大的目标，用 SMART 五个维度各补一句，改成可执行版。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">59</span><h3>假设-验证法</h3><span class="src">出处：科学方法</span></div>
+    <div class="field def"><b>定义：</b>先提出假设，再设计验证，用结果修正，而不是凭空下结论。</div>
+    <div class="field formula"><b>公式：</b>假设 → 设计最小验证 → 收集证据 → 支持/推翻 → 更新。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：产品改动前先做小流量实验，而不是拍脑袋。</li><li>生活：怀疑某方法有效，先小范围试两周再下结论。</li><li>学习：某种记忆法是否有效，用一次考试验证。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"我觉得"当假设，却从不验证。</li><li>验证样本太小就下结论（见小数定律）。</li></ul></div>
+    <div class="field case"><b>案例：</b>想改版首页，先做 A/B 测试：一半用户看新版、一半看旧版，用数据决定，而不是开会投票。</div>
+    <div class="field drill"><b>自测：</b>把一个你"确信"的观点，写成一个可验证的假设，设计一个最小验证。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">60</span><h3>元认知</h3><span class="src">出处：认知心理学</span></div>
+    <div class="field def"><b>定义：</b>对自己思考过程的觉察和监控——"思考自己是怎么想的"。</div>
+    <div class="field formula"><b>公式：</b>认知 → 元认知（监控+调节）→ 更好的认知。会学习的人，时刻知道自己"懂没懂、卡在哪"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：复盘时不仅看结果，还看自己当时的判断逻辑。</li><li>生活：情绪上来时，觉察"我现在很生气"本身就能降温。</li><li>学习：学完问自己"我哪里没懂"，比盲目刷题更有效。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>过度内省，陷入自我怀疑、行动瘫痪。</li><li>只监控不调节：知道自己走神了，却不拉回来。</li></ul></div>
+    <div class="field case"><b>案例：</b>学霸和普通学生的差别常不在努力，而在元认知：学霸能精准说出"我第几题、哪种题型不会"，于是只补那一点。</div>
+    <div class="field drill"><b>自测：</b>学完一件事，用一句话写"我懂了什么、没懂什么"，逼元认知上线。</div>
+  </div>
+  <div class="sec-title">常用模型 · 61–82（学习与成长）</div>
+
+  <div class="model"><div class="m-head"><span class="rank">61</span><h3>心流</h3><span class="src">出处：契克森米哈赖</span></div>
+    <div class="field def"><b>定义：</b>全神贯注、忘记时间、挑战与能力匹配时的最佳状态。</div>
+    <div class="field formula"><b>公式：</b>挑战略高于能力 + 明确目标 + 即时反馈 → 心流。太难会焦虑，太易会无聊。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：把任务拆成"跳一跳够得着"的难度，进入深度工作。</li><li>生活：运动、乐器等有即时反馈的事最易进入心流。</li><li>学习：做题难度略高于当前水平时，效率最高。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>追求心流而回避枯燥的积累。</li><li>在心流里沉迷，忽略了其他重要事项。</li></ul></div>
+    <div class="field case"><b>案例：</b>游戏让人上瘾，正是因为它精准设计"挑战-反馈-奖励"；把同样机制搬进工作，效率翻倍。</div>
+    <div class="field drill"><b>自测：</b>回想最近一次"忘记时间"的状态，找出它的触发条件，复用到学习/工作。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">62</span><h3>刻意练习</h3><span class="src">出处：安德斯·埃里克森</span></div>
+    <div class="field def"><b>定义：</b>在舒适区边缘、带着反馈、针对弱点的练习。</div>
+    <div class="field formula"><b>公式：</b>刻意练习 = 目标 + 专注 + 反馈 + 走出舒适区。一万小时只是门槛，质量才是关键。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：公开演讲后要录音复盘，而不是重复上台。</li><li>生活：做饭每次刻意改进一个环节。</li><li>学习：刷题要刷"错题"，不是刷"会做的题"。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"重复一万小时"当刻意练习（低效重复不涨能力）。</li><li>只在舒适区里练，看似努力实则原地踏步。</li></ul></div>
+    <div class="field case"><b>案例：</b>开了 20 年车的老司机，驾驶水平未必比 5 年司机强——因为后者还在刻意练习，前者已进入自动驾驶式重复。</div>
+    <div class="field drill"><b>自测：</b>挑一项技能，找出"你最弱的一环"，本周只练这一环并找反馈。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">63</span><h3>间隔重复</h3><span class="src">出处：认知科学／艾宾浩斯</span></div>
+    <div class="field def"><b>定义：</b>在遗忘临界点附近复习，用最少次数记住最久。</div>
+    <div class="field formula"><b>公式：</b>复习间隔随熟练度拉长（1天→3天→7天→30天）。对抗遗忘曲线。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：重要流程、数据，定期回看比临时抱佛脚省力。</li><li>生活：背单词、记名字用间隔重复 App。</li><li>学习：考前突击不如分散复习记得牢。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>一次性狂背，以为记住了，其实很快忘光。</li><li>间隔太密（浪费）或太疏（已忘）都没效果。</li></ul></div>
+    <div class="field case"><b>案例：</b>用 Anki 等间隔重复工具背单词的人，比每天从头背一遍的人，同样时间记住的单词多出数倍。</div>
+    <div class="field drill"><b>自测：</b>为最近学的重要知识，设置 1/3/7/30 天的复习提醒。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">64</span><h3>费曼学习法</h3><span class="src">出处：理查德·费曼</span></div>
+    <div class="field def"><b>定义：</b>用最简单的话把知识讲给别人听，讲不清就是没懂。</div>
+    <div class="field formula"><b>公式：</b>学习 → 讲给外行听 → 发现卡壳 → 回去补 → 再讲。以教代学。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：给新同事讲一遍，才真正吃透业务。</li><li>生活：向家人解释一个概念，检验自己是否真懂。</li><li>学习：学完一章，合上书，用大白话复述。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>照搬术语，以为用了术语就是懂了。</li><li>只讲一遍就停，不回到卡壳处补漏。</li></ul></div>
+    <div class="field case"><b>案例：</b>费曼能用一个"水分子跳进牛奶"的比喻讲清原子——把复杂讲简单，是理解的最高证明。</div>
+    <div class="field drill"><b>自测：</b>挑一个你自认为懂的概念，试着给一个完全外行讲清楚，记下哪里卡住。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">65</span><h3>最小可行产品（MVP）</h3><span class="src">出处：精益创业</span></div>
+    <div class="field def"><b>定义：</b>用最小成本做一个能验证核心假设的版本，先跑通再优化。</div>
+    <div class="field formula"><b>公式：</b>核心假设 → 最小版本 → 快速验证 → 迭代。避免"憋大招"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：新功能先做最简版上线试水。</li><li>生活：想创业先小范围试单，别先辞职。</li><li>学习：学技能先做一个最小作品，再补课。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把 MVP 做成"半成品"糊弄用户。</li><li>验证假设不明确，MVP 失去意义。</li></ul></div>
+    <div class="field case"><b>案例：</b>Dropbox 用一段演示视频验证需求，而不是先花几年开发——视频火了才动手，省下巨量成本。</div>
+    <div class="field drill"><b>自测：</b>为一个想法，找出"最需要验证的一个假设"和"最小验证方式"。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">66</span><h3>北极星指标</h3><span class="src">出处：增长黑客</span></div>
+    <div class="field def"><b>定义：</b>唯一一个能代表核心价值、指引全局的指标。</div>
+    <div class="field formula"><b>公式：</b>北极星指标 = 用户真实获得价值的代理指标。所有动作都指向它。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：团队只盯一个核心指标，避免被次要 KPI 带偏。</li><li>生活：健康可以设"静息心率/睡眠时长"为北极星。</li><li>学习：以"可输出作品数"为北极星，而非刷课数。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>指标选错（如只盯注册数，不盯留存）。</li><li>把北极星当唯一，忽略底线指标（安全、合规）。</li></ul></div>
+    <div class="field case"><b>案例：</b>Airbnb 的北极星是"预订间夜数"，而非注册用户数——因为只有真正入住才代表价值兑现。</div>
+    <div class="field drill"><b>自测：</b>为你的工作/生活定一个"北极星指标"，并问：它是否真能代表最终价值？</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">67</span><h3>成长型思维</h3><span class="src">出处：卡罗尔·德韦克</span></div>
+    <div class="field def"><b>定义：</b>相信能力可以通过努力提升，而非天生固定。</div>
+    <div class="field formula"><b>公式：</b>信念（可变）→ 愿接受挑战 → 能力提升。"我不擅长"换成"我还没擅长"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：把批评当信息，而非对能力的否定。</li><li>生活：失败后说"这次没做好"而非"我不行"。</li><li>学习：难题做不出，是"暂时还不会"，不是"天生学不会"。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>空喊"努力就行"，忽略方法、资源和现实约束。</li><li>用成长型思维否定天赋差异，盲目硬撑。</li></ul></div>
+    <div class="field case"><b>案例：</b>德韦克实验：被夸"聪明"的孩子回避难题，被夸"努力"的孩子乐于挑战——因为前者怕失败暴露"不聪明"。</div>
+    <div class="field drill"><b>自测：</b>把最近一句"我就是不会 X"改成"我还没学会 X，我可以……"，补上方法。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">68</span><h3>微习惯（最小可行习惯）</h3><span class="src">出处：《原子习惯》</span></div>
+    <div class="field def"><b>定义：</b>把习惯缩到小到不可能失败，靠惯性积累。</div>
+    <div class="field formula"><b>公式：</b>最小动作 → 无痛启动 → 惯性超额完成。核心是"每天都出现"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：每天写 50 字日报，比写长篇总结更可持续。</li><li>生活：每天 1 个俯卧撑，先让运动"不断档"。</li><li>学习：每天背 5 个词，先建立连续性。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>永远停在最小量，不逐步加码。</li><li>用"微习惯"安慰自己，实际从不开始。</li></ul></div>
+    <div class="field case"><b>案例：</b>想养成写作习惯，从"每天写 50 字"开始，几个月后自然写到几百字——习惯靠启动，不靠意志。</div>
+    <div class="field drill"><b>自测：</b>挑一个想养成的习惯，定义它的"最小动作"，今天开始做。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">69</span><h3>习惯叠加</h3><span class="src">出处：《原子习惯》</span></div>
+    <div class="field def"><b>定义：</b>把新习惯挂到旧习惯后面，用旧行为触发新行为。</div>
+    <div class="field formula"><b>公式：</b>在〔已有习惯〕之后，我〔新习惯〕。旧锚点越稳固，新习惯越易落地。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：在〔打开电脑〕之后，我先写下今天最重要的一件事。</li><li>生活：在〔刷完牙〕之后，我做 2 个深蹲。</li><li>学习：在〔通勤上车〕之后，我背 5 个单词。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>锚点不稳定（如"有空时"），叠加失效。</li><li>一次叠加太多新习惯，链条崩断。</li></ul></div>
+    <div class="field case"><b>案例：</b>"每晚洗漱后写 3 行复盘"，因为洗漱雷打不动，复盘也跟着稳定发生。</div>
+    <div class="field drill"><b>自测：</b>选一个稳定旧习惯，为它挂上一个你想养成的 2 分钟新习惯。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">70</span><h3>永不错过两次</h3><span class="src">出处：《原子习惯》</span></div>
+    <div class="field def"><b>定义：</b>允许偶尔中断，但绝不允许连续中断两次。</div>
+    <div class="field formula"><b>公式：</b>中断一次 = 意外；中断两次 = 新习惯。关键是"快速回到正轨"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：项目拖延一天没关系，第二天必须推进。</li><li>生活：健身断一天正常，第二天必去。</li><li>学习：漏背一天词，第二天补上并继续。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"永不错过两次"理解成"永远不能休息"，导致崩溃。</li><li>中断一次就自我否定、彻底放弃。</li></ul></div>
+    <div class="field case"><b>案例：</b>健身者的分水岭不是"从不中断"，而是"中断后第二天是否回来"。回来的人赢在连续性。</div>
+    <div class="field drill"><b>自测：</b>回想一个被你放弃的习惯，它是不是从"连续错过两次"开始的？</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">71</span><h3>环境设计</h3><span class="src">出处：《原子习惯》</span></div>
+    <div class="field def"><b>定义：</b>改造环境让好行为更省力、坏行为更费力，比靠意志可靠。</div>
+    <div class="field formula"><b>公式：</b>环境提示 → 行为自动发生。自律只是短期策略，环境设计才是长期解。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：把手机放抽屉，专注力自动提升。</li><li>生活：零食收进柜子，水果放桌上。</li><li>学习：书桌只放学习用品，减少干扰。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>只改环境不改身份，环境一撤就反弹。</li><li>把环境当万能，忽略内在动机。</li></ul></div>
+    <div class="field case"><b>案例：</b>想多读书的人，把书放在沙发旁、手机放到卧室外，读书量自然上升——不是更自律，是更容易。</div>
+    <div class="field drill"><b>自测：</b>改造一处环境（书桌/床头/冰箱），让一个好行为变容易、一个坏行为变难。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">72</span><h3>诱惑绑定</h3><span class="src">出处：《原子习惯》</span></div>
+    <div class="field def"><b>定义：</b>把"想做的事"和"需要做的事"绑定，让大脑期待。</div>
+    <div class="field formula"><b>公式：</b>需要做的事 + 想做的事 = 更容易坚持。用喜好给枯燥赋能。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：边做报表边听喜欢的音乐。</li><li>生活：只在跑步时听最爱的播客。</li><li>学习：只在自己喜欢的咖啡馆复习。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>绑定变成干扰（如边学习边刷剧）。</li><li>奖励过度，反而破坏了行为本身。</li></ul></div>
+    <div class="field case"><b>案例：</b>把最爱的剧集只在跑步机上追，于是去健身房从"任务"变成"期待"。</div>
+    <div class="field drill"><b>自测：</b>为一个不想做的事，绑定一个你喜欢的事，本周试一次。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">73</span><h3>由内而外</h3><span class="src">出处：《高效能人士的七个习惯》</span></div>
+    <div class="field def"><b>定义：</b>先改变自己的认知和品格，再改变外部结果。</div>
+    <div class="field formula"><b>公式：</b>内在品格 → 思维 → 行为 → 结果。外求（换环境）不改内因，结果会重演。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：团队低效，先反思自己的管理方式。</li><li>生活：亲密关系出问题，先看自己能改什么。</li><li>学习：成绩差，先改自己的方法而非抱怨老师。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"内求"变成"都是我的错"的自我攻击。</li><li>拒绝承认外部环境确实有问题。</li></ul></div>
+    <div class="field case"><b>案例：</b>换了几份工作都遇到"难搞的老板"，问题可能不在老板，而在自己与权威相处的方式——由内而外才能跳出循环。</div>
+    <div class="field drill"><b>自测：</b>找一个反复出现的问题，问"我在这件事里能改变的是什么"，先做那件。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">74</span><h3>关注圈与影响圈</h3><span class="src">出处：《高效能人士的七个习惯》</span></div>
+    <div class="field def"><b>定义：</b>精力放在能影响的事上，而非只能关注、无法改变的事上。</div>
+    <div class="field formula"><b>公式：</b>投入影响圈 → 影响圈扩大；沉溺关注圈 → 焦虑且影响圈缩小。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：与其焦虑行业前景，不如提升当下可迁移能力。</li><li>生活：别刷两小时坏新闻，去做一件能改变现状的小事。</li><li>学习：别羡慕学霸天赋，专注自己可改进的方法。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"影响圈"理解成"只顾自己"，忽视集体行动。</li><li>对不可控的事徒劳较劲。</li></ul></div>
+    <div class="field case"><b>案例：</b>两个同事同样担心裁员，一个整天刷招聘新闻焦虑（关注圈），一个默默把技能树补齐（影响圈）——结果不言而喻。</div>
+    <div class="field drill"><b>自测：</b>把最近焦虑的事分成"能影响"和"只能关注"两栏，把精力全部移向第一栏。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">75</span><h3>知彼解己</h3><span class="src">出处：《高效能人士的七个习惯》</span></div>
+    <div class="field def"><b>定义：</b>先听懂对方，再争取被理解——顺序反了就是无效沟通。</div>
+    <div class="field formula"><b>公式：</b>先理解 → 被理解。被听见，是所有说服的前提。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：给建议前先复述对方观点，直到对方点头。</li><li>生活：冲突时先让对方把话说完，再表达自己。</li><li>学习：向老师提问前，先说清自己的理解到哪一步。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>假装在听，实际在组织反驳。</li><li>理解对方≠认同对方，别混为一谈。</li></ul></div>
+    <div class="field case"><b>案例：</b>客服高手处理投诉，第一步永远是复述"您是说……对吗"，客户情绪被接住后，问题解决率大幅上升。</div>
+    <div class="field drill"><b>自测：</b>下一次争论时，先复述对方观点并请对方确认，再开口。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">76</span><h3>统合综效</h3><span class="src">出处：《高效能人士的七个习惯》</span></div>
+    <div class="field def"><b>定义：</b>尊重差异、整合各方，让整体大于部分之和。</div>
+    <div class="field formula"><b>公式：</b>1 + 1 > 2。差异是产能，不是障碍；把"对抗"变成"互补"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：把技术与销售的视角整合，方案更完整。</li><li>生活：夫妻分工互补，而非要求对方像自己。</li><li>学习：小组讨论让不同思路碰撞出更好的解法。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>为求"一致"压制差异，结果 1+1&lt;2。</li><li>把统合综效当"和稀泥"，回避真正的冲突。</li></ul></div>
+    <div class="field case"><b>案例：</b>会议里最刺耳的反对意见，往往藏着方案最大的盲区；把它整合进来，方案反而更强。</div>
+    <div class="field drill"><b>自测：</b>下次遇到与你相反的观点，先问"他的视角补上了我哪块盲区"。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">77</span><h3>不断更新（磨刀）</h3><span class="src">出处：《高效能人士的七个习惯》</span></div>
+    <div class="field def"><b>定义：</b>在身体、智力、情感、精神四个维度持续投资自己。</div>
+    <div class="field formula"><b>公式：</b>产能（自己）↑ → 产出可持续。磨刀不误砍柴工。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：每天留时间学习，而非一味加班产出。</li><li>生活：定期运动、独处、陪伴，给四个维度充电。</li><li>学习：学习方法本身也要更新。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>只磨刀不砍柴（只学习不产出）。</li><li>只砍柴不磨刀（透支身体和技能）。</li></ul></div>
+    <div class="field case"><b>案例：</b>锯木人只顾埋头锯，不花十分钟磨锯，效率越来越低——"太忙了没时间学习"正是此病。</div>
+    <div class="field drill"><b>自测：</b>给身体/智力/情感/精神四个维度各打 1-10 分，补最弱的一维。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">78</span><h3>双赢思维</h3><span class="src">出处：《高效能人士的七个习惯》</span></div>
+    <div class="field def"><b>定义：</b>寻求互惠互利的方案，而非"我赢你输"。</div>
+    <div class="field formula"><b>公式：</b>双赢 = 双方利益都成立。长期关系的唯一可持续解。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：谈判里给对方留合理利润，换长期合作。</li><li>生活：家务分工让双方都接受，而非一方全扛。</li><li>学习：小组合作里让每个人各展所长。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>在零和场景（如竞聘）也强求双赢，反而失当。</li><li>把"双赢"做成"我让步"，变成单方牺牲。</li></ul></div>
+    <div class="field case"><b>案例：</b>供应商压价压到极致，短期你赢了；供应商靠偷工减料维持，最终两败俱伤。留出合理利润才是双赢。</div>
+    <div class="field drill"><b>自测：</b>找一个近期冲突，问"有没有一种方案，让双方的需求都被满足"。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">79</span><h3>十三美德</h3><span class="src">出处：《富兰克林自传》</span></div>
+    <div class="field def"><b>定义：</b>把品格拆成可训练、可量化的十三条，逐项养成。</div>
+    <div class="field formula"><b>公式：</b>节制、缄默、秩序、决心、节俭、勤奋、真诚、正直、中庸、清洁、平静、贞洁、谦逊。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：把"专业"拆成守时、守诺、交付质量等可观察行为。</li><li>生活：选一条美德（如节制）本周专项练习。</li><li>学习：用"秩序"管理时间，用"决心"坚持计划。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>一次练十三条，全面崩盘。</li><li>把美德当道德枷锁，走向自我苛责。</li></ul></div>
+    <div class="field case"><b>案例：</b>富兰克林每周专攻一项美德，十三周一轮、一年四轮，靠"一次一项"真正内化。</div>
+    <div class="field drill"><b>自测：</b>从十三条里选一条最需要的，写下它对应的 3 个具体行为，本周执行。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">80</span><h3>每日自省打卡</h3><span class="src">出处：《富兰克林自传》</span></div>
+    <div class="field def"><b>定义：</b>每天记录过失，用可视化表格追踪改进。</div>
+    <div class="field formula"><b>公式：</b>记录 → 看见 → 修正。不记录，记忆会替你说谎。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：每天下班写三行"今天哪里没做好、明天怎么改"。</li><li>生活：用打卡表追踪睡眠、运动、开支。</li><li>学习：记录每天的学习时长和效率。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把自省变成自我攻击，越记越丧。</li><li>只记不改，打卡成了形式。</li></ul></div>
+    <div class="field case"><b>案例：</b>富兰克林的小册子用黑点标记当天过失，一眼看出哪项美德最弱，精准改进。</div>
+    <div class="field drill"><b>自测：</b>今晚开始，写 3 行"今日复盘"：做到、没做到、明天一改。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">81</span><h3>写作即思考</h3><span class="src">出处：《富兰克林自传》</span></div>
+    <div class="field def"><b>定义：</b>写作是倒逼思考、也是普通人最便宜的杠杆。</div>
+    <div class="field formula"><b>公式：</b>写出来 → 想清楚。说不清楚的，往往就是没想清楚的。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：把思路写成文档，逻辑漏洞自己会浮出来。</li><li>生活：情绪混乱时写下来，能快速理清。</li><li>学习：用输出（笔记、文章）检验输入质量。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>只收藏不输出，读再多也不内化。</li><li>追求文采而忘了思考本身。</li></ul></div>
+    <div class="field case"><b>案例：</b>富兰克林把好文章改写成诗再改写回散文，对比原文找差距——写作练习造就了他精准的表达与思维。</div>
+    <div class="field drill"><b>自测：</b>把一个你最近学到的观点，写 200 字讲清楚，检验自己是否真懂。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">82</span><h3>谦逊表达</h3><span class="src">出处：《富兰克林自传》</span></div>
+    <div class="field def"><b>定义：</b>少用"肯定、无疑"，多用"我猜想、在我看来"，降低对抗、提升说服。</div>
+    <div class="field formula"><b>公式：</b>软化的措辞 → 对方放下防御 → 更易被接受。说服的胜负手在姿态，不在内容。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：提反对意见时用"我有个不同角度"，而非"你错了"。</li><li>生活：和家人争执，用"我的感受是"代替"你就是"。</li><li>学习：讨论时谦逊表达，反而更能吸收对方观点。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>过度谦逊，显得没有立场、不敢坚持正确观点。</li><li>把谦逊当"讨好"，压抑真实想法。</li></ul></div>
+    <div class="field case"><b>案例：</b>富兰克林发现，用"我猜想"表达时，反对者反而愿意认真考虑他的观点——姿态一软，说服力反而变强。</div>
+    <div class="field drill"><b>自测：</b>今天找一句你常说的"肯定句"，改写成"我倾向于认为"的谦逊版。</div>
+  </div>
+  <div class="sec-title">常用模型 · 83–100（东方智慧 · 源自七部经典）</div>
+
+  <div class="model"><div class="m-head"><span class="rank">83</span><h3>阴阳平衡</h3><span class="src">出处：《黄帝内经》《易经》</span></div>
+    <div class="field def"><b>定义：</b>对立面互相依存、互相转化，健康与好状态在于动态平衡。</div>
+    <div class="field formula"><b>公式：</b>阴阳失衡 → 疾病/失序；平衡 → 健康。任一极端都会招致另一端反弹。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：效率与冗余、进取与休息要平衡，一端推到极致必崩。</li><li>生活：交感神经（兴奋）与副交感（放松）交替，才不倦怠。</li><li>学习：输入与输出、专注与放松要配比。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"平衡"当"平均"，失去重点。</li><li>用阴阳玄学化一切，回避具体分析。</li></ul></div>
+    <div class="field case"><b>案例：</b>只追增长不管留存（阳盛），用户来一批走一批；只守留存不拉新（阴盛），盘子越做越小——阴阳并济才成。</div>
+    <div class="field drill"><b>自测：</b>找一个你"用力过猛"的领域，问它对应的"另一端"是什么，主动补上。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">84</span><h3>天人相应</h3><span class="src">出处：《黄帝内经》</span></div>
+    <div class="field def"><b>定义：</b>人是自然的一部分，作息节律要顺应天时与生物钟。</div>
+    <div class="field formula"><b>公式：</b>顺应节律 → 精力充沛；逆节律 → 代谢紊乱。昼夜节律是最底层的人体规律。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：把深度工作排在精力高峰（多数人上午）。</li><li>生活：固定作息，胜过补觉。</li><li>学习：顺应记忆节律安排复习。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>用"顺应自然"拒绝必要的时间安排（夜班、倒时差）。</li><li>把"天人相应"当成玄学，忽略现代生物钟科学。</li></ul></div>
+    <div class="field case"><b>案例：</b>长期熬夜导致皮质醇紊乱、代谢变差，再"补觉"也补不回——逆节律的代价是生理性的。</div>
+    <div class="field drill"><b>自测：</b>记录一周的精力曲线，把最难的事排到你的"精力高峰"。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">85</span><h3>治未病</h3><span class="src">出处：《黄帝内经》</span></div>
+    <div class="field def"><b>定义：</b>在问题发生前预防，成本远低于事后补救。</div>
+    <div class="field formula"><b>公式：</b>预防成本 &lt; 治疗成本 &lt; 崩溃成本。上医治未病。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：定期体检代码/流程，防患于未然。</li><li>生活：定期体检、牙科护理、建立应急金。</li><li>学习：定期复习，避免考前临时抱佛脚。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>过度预防，焦虑于小概率风险。</li><li>因"还没出事"而拖延必要预防。</li></ul></div>
+    <div class="field case"><b>案例：</b>洗一次牙 200 元，拖成种植牙 2 万元——"治未病"是最划算的投入。</div>
+    <div class="field drill"><b>自测：</b>列一件"现在做很便宜、拖久了很贵"的事，本周做掉。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">86</span><h3>正气存内</h3><span class="src">出处：《黄帝内经》</span></div>
+    <div class="field def"><b>定义：</b>自身抵抗力（正气）充足，外邪难侵；内在状态是根本。</div>
+    <div class="field formula"><b>公式：</b>正气（免疫力/能力）强 → 外邪（风险）难入。内因是根本，外因是条件。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：自身能力硬，行业波动也难撼动你。</li><li>生活：规律睡眠运动提升免疫力，比囤药有用。</li><li>学习：基础扎实，难题只是变式。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>只重内因，忽视外因（环境、制度）的改善。</li><li>把"扶正"当万能，耽误必要治疗。</li></ul></div>
+    <div class="field case"><b>案例：</b>研究显示睡眠不足者感冒风险显著升高——内在防御弱了，病毒才乘虚而入。</div>
+    <div class="field drill"><b>自测：</b>检查你的"正气"（健康/能力/财务），哪一项最薄弱？先补它。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">87</span><h3>脾胃为本</h3><span class="src">出处：《黄帝内经》</span></div>
+    <div class="field def"><b>定义：</b>消化吸收是气血之源，身体的"根基"决定一切上层表现。</div>
+    <div class="field formula"><b>公式：</b>脾胃（输入消化）强 → 气血足 → 各系统正常。类比：输入与消化决定输出。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：信息摄入要"消化"成行动，而非只囤积。</li><li>生活：饮食规律、不过饱，是精力的地基。</li><li>学习：学进多少比读了多少更重要（消化率）。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>只吃"补"不养胃，暴饮暴食伤根本。</li><li>把"脾胃"泛化到所有问题，忽视真病因。</li></ul></div>
+    <div class="field case"><b>案例：</b>收藏了 100 篇干货却从不实践，等于"吃得很多、消化不良"——输入没转化成能力。</div>
+    <div class="field drill"><b>自测：</b>检查你最近的"输入"，有多少被真正消化（内化、使用）了？</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">88</span><h3>食饮有节</h3><span class="src">出处：《黄帝内经》</span></div>
+    <div class="field def"><b>定义：</b>饮食、作息有节制、有规律，是健康与自律的起点。</div>
+    <div class="field formula"><b>公式：</b>有节制 → 系统稳定；无节制 → 系统失序。所有"过"都是"病"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：克制"多线程贪心"，一次聚焦一件事。</li><li>生活：八分饱、规律睡眠、控制刷手机时长。</li><li>学习：每天适量，而非一天学十小时、三天不学。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"节"做成苦行，失去可持续性。</li><li>偶尔放纵就全盘否定自己。</li></ul></div>
+    <div class="field case"><b>案例：</b>饮食的"U 型曲线"：过少与过多都伤身，适度最佳——睡眠、运动、工作亦然。</div>
+    <div class="field drill"><b>自测：</b>找一个你"过度"的领域（吃/刷/买/熬），本周给它设一个"节"。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">89</span><h3>恬淡虚无</h3><span class="src">出处：《黄帝内经》</span></div>
+    <div class="field def"><b>定义：</b>情绪平和、欲望有度，是健康与判断力的保护层。</div>
+    <div class="field formula"><b>公式：</b>情志失调 → 气机紊乱 → 疾病/错误决策。长期高压（皮质醇）伤身又伤心智。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：重大决策前先平复情绪，避免冲动拍板。</li><li>生活：用冥想、运动管理压力，而非压抑。</li><li>学习：心态平稳，学习效率更高。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"恬淡"当"躺平"，失去进取。</li><li>压抑情绪，而非疏导情绪。</li></ul></div>
+    <div class="field case"><b>案例：</b>长期焦虑者的皮质醇水平偏高，易诱发腹型肥胖、免疫力下降——情绪是生理性的，不是"想开点"就能解决。</div>
+    <div class="field drill"><b>自测：</b>给你的压力打 1-10 分，若 &gt;7，本周安排一次真正的放松。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">90</span><h3>五劳所伤</h3><span class="src">出处：《黄帝内经》</span></div>
+    <div class="field def"><b>定义：</b>久视、久卧、久坐、久立、久行——任何状态过久都会伤身。</div>
+    <div class="field formula"><b>公式：</b>单一状态过久 → 对应器官/系统劳损。问题不在"做"，在"久"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：久坐办公，每小时起来活动。</li><li>生活：久刷手机（久视）伤眼耗神。</li><li>学习：连续久坐学习，效率递减还伤身。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>因怕"久"而不敢投入必要时间。</li><li>只知"动"不知"度"，从一个极端到另一个极端。</li></ul></div>
+    <div class="field case"><b>案例：</b>久坐被现代医学证实与代谢、心血管风险相关，与《内经》"久坐伤肉"高度一致。</div>
+    <div class="field drill"><b>自测：</b>设一个"每小时起身 2 分钟"的提醒，打破久坐。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">91</span><h3>道法自然</h3><span class="src">出处：《道德经》</span></div>
+    <div class="field def"><b>定义：</b>顺着事物自身规律做事，而非强扭硬掰。</div>
+    <div class="field formula"><b>公式：</b>规律 → 顺势 → 事半功倍。逆规律越用力，越拧巴。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：顺着用户真实需求做产品，而非自嗨。</li><li>生活：按精力曲线安排作息，而非硬逼自己。</li><li>学习：用符合大脑规律的方法（间隔、费曼）。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"顺其自然"当不作为的借口。</li><li>把个人好恶当"规律"。</li></ul></div>
+    <div class="field case"><b>案例：</b>硬逼自己凌晨学习的人坚持不过两周，顺精力曲线安排的人细水长流——方向对了，力才有效。</div>
+    <div class="field drill"><b>自测：</b>找一件你"很用力却很拧巴"的事，问：我是否在逆着它的规律？</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">92</span><h3>无为而治</h3><span class="src">出处：《道德经》</span></div>
+    <div class="field def"><b>定义：</b>少做多余干预，把功夫下在制度和环境上。</div>
+    <div class="field formula"><b>公式：</b>定好规则 → 减少干预 → 系统自运转。无为是结果，不是懒。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：领导定好流程就放手，别天天改优先级。</li><li>生活：家庭教育做好示范，别事事盯着。</li><li>学习：养成系统（习惯），别靠意志天天盯。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"无为"当"不管"，放任自流。</li><li>该出手时不干预，错失时机。</li></ul></div>
+    <div class="field case"><b>案例：</b>政策三天一变，市场就不敢长期投入；方向稳定，比频繁刺激更有效——治大国如烹小鲜。</div>
+    <div class="field drill"><b>自测：</b>找一个你"管得太多"的领域，问：哪些干预其实可以撤掉？</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">93</span><h3>上善若水</h3><span class="src">出处：《道德经》</span></div>
+    <div class="field def"><b>定义：</b>利他、处下、随形、持续，是最有韧性的竞争力。</div>
+    <div class="field formula"><b>公式：</b>利他 → 被需要 → 长期价值。不争一时高低，争"人人离不开"。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：主动补位、帮团队兜底的人，机会总来。</li><li>生活：先利他的人，长期人缘最好。</li><li>学习：分享知识给别人，自己反而学得最透。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>利他过度，成为"老好人"，被消耗。</li><li>把"处下"理解成自卑、不敢争取。</li></ul></div>
+    <div class="field case"><b>案例：</b>做"别人嫌麻烦的事"（代办、基础设施、兜底服务），往往是最好的生意——水往低处流，反成江海。</div>
+    <div class="field drill"><b>自测：</b>本周主动做一件"没人愿意做但有价值"的小事，观察长期回报。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">94</span><h3>知足知止</h3><span class="src">出处：《道德经》</span></div>
+    <div class="field def"><b>定义：</b>预先设定"够了"的标准，风险多来自"不知道何时停"。</div>
+    <div class="field formula"><b>公式：</b>预设止点 → 避开"再多一点"的失控。止不是放弃，是主动控制边界。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：项目范围提前划死，防止无限蔓延。</li><li>生活：投资设止盈止损、饮食设八分饱、刷手机设时长。</li><li>学习：每天学到某个点就停，避免透支。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"知止"当"不思进取"。</li><li>标准定得太虚（"差不多就行"），等于没定。</li></ul></div>
+    <div class="field case"><b>案例：</b>牛市里赚钱的人不少，能在高点收手的人不多——亏损大多发生在"再等等、还能涨"。</div>
+    <div class="field drill"><b>自测：</b>为一件你容易"过"的事，写下一个具体的数字止点（金额/时间/数量）。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">95</span><h3>祸福相倚</h3><span class="src">出处：《道德经》</span></div>
+    <div class="field def"><b>定义：</b>好事与坏事相互转化，顺境别飘、逆境别慌。</div>
+    <div class="field formula"><b>公式：</b>福 → 松懈/风险累积 → 祸；祸 → 反思/被迫改变 → 福。转化需要时间显影。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：项目失败复盘出的方法论，成了下一次的核心竞争力。</li><li>生活：被裁员逼着换赛道，半年后反而更好。</li><li>学习：一次考砸暴露的薄弱点，比考好更有价值。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>用"祸福相倚"安慰自己而不采取行动。</li><li>把一切都玄学化，放弃具体分析。</li></ul></div>
+    <div class="field case"><b>案例：</b>一路顺的人风险在累积：从没处理过挫折，第一次大跟头来得更狠；而被小挫折打磨过的人更有韧性。</div>
+    <div class="field drill"><b>自测：</b>为最近一件"坏事"，写出它可能带来的一个长期好处。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">96</span><h3>柔弱胜刚强</h3><span class="src">出处：《道德经》</span></div>
+    <div class="field def"><b>定义：</b>柔韧比刚硬更长久，有弹性的系统最抗冲击。</div>
+    <div class="field formula"><b>公式：</b>刚 → 受力即断；柔 → 弯而不断、复原。韧性 &gt; 硬度。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作："身段软、原则硬"的人，在各种组织里都活得久。</li><li>生活：沟通先接情绪再谈事，比硬顶有效。</li><li>学习：方法灵活调整，比死守一套更抗变化。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"柔"当"没有原则、一味退让"。</li><li>在需要刚性的场合（安全、合规）也软。</li></ul></div>
+    <div class="field case"><b>案例：</b>飓风中倒的是最硬的大树，芦苇弯下去又弹回来；供应链只追求极致效率（刚），一次中断就瘫痪，留冗余的（柔）扛过冲击。</div>
+    <div class="field drill"><b>自测：</b>检查你最"硬"的一个安排，问：它有没有弹性？断了能复原吗？</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">97</span><h3>亢龙有悔</h3><span class="src">出处：《易经》乾卦</span></div>
+    <div class="field def"><b>定义：</b>任何系统冲到顶点都会转向下行，必须主动留余地。</div>
+    <div class="field formula"><b>公式：</b>满 → 溢 → 衰。日中则昃、月盈则食，留缓冲是给意外留落脚点。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：日程排到 100%，一个迟到会议就全乱；留 20% 空白反而更稳。</li><li>生活：杠杆加满，一次正常波动就出局。</li><li>学习：连续高强度冲刺到极限，往往"完成那天倒下"。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"留余地"变成"永远不用全力"。</li><li>用"物极必反"为不敢投入辩护。</li></ul></div>
+    <div class="field case"><b>案例：</b>把日程排到 100% 的人，一个迟到的会议就让一整天全乱；留 20% 空白的人反而更稳——缓冲不是保守，是抗风险。</div>
+    <div class="field drill"><b>自测：</b>找出你日程/预算/精力里"用到 100%"的一项，留出 20% 缓冲。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">98</span><h3>时与位</h3><span class="src">出处：《易经》乾卦／系辞</span></div>
+    <div class="field def"><b>定义：</b>同样的能力、同样的话，放在不同时机和位置，结果完全不同。</div>
+    <div class="field formula"><b>公式：</b>结果 = 能力 × 时（阶段）× 位（位置）。很多失败不是能力问题，是时序问题。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：刚入职第一周提全面改革，和站稳半年、拿出数据后再提，同一份方案命运截然不同。</li><li>生活：同一个建议，对方心情好时说和疲惫时说，效果不同。</li><li>学习：新知识在"有困惑时"学，比硬塞时吸收快。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"待时而动"变成无限拖延。</li><li>过度揣测时机，反而错失窗口。</li></ul></div>
+    <div class="field case"><b>案例：</b>行业下行期硬按上行期节奏扩张，不是不努力，是没看"时"；同一个建议在会议开场说被采纳，结论已定后说被当成挑刺。</div>
+    <div class="field drill"><b>自测：</b>对一个准备中的行动，写下"现在是什么阶段、我在什么位置"，再决定要不要动。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">99</span><h3>穷则变，变则通</h3><span class="src">出处：《易经》系辞下</span></div>
+    <div class="field def"><b>定义：</b>撞墙的信号不是"再用力一点"，而是"该换方向了"。</div>
+    <div class="field formula"><b>公式：</b>重复无效动作 = 最大浪费。穷（卡住）→ 变（换变量）→ 通（出现出口）。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：投 30 份简历没回音，继续投第 31 份，不如改简历结构、换目标岗位。</li><li>生活：反复为同一件事争吵，继续争谁对谁错只会更僵。</li><li>学习：某方法学不通，换一种资源或讲法，而非硬啃。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"平台期"误判为"死路"（与复利混淆）。</li><li>频繁换方向，每次都浅尝辄止。</li></ul></div>
+    <div class="field case"><b>案例：</b>产品增长停滞，继续加投放预算不如回头改转化模型——投放是"用力"，改模型才是"变"。</div>
+    <div class="field drill"><b>自测：</b>找一件你"重复很久没结果"的事，列出一个可换的变量，本周试一次。</div>
+  </div>
+
+  <div class="model"><div class="m-head"><span class="rank">100</span><h3>易简</h3><span class="src">出处：《易经》系辞上</span></div>
+    <div class="field def"><b>定义：</b>真正的规律往往简单，复杂常常来自没抓住主变量。</div>
+    <div class="field formula"><b>公式：</b>易则易知，简则易从。抓住 2-3 个主变量 → 规则可执行 → 结果可控。</div>
+    <div class="field"><span class="k">场景</span><ul><li>工作：几十行预算表里，真正决定盈亏的常常就两三个变量。</li><li>生活：减肥方案写得再细，核心还是热量差和能不能坚持。</li><li>学习：把厚书读薄，提炼成几句能记住的原则。</li></ul></div>
+    <div class="field"><span class="k">误用</span><ul><li>把"简单"当"简陋"，忽略必要的复杂度。</li><li>用一句话概括后不再深究，变成偷懒。</li></ul></div>
+    <div class="field case"><b>案例：</b>团队流程越加越厚，不如回到一句大白话："谁、在什么时间、交付什么、给谁看"——越简单的规则越容易被记住和执行。</div>
+    <div class="field drill"><b>自测：</b>面对一个复杂局面，写下"真正决定结果的两三件事"，把其余先放下。</div>
+  </div>
+
+  <div class="notice"><b>模型库使用说明：</b>100 个不是要全背下来。建议先吃透前 20 个核心模型，其余当"词典"——遇到具体问题时按目录检索，用「5 分钟自测」当场练习一次即可。模型之间会互相印证：复利与履霜坚冰至、二阶思维与祸福相倚、系统思维与阴阳平衡，本质是同一件事的不同说法。</div>
+</section>
+<section class="block" id="p2">
+  <div class="block-head">
+    <span class="no">贰</span>
+    <h2>认知偏误对照表 · 30 条</h2>
+    <span class="en">COGNITIVE BIASES</span>
+  </div>
+  <div class="block-intro">
+    模型是"怎么想"，偏误是"想错在哪"。每条给出四件事：<b>我的日常表现</b>（对号入座）、<b>识别信号</b>（出现这句话/感觉就要警觉）、<b>纠正动作</b>（具体做什么）、<b>一句提醒口诀</b>（背下来，关键时刻能想起）。"我的日常表现"是通用画像，建议你读的时候在旁边补上自己的真实案例——这是本表唯一需要你亲自补的地方。
+  </div>
+
+  <div class="tw">
+<table>
+    <thead><tr><th style="width:15%">偏误名称</th><th style="width:25%">我的日常表现</th><th style="width:22%">识别信号</th><th style="width:25%">纠正动作</th><th style="width:13%">提醒口诀</th></tr></thead>
+    <tbody>
+      <tr><td><span class="k">01 确认偏误</span></td><td>看资料只挑支持自己结论的，反对意见自动跳过；刷到认同的观点就点赞收藏。</td><td>"我就说吧""果然是这样"；搜索时只搜支持自己的关键词。</td><td>强制自己为当前结论写 3 条"它可能是错的"理由；主动读一篇立场相反的高质量文章。</td><td>先找反证，再下结论。</td></tr>
+      <tr><td><span class="k">02 可得性启发</span></td><td>刚看到空难新闻就不敢坐飞机；身边一个人生病就觉得这病很普遍。</td><td>"最近老听说……""我身边就有一个"。</td><td>去查真实统计数据，用基础概率替代印象；问"这是鲜活，还是频繁？"</td><td>好想起，不等于常发生。</td></tr>
+      <tr><td><span class="k">03 锚定效应</span></td><td>谈薪资被对方先报的数带跑；看到"原价 999"就觉得 299 很划算。</td><td>脑子里总绕着"第一个数字"转；还价幅度很小。</td><td>谈判前独立算出合理区间并写下来；刻意无视对方的第一个数，重新估一次。</td><td>先自己定价，再听报价。</td></tr>
+      <tr><td><span class="k">04 损失厌恶</span></td><td>套牢的股票舍不得卖；办了健身卡怕浪费硬去；东西坏了也舍不得扔。</td><td>"都投这么多了""扔了太可惜""万一涨回来呢"。</td><td>把问题改写为"假如我今天从零开始，还会选它吗"；给持仓/物品设一个明确止损线。</td><td>怕亏，比想赚更会骗人。</td></tr>
+      <tr><td><span class="k">05 框架效应</span></td><td>"90% 成功率"就敢做，"10% 失败率"就犹豫；被"限时优惠"催着下单。</td><td>同一件事换个说法，你的决定就变了。</td><td>把选项统一换算成同一种表述（都写成"得"或都写成"失"）再比较。</td><td>换个说法就变，说明没想清。</td></tr>
+      <tr><td><span class="k">06 幸存者偏差</span></td><td>照抄成功者的作息和习惯；觉得"某某辍学也成功了，所以学历不重要"。</td><td>"成功的人都有个共同点……"；只看到活下来的样本。</td><td>追问"用同样方法失败的人有多少、为什么失败"；找失败案例做对照。</td><td>死人不会写传记。</td></tr>
+      <tr><td><span class="k">07 沉没成本谬误</span></td><td>电影难看还是看完；不合适的项目/关系因为"投入多年"而硬撑。</td><td>"都坚持这么久了，现在放弃太亏"。</td><td>明确写下"已投入的不可收回"；只评估未来增量收益；设一个退出条件。</td><td>过去的钱，不该买未来的单。</td></tr>
+      <tr><td><span class="k">08 从众效应</span></td><td>大家都报的班就跟着报；会议上没人反对就默认同意；排队长的店就觉得好。</td><td>"别人都这样""大家都选它"。</td><td>先匿名写下自己的判断再听别人说；问"如果没人知道我的选择，我会选什么"。</td><td>人多，不等于对。</td></tr>
+      <tr><td><span class="k">09 达克效应</span></td><td>刚入门就觉得"这也不难"；懂得越多反而越不敢下判断。</td><td>对陌生领域脱口而出"很简单嘛"；或过度低估自己。</td><td>找一个该领域的真实标准自测；请内行给你的水平打分；列"我还不知道什么"。</td><td>越浅越满，越深越虚。</td></tr>
+      <tr><td><span class="k">10 基本归因错误</span></td><td>别人迟到 = 不靠谱；自己迟到 = 堵车。别人出错 = 能力差，自己出错 = 情况特殊。</td><td>评价别人用"他就是……"，解释自己用"因为……"。</td><td>给对方补 2 个情境解释（汉隆剃刀）；把自己的失误也找一条自身原因。</td><td>对人别太狠，对己别太宽。</td></tr>
+      <tr><td><span class="k">11 自利性偏差</span></td><td>成功归自己努力，失败归运气和环境；复盘时功劳抢、责任推。</td><td>"都是我做的""这次是外部原因"。</td><td>复盘时分两栏写"我的责任"和"外部因素"，强制各写满 3 条。</td><td>赢了少揽，输了多认。</td></tr>
+      <tr><td><span class="k">12 后见之明偏差</span></td><td>事情发生后觉得"我早就知道会这样"；用结果反推当初的判断。</td><td>"早就看出来了""当时就该……"。</td><td>重大判断提前写下预测与信心值并存档；复盘时对照原始记录，而非回忆。</td><td>事前留字据，别事后当先知。</td></tr>
+      <tr><td><span class="k">13 过度自信</span></td><td>估工期总比实际短；觉得"我肯定能坚持""这次一定考过"。</td><td>"没问题，包在我身上"；没留缓冲。</td><td>参考同类事情的历史实际耗时（基础概率）；所有估计乘 1.5；预留 20% 缓冲。</td><td>你的估计，通常偏乐观。</td></tr>
+      <tr><td><span class="k">14 禀赋效应</span></td><td>自己的旧物总觉得值钱；自己写的方案不许别人改。</td><td>"这个我用了很久""我的方案不能动"。</td><td>问"如果它不是我的，我愿意花多少钱买/会怎么评价"；请第三方估价。</td><td>一到手，就涨价。</td></tr>
+      <tr><td><span class="k">15 现状偏差</span></td><td>默认续费、默认不改设置、默认留在不舒服但熟悉的状态。</td><td>"先这样吧""一直都这么过来的"。</td><td>定期做一次"如果今天重新选，还会是现在这样吗"的清零审查；给"改变"设一个低成本试验。</td><td>不选择，也是一种选择。</td></tr>
+      <tr><td><span class="k">16 计划谬误</span></td><td>计划表排得满满当当，实际总拖；低估任务耗时、高估自己效率。</td><td>"这个两小时就能搞定"；日程 100% 排满。</td><td>拆到最小步骤逐步估时；查上次同类任务真实耗时；只排 80% 容量。</td><td>按历史排期，别按愿望排期。</td></tr>
+      <tr><td><span class="k">17 乐观偏差</span></td><td>觉得倒霉事不会轮到自己；不买保险、不备份、不做预案。</td><td>"我不会那么倒霉""应该没事"。</td><td>做一次"如果最坏情况发生"的推演；为关键项准备一个最小预案与备份。</td><td>别人会出事，你也会。</td></tr>
+      <tr><td><span class="k">18 峰终定律</span></td><td>凭"最爽的那一刻"和"结尾"评价整段经历，忽略中间漫长的平淡。</td><td>"反正那次整体还行/很糟"，说不出细节。</td><td>用记录（而非回忆）评价：按天记体验分；重要体验刻意设计好的收尾。</td><td>记忆只留高峰和结尾。</td></tr>
+      <tr><td><span class="k">19 心理账户</span></td><td>中奖来的钱花得大手大脚，工资却舍不得；把钱按来源区别对待。</td><td>"这是意外之财，不算数""这笔是专项"。</td><td>把所有钱放在一张总表里看；用统一标准评估每笔支出的必要性。</td><td>钱不分来路，只分用途。</td></tr>
+      <tr><td><span class="k">20 双曲贴现</span></td><td>选"现在的小快乐"放弃"以后的大收益"：刷手机、拖延、月光。</td><td>"明天再开始""先爽了再说"。</td><td>把长期收益拆成即时小奖励（打卡）；给冲动设 10 分钟冷却；用承诺机制锁死选项。</td><td>眼前的糖，最贵。</td></tr>
+      <tr><td><span class="k">21 首因效应</span></td><td>第一印象定了就很难改；面试前五分钟定生死。</td><td>"我一见他就觉得……"；后来证据都被第一印象解释掉。</td><td>重要评价延迟到收集完三类证据后；刻意写下"与第一印象相反的事实"。</td><td>开头十分钟，别当真。</td></tr>
+      <tr><td><span class="k">22 光环效应</span></td><td>一个人某方面强，就觉得他哪都好；品牌大就默认产品好。</td><td>"他那么厉害，说的肯定对"。</td><td>把评价拆成独立维度分别打分；就事论事，把"人"和"这个观点"分开。</td><td>一处发光，不等于全身。</td></tr>
+      <tr><td><span class="k">23 刻板印象</span></td><td>用标签（地域、专业、年龄、岗位）预判一个人的能力和态度。</td><td>"干这行的都……""年轻人就是……"。</td><td>强制举出一个反例；用具体行为证据替代群体标签。</td><td>标签省脑，也遮眼。</td></tr>
+      <tr><td><span class="k">24 聚光灯效应</span></td><td>觉得自己的失误、穿着、发言被所有人盯着，其实没人记得。</td><td>"刚才太丢人了，大家肯定都在想"。</td><td>问"一周后还有谁会记得这件事"；回想别人上次出糗你记住了多久。</td><td>没那么多观众。</td></tr>
+      <tr><td><span class="k">25 虚假共识效应</span></td><td>默认别人和自己想法一致，于是省略沟通、直接替人决定。</td><td>"这还用说吗""大家都懂啊"。</td><td>把假设明写出来并向对方确认一次；重要事项让对方复述理解。</td><td>你以为的共识，常是错觉。</td></tr>
+      <tr><td><span class="k">26 稀缺心态（管窥）</span></td><td>越忙越只顾眼前、越穷越做短视决定；注意力被最紧的事占满。</td><td>"先应付今天再说"；没空做重要不紧急的事。</td><td>人为留出"余闲"（时间/现金缓冲）；每周固定划出第二象限时段不被占用。</td><td>越缺，越看不见远处。</td></tr>
+      <tr><td><span class="k">27 零风险偏误</span></td><td>为消除一个很小的风险，付出远不相称的代价；追求"完全没风险"才敢动。</td><td>"必须万无一失""一点风险都不能有"。</td><td>把风险量化成概率×损失，与消除成本对比；接受可控的小风险。</td><td>清零风险，常是最大浪费。</td></tr>
+      <tr><td><span class="k">28 情绪一致性偏差</span></td><td>心情好时什么都乐观，心情差时连决定都跟着变灰；生气时做的决定事后后悔。</td><td>重大决定是在情绪高峰/低谷时拍的。</td><td>情绪 &gt;7 分时不做重要决定；设 24 小时冷却；把决定写成文字隔夜再看。</td><td>情绪会替你签字。</td></tr>
+      <tr><td><span class="k">29 对比效应</span></td><td>先看了贵的，再看中等的就觉得便宜；先被狠狠批评，一句中性话都显得温暖。</td><td>"比起来这个好太多了"；参照物是刚出现的东西。</td><td>用绝对标准（预算/需求清单）而非相邻选项判断；单独评估每个选项一次。</td><td>参照物一换，判断就歪。</td></tr>
+      <tr><td><span class="k">30 叙事谬误</span></td><td>把随机事件编成有因果、有主角的故事；事后给巧合强加解释。</td><td>"之所以会这样，是因为……"（其实只是运气）。</td><td>标注哪些是事实、哪些是自己的解释；允许"这件事没有原因，只是波动"。</td><td>故事好听，未必是真。</td></tr>
+    </tbody>
+  </table>
+</div>
+
+  <div class="notice"><b>用法：</b>不必一次记 30 条。每周挑 1 条当"本周观察主题"，只在识别信号出现时默念口诀，一个月就能覆盖最常用的几条。真正有效的不是"知道偏误"，而是<b>在信号出现的那一秒能想起来</b>——所以口诀要短、要背。</div>
+</section>
+<section class="block" id="p3">
+  <div class="block-head">
+    <span class="no">叁</span>
+    <h2>决策流程 SOP</h2>
+    <span class="en">DECISION PROTOCOL</span>
+  </div>
+  <div class="block-intro">
+    决策的质量不取决于"想了多久"，而取决于<b>用对了哪一档流程</b>。先分级，再套流程：<b>小事 30 秒</b>（避免决策疲劳）、<b>中事 10 分钟</b>（避免拍脑袋）、<b>大事 7 步</b>（避免不可逆的错）、<b>不可逆决策</b>额外过一张检查表。分级标准写在下面每一档开头。
+  </div>
+
+  <div class="sec-title">第一档 · 小事决策：30 秒法则</div>
+  <div class="step">
+    <span class="n">A</span><h4>适用判定</h4>
+    <div class="body">同时满足三条即为小事：① 后果可逆（错了能改）；② 影响 &lt; 一天；③ 不涉及他人重大利益。例：午饭吃什么、穿哪件、要不要回这条消息、买不买 30 元以内的小物。</div>
+  </div>
+  <div class="step">
+    <span class="n">B</span><h4>30 秒动作</h4>
+    <div class="body"><b>第 1 秒</b>：问"这件事一年后还重要吗？"答"不重要"就直接凭第一直觉选。<b>第 2–10 秒</b>：若有明确偏好，立刻执行，不比较、不搜索、不看评价。<b>第 11–30 秒</b>：若出现第二个选项，用一条预设规则裁决（如"选更省时间的""选更便宜的""选默认项"）。<br><b>硬规则：30 秒到了还没定，就选默认项，绝不延长。</b></div>
+  </div>
+  <div class="step">
+    <span class="n">C</span><h4>配套设计</h4>
+    <div class="body">提前把高频小事"标准化"：固定早餐、固定通勤路线、工作日固定穿搭模板。目的是<b>把小事从"决策"降级为"流程"</b>，把有限的决策力留给中事和大事——这就是"食饮有节"与"易简"在决策上的应用。</div>
+  </div>
+  <div class="notice"><b>常见错误：</b>用 40 分钟比价买 50 元的东西，却在换工作这种事上凭感觉 10 分钟拍板——<b>决策精力分配反了</b>。小事上省下的每一分钟，都该挪给大事。</div>
+
+  <div class="sec-title">第二档 · 中事决策：10 分钟五步法</div>
+  <div class="block-intro" style="margin-bottom:18px">适用：后果基本可逆但需要投入（几小时到几周）、涉及一定成本或他人、错了要花代价修正。例：接不接一个项目、买一件千元级物品、报一门课、周末安排、一次重要沟通怎么说。这套五步法即《原则》五步流程的轻量版。</div>
+  <div class="step"><span class="n">1</span><h4>0–1 分钟：写清目标</h4>
+    <div class="body">一句话写："我做这个决定，是为了达成 ______。"目标写不出来，说明你还没弄清自己要什么，先别往下走。</div>
+    <div class="tpl">目标：____________________________
+衡量这个决定是否成功的标准：____________________________</div>
+  </div>
+  <div class="step"><span class="n">2</span><h4>1–3 分钟：列出选项</h4>
+    <div class="body">至少写 3 个（含"什么都不做"这一项）。只有 A/B 两个选项时，往往是别人替你框好了范围。</div>
+    <div class="tpl">选项 A：____________　选项 B：____________
+选项 C：____________　选项 D（不做）：____________</div>
+  </div>
+  <div class="step"><span class="n">3</span><h4>3–5 分钟：三问筛查</h4>
+    <div class="body">对每个选项问三句：① 最坏结果是什么、我能否承受？② 它符合我的哪个长期目标（或哪条原则）？③ 有没有"更省力的替代方案"？把明显不合格的划掉，通常只剩 1–2 个。</div>
+    <div class="tpl">最坏结果：____________　能否承受：□能 □否
+对应原则（第肆部分编号）：第 ____ 条
+更省力替代：____________</div>
+  </div>
+  <div class="step"><span class="n">4</span><h4>5–8 分钟：二阶与偏误检查</h4>
+    <div class="body">推一层"然后呢"（二阶思维），再扫一遍偏误表：是不是被锚定？是不是沉没成本？是不是损失厌恶？是不是情绪上头？命中任何一条，就在心里默念对应口诀并重新确认一次。</div>
+    <div class="tpl">直接结果 → ____________ → 然后 → ____________
+命中的偏误：____　口诀：____________　修正后倾向：____________</div>
+  </div>
+  <div class="step"><span class="n">5</span><h4>8–10 分钟：定动作 + 定复盘点</h4>
+    <div class="body">写下"现在立刻做的第一步"和"什么时候回来检查"。10 分钟到，无论想得多完美都必须落笔。<b>没有第一步和复盘点的决定，等于没做决定。</b></div>
+    <div class="tpl">决定：____________　第一步（今天做）：____________
+复盘时间：____ 月 ____ 日　到时检查：□达预期 □未达，原因 ______</div>
+  </div>
+
+  <div class="sec-title">第三档 · 重大决策：完整 7 步流程</div>
+  <div class="block-intro" style="margin-bottom:18px">适用：后果重大或难逆、影响半年以上、涉及他人或大额资源。例：换城市/换行业、辞职创业、买房、重大投资、婚姻与长期关系、重大医疗选择。<b>允许用数天到数周完成，但七步一步都不能跳。</b>每步都给出必须写下来的内容模板，不写=没做。</div>
+
+  <div class="step"><span class="n">1</span><h4>界定问题与决策类型</h4>
+    <div class="body">先分清这是"要选哪个"还是"要不要做"，并判断可逆性（可逆→快，不可逆→进入第四档检查表）。很多人痛苦，是因为在解决一个根本没定义清楚的问题。</div>
+    <div class="tpl">【第 1 步 · 问题界定】
+一句话描述要决定的事：____________________________
+真正要解决的问题（追问 3 次"为什么"后）：____________________________
+决策类型：□选方案 □做/不做　可逆性：□可逆 □部分可逆 □不可逆
+时间窗口：最迟 ____ 月 ____ 日前必须决定；提前决定会损失什么：________
+若不做决定，默认会发生什么：____________________________</div>
+  </div>
+
+  <div class="step"><span class="n">2</span><h4>确立标准与权重（先定尺子，再看选项）</h4>
+    <div class="body">在看到具体选项之前，先写下评判标准和权重，防止被某个诱人选项牵着改标准（这是锚定与光环效应的联合陷阱）。区分"必须满足的硬门槛"和"加分项"。</div>
+    <div class="tpl">【第 2 步 · 标准与权重】
+硬门槛（不满足直接淘汰，1–3 条）：
+  ① ____________ ② ____________ ③ ____________
+加权项（合计 100 分）：
+  A. ____________ 权重 ____　B. ____________ 权重 ____
+  C. ____________ 权重 ____　D. ____________ 权重 ____
+我绝不接受的结果（底线，来自原则清单）：____________________________
+此刻我的身份/长期目标（以终为始）：____________________________</div>
+  </div>
+
+  <div class="step"><span class="n">3</span><h4>生成选项与信息收集</h4>
+    <div class="body">至少 3 个真实选项 + 保留"不行动"基线。信息收集设止损点：达到"再查也不会改变结论"就停，避免用调研拖延决定。对每条关键信息标注来源与可信度（可信度加权）。</div>
+    <div class="tpl">【第 3 步 · 选项与信息】
+选项 1：____________　选项 2：____________
+选项 3：____________　基线（不行动）：____________
+关键未知（最多 5 个）：① ______ ② ______ ③ ______
+每个未知的信息来源 / 可信度（1–5 分）：____________________________
+信息收集止损点：当 ______ 明确后，无论好坏都停止调研
+基础概率参考（同类事情通常的结果）：____________________________</div>
+  </div>
+
+  <div class="step"><span class="n">4</span><h4>推演：二阶、三阶与最坏情况</h4>
+    <div class="body">对每个选项推"直接结果 → 然后 → 再然后"，并做一次"事前验尸"：假设一年后这个决定彻底失败了，写下最可能的三个原因。这一步专门对抗乐观偏差与叙事谬误。</div>
+    <div class="tpl">【第 4 步 · 推演】
+选项 1：直接 ______ → 然后 ______ → 再然后 ______
+最坏情况：____________　发生概率约 ____%　我能否承受：□能 □否
+事前验尸（假设一年后惨败，最可能的 3 个原因）：
+  ① ____________ ② ____________ ③ ____________
+可提前消除的原因（对应治未病动作）：____________________________
+二阶里被我忽略的受影响者：____________________________</div>
+  </div>
+
+  <div class="step"><span class="n">5</span><h4>偏误审查与外部视角</h4>
+    <div class="body">对照第贰部分 30 条逐条扫一遍，把命中的写下来；再找 1–2 位"在这件事上可信度高的人"征询意见（可信度加权，不是听最亲近的人）。最后用"假如今天从零开始"清零一次，检查沉没成本。</div>
+    <div class="tpl">【第 5 步 · 偏误与外部视角】
+命中的偏误及证据：① ______ ② ______ ③ ______
+情绪评分（1–10）：____ 分　若 &gt;7 → 冷却 24 小时后再定
+清零测试：假如今天从零开始，我还会选它吗？□会 □不会
+外部意见：
+  姓名 ______　可信度理由 ______　他的核心反对意见 ______
+  姓名 ______　可信度理由 ______　他的核心反对意见 ______
+我是否只找了认同我的人？□是（需补一位反对者）□否</div>
+  </div>
+
+  <div class="step"><span class="n">6</span><h4>做出决定、写下预案与触发条件</h4>
+    <div class="body">决定必须包含三件东西：选了什么、什么信号出现要调整、什么情况触发退出。写"触发条件"是为了让未来的自己不必在情绪中重新决策（承诺机制）。</div>
+    <div class="tpl">【第 6 步 · 决定与预案】
+我的决定：____________________________
+决定的核心理由（不超过 3 条）：① ______ ② ______ ③ ______
+信心值：____%（低于 60% 说明信息不足，回到第 3 步）
+第一步行动（48 小时内）：____________　负责人/时间：______
+预警信号（出现即重新评估）：① ______ ② ______
+退出/止损触发条件（写具体数字或日期）：____________
+若失败，最小可承受的退路：____________________________
+备用方案 B：____________________________</div>
+  </div>
+
+  <div class="step"><span class="n">7</span><h4>执行、记录与复盘（把决定变成原则）</h4>
+    <div class="body">把第 1–6 步的模板存档（这是对抗后见之明偏差的原始证据）。到预设复盘日，对照"事前预测 vs 实际结果"，只改方法不改叙事。最后一步最关键：<b>把这次学到的东西写成一条"当 X 发生时，我做 Y"的原则</b>，补进第肆部分清单——决策系统由此自我升级。</div>
+    <div class="tpl">【第 7 步 · 复盘归档】
+存档日期：______　原始预测与信心值：____________
+复盘日期：______　实际结果：____________________________
+预测准不准？□准 □不准　偏差来自（能力/信息/运气/流程）：______
+我这次犯的最大一个错误：____________________________
+下次同类决策要改的一条：____________________________
+→ 提炼成新原则（当 ______ 发生时，我 ______）：第 ____ 条
+本决定是否触及"不可逆检查表"？□是（已过表）□否</div>
+  </div>
+
+  <div class="sec-title">第四档 · 不可逆决策的特殊检查表</div>
+  <div class="block-intro" style="margin-bottom:18px">不可逆 = 错了无法回到原状，或回到原状要付出远超收益的代价（大额、健康、法律、长期关系、公开承诺）。这类决策<b>不追求最优，追求"不犯致命错"</b>——用逆向思维：先列"怎样会毁掉我"，再逐条排除。</div>
+  <div class="checklist">
+    <ul>
+      <li><b>下行封顶：</b>最坏情况我能否活着、健康、财务不破产地承受？写具体数字。<b>答"不能"→ 一票否决。</b></li>
+      <li><b>冗余检查：</b>做完后是否仍保有 6 个月生活费 / 退路 / 第二技能？没有 → 先补冗余再决定。</li>
+      <li><b>睡眠测试：</b>是否已隔夜、在情绪平稳（&lt;7 分）状态下重新确认过一次？</li>
+      <li><b>时间可重复性：</b>一周后、一个月后看这个决定，理由还成立吗？只因"限时/错过不再有"→ 高度警惕（框架效应 + 稀缺心态）。</li>
+      <li><b>单点依赖：</b>是否把全部押在一个客户/一份收入/一个人/一个假设上？是 → 拆成可逆的小步（MVP）。</li>
+      <li><b>可逆化改造：</b>能否先试 3 个月、先签短约、先小规模投入？<b>能可逆化就绝不一次性押满。</b></li>
+      <li><b>反对者听证：</b>是否认真听过至少一位可信的反对者，并能复述他的理由到他点头？</li>
+      <li><b>身体与关系成本：</b>这个决定是否以健康、家人、长期关系为代价？P/PC 里"鹅"还在吗？</li>
+      <li><b>退出条款：</b>白纸黑字写下"什么条件下我撤"，并让相关方知道。写不出 → 说明还没想清。</li>
+      <li><b>身份核对：</b>这个决定是我真正想要的人生，还是为了证明给谁看 / 怕错过 / 怕丢脸？</li>
+    </ul>
+  </div>
+  <div class="notice"><b>一票否决项：</b>下行无法承受、健康与法律红线、违背原则清单里的"底线条款"——三项中命中任意一项，无论收益多大都不做。这是《原则》说的"护栏"：<b>原则的价格，总在危机时一次性付清，要么提前付，要么加倍付。</b></div>
+</section>
+<section class="block" id="p4">
+  <div class="block-head">
+    <span class="no">肆</span>
+    <h2>我的个人原则清单 · 50 条</h2>
+    <span class="en">PERSONAL PRINCIPLES</span>
+  </div>
+  <div class="block-intro">
+    按《原则》的方法起草：<b>原则是"在相似情形下反复使用的、经过验证的决策依据"</b>，不是愿望、不是口号。因此 50 条全部写成「当 X 发生时，我做 Y」的可执行句式——X 是可识别的信号，Y 是具体动作。分 8 组，带编号，供决策 SOP 第 5 步直接引用。<br><br>
+    <b>用法：</b>这是 v1.0 的初稿，不是标准答案。每次复盘（第叁部分第 7 步 / 第伍部分模板）产生新教训，就修订或新增一条，把编号和版本日期记在页脚——<b>让清单像软件一样迭代</b>。
+  </div>
+
+  <div class="sec-title">A 组 · 决策与判断（01–08）</div>
+  <div class="principle"><span class="pno">01</span>当一个决定后果可逆、影响不到一天时，我<b>用 30 秒凭直觉定，到点就选默认项，不延长</b>。</div>
+  <div class="principle"><span class="pno">02</span>当一件事后果重大或难逆时，我<b>先判断可逆性，再启动 7 步流程，并至少隔夜一次</b>。</div>
+  <div class="principle"><span class="pno">03</span>当我发现自己说"都投入这么多了"时，我<b>立刻改用"假如今天从零开始"重问一次，只看未来增量</b>。</div>
+  <div class="principle"><span class="pno">04</span>当我对某个结论很笃定时，我<b>强制写出 3 条"它可能是错的"理由，并读一篇反方材料</b>。</div>
+  <div class="principle"><span class="pno">05</span>当别人的第一个数字进入谈话时（报价、薪资、原价），我<b>先说出自己独立算好的区间，再听对方</b>。</div>
+  <div class="principle"><span class="pno">06</span>当我要听建议时，我<b>按"在这件事上反复成功过的记录"给意见加权，而不是按亲疏或职级</b>。</div>
+  <div class="principle"><span class="pno">07</span>当一件事推不出"然后呢"时，我<b>至少推两层二阶后果，写下最坏情况及其概率再定</b>。</div>
+  <div class="principle"><span class="pno">08</span>当最坏结果我承受不起时，我<b>一票否决，无论预期收益多大，并先补冗余再谈机会</b>。</div>
+
+  <div class="sec-title">B 组 · 情绪与自我（09–15）</div>
+  <div class="principle"><span class="pno">09</span>当情绪评分超过 7 分（愤怒、狂喜、焦虑、委屈）时，我<b>不做重要决定、不发重要消息，冷却 24 小时</b>。</div>
+  <div class="principle"><span class="pno">10</span>当我想立刻反驳时，我<b>先复述对方观点并请他确认"我说得对吗"，再开口</b>。</div>
+  <div class="principle"><span class="pno">11</span>当别人让我不爽时，我<b>先给 2 个非恶意解释（忙、疏忽、没想清），再考虑是否存在恶意</b>。</div>
+  <div class="principle"><span class="pno">12</span>当我遭遇挫败时，我<b>用三行写"事实 / 我的责任 / 下次动作"，只指向行为不攻击人格</b>。</div>
+  <div class="principle"><span class="pno">13</span>当我复盘一件成败时，我<b>把"我的责任"和"外部因素"各写满 3 条，不许只写一栏</b>。</div>
+  <div class="principle"><span class="pno">14</span>当我发现自己在自责"我这个人就是不行"时，我<b>改写成"这次方法不对，我可以换 ___"</b>。</div>
+  <div class="principle"><span class="pno">15</span>当我感到自己被很多人注视、怕出丑时，我<b>问一句"一周后还有谁记得"，然后照做</b>。</div>
+
+  <div class="sec-title">C 组 · 时间与执行（16–23）</div>
+  <div class="principle"><span class="pno">16</span>当一天开始时，我<b>先写下今天最重要的 3 件事，做完再处理消息和邮件</b>。</div>
+  <div class="principle"><span class="pno">17</span>当一项任务排进日程时，我<b>按历史上同类任务真实耗时估时，并只排 80% 容量</b>。</div>
+  <div class="principle"><span class="pno">18</span>当一件事两分钟内能做完时，我<b>立刻做掉，不记入待办</b>。</div>
+  <div class="principle"><span class="pno">19</span>当我迟迟不开始一件重要事时，我<b>把它降级成"两分钟版本"，只做这一版</b>。</div>
+  <div class="principle"><span class="pno">20</span>当我漏做了一次习惯时，我<b>不补偿、不自责，第二天必做，绝不让"错过两次"发生</b>。</div>
+  <div class="principle"><span class="pno">21</span>当我想养成新习惯时，我<b>先找一个稳定的旧习惯当锚点，写成"在 ___ 之后，我 ___"</b>。</div>
+  <div class="principle"><span class="pno">22</span>当一周里出现"重要但不紧急"的事（学习、锻炼、关系）时，我<b>先把它占进日历，再让别的事排后面</b>。</div>
+  <div class="principle"><span class="pno">23</span>当我连续高强度工作 3 天以上时，我<b>主动插入一段真正的休息，不把透支当效率</b>。</div>
+
+  <div class="sec-title">D 组 · 求知与内化（24–30）</div>
+  <div class="principle"><span class="pno">24</span>当我读到一条有启发的观点时，我<b>不当场收藏了事，而是写 200 字讲清楚它</b>。</div>
+  <div class="principle"><span class="pno">25</span>当我自认为懂了一个概念却讲给外行卡壳时，我<b>回到卡壳处重学，直到能用大白话说通</b>。</div>
+  <div class="principle"><span class="pno">26</span>当我想把知识变成能力时，我<b>先设计一个最小实践动作，7 天内用一次</b>。</div>
+  <div class="principle"><span class="pno">27</span>当我准备下"研究表明 A 导致 B"的结论时，我<b>先问"有没有第三个共同原因、有没有反向因果"</b>。</div>
+  <div class="principle"><span class="pno">28</span>当样本只有两三个案例时，我<b>不据此总结规律，先补样本或标注"待验证"</b>。</div>
+  <div class="principle"><span class="pno">29</span>当我学完一个重要知识时，我<b>设置 1/3/7/30 天的复习提醒，而不是一次性狂背</b>。</div>
+  <div class="principle"><span class="pno">30</span>当我在一个领域刚入门就觉得"不过如此"时，我<b>列出"我还不知道什么"并请内行给我的水平打分</b>。</div>
+
+  <div class="sec-title">E 组 · 协作与关系（31–37）</div>
+  <div class="principle"><span class="pno">31</span>当我需要托付或请求时，我<b>先复述对方要什么并确认，再谈我自己的诉求</b>。</div>
+  <div class="principle"><span class="pno">32</span>当我答应了别人一件事时，我<b>立刻写进日历并兑现；做不到提前说明，不让它悄悄过期</b>。</div>
+  <div class="principle"><span class="pno">33</span>当关系里出现摩擦时，我<b>先做一笔"情感账户存款"（倾听、道歉、守一次小诺），再谈问题本身</b>。</div>
+  <div class="principle"><span class="pno">34</span>当谈判或分工时，我<b>先问"有没有让双方需求都成立的方案"，找不到才谈让步</b>。</div>
+  <div class="principle"><span class="pno">35</span>当有人提出与我相反的意见时，我<b>先问"他补上了我哪块盲区"，再决定要不要反驳</b>。</div>
+  <div class="principle"><span class="pno">36</span>当我要表达强烈断言时，我<b>把"肯定、无疑"换成"我倾向于认为、在我看来"</b>。</div>
+  <div class="principle"><span class="pno">37</span>当我在群里/会上想指出别人错误时，我<b>改成私下、就事论事，并先肯定其中成立的部分</b>。</div>
+
+  <div class="sec-title">F 组 · 金钱与风险（38–42）</div>
+  <div class="principle"><span class="pno">38</span>当收入到账时，我<b>先自动转出约定比例到不易动用的账户，再安排消费</b>。</div>
+  <div class="principle"><span class="pno">39</span>当应急金低于 6 个月生活费时，我<b>不做高风险投入，先补冗余</b>。</div>
+  <div class="principle"><span class="pno">40</span>当我想押上全部（时间、钱、单一客户、单一技能）时，我<b>先拆成可试 3 个月的最小一步</b>。</div>
+  <div class="principle"><span class="pno">41</span>当"限时、错过不再有"出现时，我<b>默认冷却 24 小时，用绝对标准而非相邻选项重算一次</b>。</div>
+  <div class="principle"><span class="pno">42</span>当持仓或项目触及我预先写下的止损数字时，我<b>按数字执行，不临时找理由改线</b>。</div>
+
+  <div class="sec-title">G 组 · 健康与节奏（43–46）</div>
+  <div class="principle"><span class="pno">43</span>当同一姿势持续超过 60 分钟时，我<b>起身活动 2 分钟，打断"久"</b>。</div>
+  <div class="principle"><span class="pno">44</span>当体检、牙科、备份这类"现在便宜、拖久很贵"的事被想起时，我<b>本周内做掉，不等出事</b>。</div>
+  <div class="principle"><span class="pno">45</span>当我在吃饭、刷手机、工作、运动上想"再多一点"时，我<b>按预设的数字止点（八分饱/时长/预算）停</b>。</div>
+  <div class="principle"><span class="pno">46</span>当我连续睡不好或压力 &gt;7 分时，我<b>先修作息和放松，不靠加咖啡和加班硬顶</b>。</div>
+
+  <div class="sec-title">H 组 · 系统与迭代（47–50）</div>
+  <div class="principle"><span class="pno">47</span>当同一个问题第二次出现时，我<b>不再救火，而是改一条规则或流程（找杠杆点）</b>。</div>
+  <div class="principle"><span class="pno">48</span>当结果不理想时，我<b>先问"设计哪里错了"，再问"执行哪里错了"，顺序不反</b>。</div>
+  <div class="principle"><span class="pno">49</span>当我重复同一个动作很久仍没结果时，我<b>停一下，换一个变量试一次，而不是继续加力</b>。</div>
+  <div class="principle"><span class="pno">50</span>当一次复盘产出教训时，我<b>把它写成一条"当 X 发生时，我做 Y"，编号补进本清单并更新日期</b>。</div>
+
+  <div class="notice"><b>底线条款（不可被任何收益覆盖）：</b>第 08 条（下行承受）、第 09 条（情绪不做决定）、第 39 条（冗余）、第 45 条（止点）、以及健康与法律红线。这五条在不可逆决策检查表中拥有<b>一票否决权</b>。<br><br>
+  <b>版本记录：</b>v1.0 起草于本系统生成之日；建议每次季度复盘后更新一次版本号，并把被删改的原则连同原因留档——留档本身，就是《原则》说的"把原则写下来并不断完善"。</div>
+</section>
+<section class="block" id="p5">
+  <div class="block-head">
+    <span class="no">伍</span>
+    <h2>知识内化机制</h2>
+    <span class="en">KNOWLEDGE → ABILITY</span>
+  </div>
+  <div class="block-intro">
+    读书最大的浪费，是把"看过"当成"会了"。这一部分是整套系统的<b>输入端口</b>：把读到的东西变成能力，靠的不是多读，而是<b>一条带反馈的转化流水线</b>，加三张可直接填写的复盘表。<br><br>
+    判断标准只有一句：<b>能不能在真实场景里，不看书地做出一次正确动作。</b>做不到，就还停在"信息"阶段。
+  </div>
+
+  <div class="sec-title">一、从"读到"到"能力"的完整流程（8 步）</div>
+  <div class="step"><span class="n">1</span><h4>捕获：只留"会改变行为"的内容</h4>
+    <div class="body">读的时候只标三类：① 反直觉的；② 能解释我某个真实困境的；③ 能直接变成一个动作的。<b>其余一律不收藏</b>——收藏量是最容易造成"学了很多"错觉的指标。<br>产出：一条笔记，必须附一句"它对应我生活里的哪件事"。</div>
+  </div>
+  <div class="step"><span class="n">2</span><h4>转译：用自己的话重写（费曼）</h4>
+    <div class="body">合上书，用大白话写 200 字：它说什么、为什么成立、什么时候不成立。写不出或卡壳，回到原文补。<b>禁止抄原句</b>——抄写不产生理解。<br>产出：一段"给外行讲得通"的复述。</div>
+  </div>
+  <div class="step"><span class="n">3</span><h4>挂接：连到已有的模型与原则</h4>
+    <div class="body">问三句：它和第壹部分哪个模型说的是同一件事？它支持或修正第肆部分哪条原则？它和我哪段经历对得上？<b>孤立的新知识最容易被忘，挂上旧钩子才留得住</b>（心智模型栅格）。<br>产出：至少 1 个"模型编号 + 原则编号"的交叉引用。</div>
+  </div>
+  <div class="step"><span class="n">4</span><h4>设计最小实践（7 天内用一次）</h4>
+    <div class="body">把知识翻译成一个具体动作，格式："当〔可识别信号〕出现时，我〔一个动作〕"。也就是第肆部分的句式。<b>没有动作的知识，一律标记为"待实践"，不算学会。</b><br>产出：一条可执行的触发句，写进原则清单或待办。</div>
+  </div>
+  <div class="step"><span class="n">5</span><h4>实践与记录：留原始证据</h4>
+    <div class="body">在真实场景里做一次，当场记下：信号是什么、我做了什么、结果如何。<b>记录要在使用前或当场写</b>，事后回忆会被后见之明偏差改写。<br>产出：一条带日期的"实践记录"。</div>
+  </div>
+  <div class="step"><span class="n">6</span><h4>反馈：对照结果，只改方法不改叙事</h4>
+    <div class="body">对照"事前预期 vs 实际结果"：有效→保留并加码；无效→判断是"知识不适用于此场景"还是"我用错了"，改一个变量再试（假设-验证法 + 刻意练习的反馈）。<br>产出：一句"下次改什么"。</div>
+  </div>
+  <div class="step"><span class="n">7</span><h4>间隔巩固：1 / 3 / 7 / 30 天回看</h4>
+    <div class="body">把这条笔记排进间隔重复，每次回看只做一件事：<b>不看笔记，凭记忆复述核心动作</b>。复述不出就重学。对抗遗忘曲线，也对抗"读过即忘"。</div>
+  </div>
+  <div class="step"><span class="n">8</span><h4>沉淀：写进系统，淘汰旧版本</h4>
+    <div class="body">经过至少一次真实实践 + 一次反馈的知识，才允许<b>升级为原则</b>（第肆部分）或<b>补进模型库备注</b>。同时删掉被证伪的旧条目——系统要能"损"（损益盈虚），只进不出会变成杂物间。</div>
+  </div>
+  <div class="notice"><b>一句话流程：</b>捕获 → 转译 → 挂接 → 设计动作 → 实践 → 反馈 → 间隔 → 沉淀。<b>卡在哪一步，能力就停在哪一步。</b>多数人只做了第 1 步，然后困惑"为什么读了很多没用"。</div>
+
+  <div class="sec-title">二、每周复盘模板（周日 20 分钟，可直接填写）</div>
+  <div class="tw">
+<table>
+    <thead><tr><th style="width:18%">栏目</th><th style="width:47%">要填的内容</th><th style="width:35%">我的填写</th></tr></thead>
+    <tbody>
+      <tr><td><span class="k">本周 3 件推进</span></td><td>只写真正推动结果的事（对齐要事第一 / 第二象限）</td><td>① ______<br>② ______<br>③ ______</td></tr>
+      <tr><td><span class="k">本周 1 个"没做到"</span></td><td>写事实，不写自责；标注断在哪一步（五步流程）</td><td>______　断在第 ____ 步</td></tr>
+      <tr><td><span class="k">命中的偏误</span></td><td>从第贰部分挑 1 条，写信号出现的场景 + 口诀</td><td>偏误 ____　场景 ______　口诀 ______</td></tr>
+      <tr><td><span class="k">用到的模型</span></td><td>写编号与怎么用的；没用到就写"本周无"</td><td>第 ____ 号　用于 ______</td></tr>
+      <tr><td><span class="k">新内化的知识</span></td><td>走完 8 步流程的才算；写"实践动作 + 结果"</td><td>知识 ______　动作 ______　结果 ______</td></tr>
+      <tr><td><span class="k">习惯连续性</span></td><td>核心习惯打卡天数；是否出现"连续错过两次"</td><td>____ / 7 天　□未连断 □连断（明天必做）</td></tr>
+      <tr><td><span class="k">原则修订</span></td><td>新增/修改第几条，原因一句话</td><td>第 ____ 条　原因 ______</td></tr>
+      <tr><td><span class="k">下周第一优先</span></td><td>只写 1 件，写清"第一步动作 + 时间"</td><td>______　第一步 ______　时间 ______</td></tr>
+      <tr><td><span class="k">P/PC 自检</span></td><td>身体 / 智力 / 情感 / 精神 四维各 1–10 分</td><td>身 __ 智 __ 情 __ 神 __　最弱：____</td></tr>
+    </tbody>
+  </table>
+</div>
+
+  <div class="sec-title">三、每月复盘模板（月末 60 分钟）</div>
+  <div class="tw">
+<table>
+    <thead><tr><th style="width:18%">栏目</th><th style="width:47%">要填的内容</th><th style="width:35%">我的填写</th></tr></thead>
+    <tbody>
+      <tr><td><span class="k">月度目标回看</span></td><td>月初定的目标 / 实际完成 / 偏差原因（能力·信息·运气·流程）</td><td>目标 ______　完成 ____%　原因 ______</td></tr>
+      <tr><td><span class="k">时间去向</span></td><td>四象限占比估算：第一 / 第二 / 第三 / 第四 各约 %</td><td>一 __% 二 __% 三 __% 四 __%</td></tr>
+      <tr><td><span class="k">决策档案核对</span></td><td>本月重大/中事决策：事前预测 vs 实际，预测准不准</td><td>共 ____ 项　准 ____ 项　主要偏差 ______</td></tr>
+      <tr><td><span class="k">重复问题（第 2 次出现）</span></td><td>列出反复出现的问题 → 该改哪条规则/流程（杠杆点）</td><td>问题 ______　改规则 ______</td></tr>
+      <tr><td><span class="k">知识内化清单</span></td><td>本月读/学了几条，其中走完 8 步、升级为原则的有几条</td><td>输入 ____ 条　实践 ____ 条　沉淀 ____ 条</td></tr>
+      <tr><td><span class="k">模型使用热度</span></td><td>最常调用的 3 个模型编号；完全没用过的 3 个（是忘了还是不适用）</td><td>常用 ____ / ____ / ____　未用 ____ / ____ / ____</td></tr>
+      <tr><td><span class="k">偏误高频榜</span></td><td>本月最常命中的 3 条偏误，选 1 条作为下月观察主题</td><td>① ____ ② ____ ③ ____　下月主题 ____</td></tr>
+      <tr><td><span class="k">该"损"的东西</span></td><td>要删的订阅、要砍的会议、要停的低效动作、要放下的执念</td><td>① ______ ② ______ ③ ______</td></tr>
+      <tr><td><span class="k">关系账户</span></td><td>3 段重要关系本月各一次存款 / 取款记录</td><td>____：存 ______ / 取 ______</td></tr>
+      <tr><td><span class="k">下月 1 个重点</span></td><td>只定 1 个，配套写"第一步 + 预警信号 + 复盘日"</td><td>______　第一步 ______　复盘日 ____</td></tr>
+    </tbody>
+  </table>
+</div>
+
+  <div class="sec-title">四、每季度复盘模板（季末 2 小时，允许重设方向）</div>
+  <div class="tw">
+<table>
+    <thead><tr><th style="width:18%">栏目</th><th style="width:47%">要填的内容</th><th style="width:35%">我的填写</th></tr></thead>
+    <tbody>
+      <tr><td><span class="k">季度总评</span></td><td>用 3 句话：做成了什么、没做成什么、最该记住什么</td><td>① ______<br>② ______<br>③ ______</td></tr>
+      <tr><td><span class="k">以终为始核对</span></td><td>重读个人使命宣言：这季度的忙，和"想被如何记住"一致吗</td><td>□一致 □偏离　偏离处 ______</td></tr>
+      <tr><td><span class="k">身份核对</span></td><td>本季度的行为，在为"我想成为的那种人"投票吗</td><td>投了 ____ 票　反例 ______</td></tr>
+      <tr><td><span class="k">系统体检</span></td><td>六部分各自是否还在用：模型库 / 偏误表 / 决策 SOP / 原则 / 内化 / 手册</td><td>在用：________　已荒废：________</td></tr>
+      <tr><td><span class="k">原则清单版本</span></td><td>本季新增 / 修订 / 删除各几条，更新版本号与日期</td><td>增 __ 改 __ 删 __　版本 v____ 日期 ____</td></tr>
+      <tr><td><span class="k">能力圈边界</span></td><td>本季能力圈扩大了哪一块？圈外盲区有哪些？</td><td>扩大 ______　圈外 ______</td></tr>
+      <tr><td><span class="k">反脆弱检查</span></td><td>应急金 / 第二技能 / 备份 / 单点依赖，逐项体检</td><td>应急金 □足 □不足　单点 ______</td></tr>
+      <tr><td><span class="k">P/PC 与四维趋势</span></td><td>对照前两季打分，看身体/智力/情感/精神是升是降</td><td>身 __ 智 __ 情 __ 神 __　趋势 ______</td></tr>
+      <tr><td><span class="k">该"损"的方向</span></td><td>有没有一个方向该放弃（穷则变），而不是继续加力</td><td>______　依据 ______</td></tr>
+      <tr><td><span class="k">下季 3 个重点</span></td><td>不超过 3 个；各写"第一步 + 预警信号 + 止损条件"</td><td>① ______ ② ______ ③ ______</td></tr>
+      <tr><td><span class="k">给系统的升级</span></td><td>本手册 v1.0 哪里不适配我？下个版本改什么</td><td>改：______　加：______　删：______</td></tr>
+    </tbody>
+  </table>
+</div>
+
+  <div class="notice"><b>三张表的关系：</b>周表管<b>动作</b>（有没有做），月表管<b>模式</b>（反复犯什么），季表管<b>方向</b>（是不是走对了）。越往上越慢、越少、越重要——这正是"要事第一"在复盘上的分层。<b>表格不必打印，照抄到任意笔记软件即可；关键是留档，因为记忆会骗人。</b></div>
+</section>
+<section class="block" id="p6">
+  <div class="block-head">
+    <span class="no">陆</span>
+    <h2>使用手册</h2>
+    <span class="en">OPERATING MANUAL</span>
+  </div>
+  <div class="block-intro">
+    前五部分是"零件"，这一部分是"开机键"。系统不靠通读运转，靠<b>固定时点的固定动作</b>。下面给出每天、每周的调用节奏，30 天上手计划，以及常见故障的修复方法。
+  </div>
+
+  <div class="sec-title">一、每天怎么用（合计约 15 分钟）</div>
+  <div class="tw">
+<table>
+    <thead><tr><th style="width:16%">时点</th><th style="width:20%">动作</th><th style="width:38%">调用什么</th><th style="width:26%">耗时 / 产出</th></tr></thead>
+    <tbody>
+      <tr><td><span class="k">起床后 3 分钟</span></td><td>定今日三事</td><td>要事第一（模型 16）+ 原则 16；把"重要不紧急"先占进日历</td><td>3 分钟 / 三件事清单</td></tr>
+      <tr><td><span class="k">全天随时</span></td><td>分级决策</td><td>小事 30 秒法则、中事 10 分钟五步、大事启动 7 步并标记"不可逆"</td><td>按档 / 一条决定 + 第一步</td></tr>
+      <tr><td><span class="k">遇到卡顿</span></td><td>查词典</td><td>按第壹部分目录检索模型，做一次它的"5 分钟自测"；卡住时先问"穷则变"还是"平台期"</td><td>5 分钟 / 一个换变量的动作</td></tr>
+      <tr><td><span class="k">情绪上头时</span></td><td>念口诀</td><td>第贰部分识别信号 → 默念口诀 → 原则 09（冷却 24 小时）</td><td>10 秒 / 不发那条消息</td></tr>
+      <tr><td><span class="k">读到好内容</span></td><td>走流水线</td><td>第伍部分 8 步：至少完成"转译 200 字 + 设计一个触发句"</td><td>5 分钟 / 一条内化笔记</td></tr>
+      <tr><td><span class="k">睡前 3 分钟</span></td><td>三行复盘</td><td>富兰克林式自省：做到 / 没做到 / 明天一改；顺手打习惯卡</td><td>3 分钟 / 3 行 + 1 个勾</td></tr>
+    </tbody>
+  </table>
+</div>
+
+  <div class="sec-title">二、每周怎么用（周日约 60 分钟）</div>
+  <div class="step"><span class="n">1</span><h4>20 分钟 · 填周复盘表</h4><div class="body">按第伍部分周表逐栏填，重点看"命中的偏误"和"新内化的知识"两栏——这两栏决定系统是否在真的运转。</div></div>
+  <div class="step"><span class="n">2</span><h4>10 分钟 · 定本周偏误主题</h4><div class="body">从第贰部分挑 1 条（或沿用月表指定的那条），把口诀抄在便签上贴一周。<b>一周只盯一条</b>，贪多等于没盯。</div></div>
+  <div class="step"><span class="n">3</span><h4>10 分钟 · 精读 1 个模型</h4><div class="body">每周只深读 1 个模型（优先前 20 个核心模型），做完它的真实案例对照和 5 分钟自测。20 周正好走完核心模型。</div></div>
+  <div class="step"><span class="n">4</span><h4>10 分钟 · 原则清单小修</h4><div class="body">本周若有教训，按原则 50 新增或修订一条，更新版本记录；没有就不改，<b>不为凑数而改</b>。</div></div>
+  <div class="step"><span class="n">5</span><h4>10 分钟 · 该"损"的一项</h4><div class="body">删一个订阅、砍一个低价值会议、清一件杂物（损益盈虚）。系统每周做一次减法，才不会变成负担。</div></div>
+
+  <div class="sec-title">三、30 天上手计划</div>
+  <div class="block-intro" style="margin-bottom:18px">原则：<b>一次只装一个模块，不求全、只求不断档</b>（一次只专注一项美德 / 微习惯 / 永不错过两次）。每天的基础动作只有"三事 + 三行复盘"这两条，其余都是逐周加装。</div>
+  <div class="tw">
+<table>
+    <thead><tr><th style="width:12%">阶段</th><th style="width:22%">目标</th><th style="width:40%">每天 / 本阶段要做的</th><th style="width:26%">达标信号</th></tr></thead>
+    <tbody>
+      <tr><td><span class="k">第 1 周<br>D1–7</span></td><td>只装"每日骨架"</td><td>每天：起床写三件事 + 睡前 3 行复盘 + 习惯打卡。<br>不做别的。第 3 天读一遍第陆部分"每天怎么用"。<br>漏一天不算失败，第二天必做（永不错过两次）。</td><td>7 天里至少 5 天完成三行复盘，且没有连续断 2 天</td></tr>
+      <tr><td><span class="k">第 2 周<br>D8–14</span></td><td>装"决策分级"</td><td>所有小事用 30 秒法则，到点选默认项；<br>遇到中事，用 10 分钟五步法走一遍（哪怕只是写在纸上）；<br>本周至少完整走 1 次，填完 5 个模板。</td><td>能不假思索说出"这是小事/中事/大事"，并有 1 份写满的五步模板</td></tr>
+      <tr><td><span class="k">第 3 周<br>D15–21</span></td><td>装"偏误雷达"</td><td>只选 1 条最常犯的偏误（建议从确认偏误或损失厌恶开始），把口诀贴出来；<br>每天睡前在复盘里加一行"今天它出现了吗"；<br>精读第壹部分核心模型 01–05，各做一次 5 分钟自测。</td><td>至少 3 次在信号出现的当秒想起口诀，并写出场景</td></tr>
+      <tr><td><span class="k">第 4 周<br>D22–30</span></td><td>装"内化与复盘"</td><td>D22：通读第肆部分 50 条，圈出 5 条最需要的贴出来；<br>D23–26：走一次第伍部分 8 步流程，把一条读过的知识变成原则；<br>D27：填第一次周复盘表；<br>D28–30：做一次"小月复盘"，并给本手册标出"不适配我的地方"。</td><td>有 1 条自己写出的原则、1 张填完的周表、1 份 v1.1 修改清单</td></tr>
+    </tbody>
+  </table>
+</div>
+  <div class="notice"><b>30 天后你会得到：</b>一套跑起来的最小系统（每日骨架 + 决策分级 + 一条偏误口诀 + 一条自写原则），以及一份"这系统哪里不适合我"的清单。<b>后者比前者更值钱</b>——v1.0 是通用底盘，真正好用的操作系统，只能由你按自己的真实生活改出来。</div>
+
+  <div class="sec-title">四、常见故障与修复方法</div>
+  <div class="tw">
+<table>
+    <thead><tr><th style="width:22%">故障现象</th><th style="width:30%">真实原因（别怪意志力）</th><th style="width:48%">修复动作</th></tr></thead>
+    <tbody>
+      <tr><td><span class="k">读不下去 / 收藏了从没看</span></td><td>把系统当"书"而不是"词典"；一次想装完 100 个模型</td><td>停止通读。只在遇到具体问题时按目录查 1 个模型，做一次它的 5 分钟自测；其余全部跳过</td></tr>
+      <tr><td><span class="k">坚持几天就断档</span></td><td>动作太大、门槛太高（微习惯缺位）</td><td>把每日骨架降级到"两分钟版"：三事只写 1 件、复盘只写 1 行。执行原则 20，绝不允许连续断两次</td></tr>
+      <tr><td><span class="k">复盘写成流水账 / 自我批判</span></td><td>没有固定栏目；把"反思"做成"自我攻击"</td><td>严格照周表栏目填，只写事实与动作；命中原则 12、14：指向行为，不指向人格</td></tr>
+      <tr><td><span class="k">表格越填越烦、最后荒废</span></td><td>系统熵增：只加不减（缺"损"）</td><td>做一次减法：周表只留 3 栏（三事 / 偏误 / 下周第一优先）。每周按"该损的一项"删一样东西</td></tr>
+      <tr><td><span class="k">模型背了但用不上</span></td><td>知识停在"捕获"，没走完 8 步里的第 4 步</td><td>给每个模型补一句触发句"当 ___ 时，我用第 ___ 号"；把它挂到一个已有习惯后面（习惯叠加）</td></tr>
+      <tr><td><span class="k">偏误知道却照样犯</span></td><td>识别信号没被单独练过；口诀太长记不住</td><td>一周只盯 1 条；把口诀缩到 8 字以内贴在眼前；只在信号出现那一秒默念，不做全面自检</td></tr>
+      <tr><td><span class="k">原则清单变成空话</span></td><td>写成了"我要更自律"这类愿望句</td><td>逐条检查是否含"当 X 发生时，我做 Y"：X 要可识别、Y 要能打勾。不含就重写，参考第肆部分句式</td></tr>
+      <tr><td><span class="k">重大决策还是凭感觉</span></td><td>7 步流程太重，临场启动不了</td><td>至少守住第 2 步（先定尺子）和第 6 步（写退出条件）这两步；不可逆时直接过第四档检查表的一票否决项</td></tr>
+      <tr><td><span class="k">系统变成新的焦虑源</span></td><td>把"用完系统"当成了目标（指标绑架）</td><td>回到 P/PC：系统是鹅不是金蛋。<b>允许只做每日骨架，允许某周什么都不填</b>；它服务于你，不考核你</td></tr>
+      <tr><td><span class="k">三张复盘表互相重复</span></td><td>没分层：周/月/季写成了同一套内容</td><td>明确分工：周=动作、月=模式、季=方向。周表不写方向，季表不记流水</td></tr>
+      <tr><td><span class="k">越用越教条、判断变僵</span></td><td>忘了"时与位""穷则变"；把模型当标准答案</td><td>季度复盘必填"给系统的升级"和"该损的方向"；规则是护栏不是答案，冲突时以具体情境为准</td></tr>
+    </tbody>
+  </table>
+</div>
+
+  <div class="outro">
+    <h3>写在最后：这套系统该怎么被对待</h3>
+    <p>六部分合起来，其实只做了一件事：<b>把"临场靠状态"改成"平时有结构"</b>。模型库负责看得清，偏误表负责不跑偏，决策 SOP 负责选得稳，原则清单负责不用每次重新想，内化机制负责把输入变成能力，使用手册负责让前面五样真的转起来。</p>
+    <p>它的底层来自七本书的合流：《易经》给"时与位、变与不变"，《道德经》给"用力分寸与留余地"，《黄帝内经》给"治未病、有节、平衡"，《原则》给"痛苦+反思、五步、可信度加权"，《原子习惯》给"复利、身份、四定律、两分钟"，《七个习惯》给"要事第一、以终为始、P/PC"，《富兰克林自传》给"一次一项、每日自省、把品格写成可执行的动作"。</p>
+    <p>但请记住最重要的一条：<b>《易经》说"穷则变"，本手册也适用。</b>v1.0 是底盘，不是终稿。用一个月，记下哪里不适配，删掉它、改掉它、补上你自己的那一条原则——到那时，它才真正成为"你的"操作系统。</p>
+    <p style="color:var(--red)"><b>自查清单见文末。</b></p>
+  </div>
+
+  <div class="sec-title">五、输出完毕自查</div>
+  <div class="block-intro" style="margin-bottom:18px">按要求，对本次输出做一次诚实的自查：<b>哪些部分写得最实，哪些部分偏空、需要你补充信息才能落地。</b></div>
+  <div class="tw">
+<table>
+    <thead><tr><th style="width:20%">部分</th><th style="width:12%">扎实度</th><th style="width:38%">写得最实的地方</th><th style="width:30%">偏空 / 需要你补的信息</th></tr></thead>
+    <tbody>
+      <tr><td><span class="k">壹 思维模型库</span></td><td><b>最实</b></td><td>100 个模型全部按 7 项格式写全；前 20 个核心模型有因果公式、真实案例、误用边界、可当场做的自测；模型间做了交叉印证（复利↔履霜坚冰至、二阶↔祸福相倚）</td><td>案例是通用/公开案例，不是"你的经历"。补上你自己的 3–5 个真实决策故事，模型才会真正挂住</td></tr>
+      <tr><td><span class="k">贰 偏误对照表</span></td><td><b>最实</b></td><td>30 条五要素齐全；"识别信号"写成可捕捉的原话，"口诀"压到一句话，可直接当便签用</td><td>"我的日常表现"是通用画像——<b>这是全表最需要你补的一栏</b>：请逐条替换成自己的真实事例，否则容易"看着都中、用完就忘"</td></tr>
+      <tr><td><span class="k">叁 决策 SOP</span></td><td><b>最实</b></td><td>四档分级 + 7 步每步都有可抄写的模板字段（含信心值、止损触发、事前验尸）；不可逆检查表带一票否决项</td><td>分级阈值（"影响 &lt; 一天""千元级"）是通用值，需要你按自己的收入、行业、风险承受度改写；重大决策的"可信的反对者"姓名栏需要你填人</td></tr>
+      <tr><td><span class="k">肆 原则清单</span></td><td>句式实、内容待验证</td><td>50 条严格「当 X 发生时，我做 Y」，X 可识别、Y 可打勾；分 8 组带编号，能被 SOP 直接引用；标出了 5 条底线条款与一票否决权</td><td><b>这是"起草稿"而非"你的原则"</b>：阈值（6 个月应急金、7 分情绪、80% 容量、20% 缓冲）都是默认值；需要你用自己的真实教训替换，尤其是被删改的原则应留档</td></tr>
+      <tr><td><span class="k">伍 知识内化</span></td><td>流程实、模板实</td><td>8 步流水线每一步有明确产出物；周/月/季三张表分层清晰（动作/模式/方向），全部留了可直接填写的空格</td><td>模板是空白框架，价值取决于填写；需要你补"当前在读什么、想转化哪 3 条知识"，以及选一个固定的笔记工具承载留档</td></tr>
+      <tr><td><span class="k">陆 使用手册</span></td><td>节奏实、故障实</td><td>每天/每周动作精确到时点和分钟；30 天计划分四周、每周有达标信号；11 类故障都给了"真实原因 + 修复动作"，且刻意避免过度自律</td><td>时段（起床后、周日、睡前）是默认作息，需要按你的实际班次/家庭节奏调整；30 天计划未考虑你的出差、考试、节假日</td></tr>
+      <tr><td><span class="k">整体</span></td><td>结构完整</td><td>六部分齐全、彼此可互相调用（SOP 引用原则编号、内化引用模型编号、手册引用偏误口诀），形成闭环而非六篇独立文章</td><td><b>最大的空白：缺少"你"。</b>职业阶段、家庭结构、健康基线、财务目标、当前最痛的 3 个问题、可支配时间——这些信息补进来后，第肆部分阈值与第陆部分节奏才该定稿</td></tr>
+    </tbody>
+  </table>
+</div>
+  <div class="notice"><b>自查结论（一句话）：</b>结构、格式、模板、流程写得最实；<b>"个性化"最空</b>——模型案例、偏误的"我的日常表现"、原则阈值、复盘时段这四处，都还是通用底盘。建议优先补两样：<b>① 你自己的 3 个真实决策故事；② 第贰部分"我的日常表现"逐条替换成真事</b>。补完这两处，v1.0 就能升级成真正的 v1.1。</div>
+</section>
+
+<footer>
+  <div class="fseal">认 知 操 作 系 统 · v 1 . 0</div>
+  <div>素材来源：《黄帝内经》《易经》《道德经》《原子习惯》《原则》《高效能人士的七个习惯》《富兰克林自传》七部读书笔记，兼采通用思维模型与行为科学。</div>
+  <div>西方著作观点为通行中译本节选或忠实意译；本系统为个人方法论整理，不构成投资、医疗或法律建议。</div>
+  <div>建议版本记录：v1.0 · 生成于 2026 年 12 月 · 下次修订：首次月度复盘后</div>
+</footer>
+</div>
+
+<button id="print" class="fab" aria-label="打印或另存为 PDF" title="打印 / 存为 PDF">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9V3h12v6"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="7"></rect>
+  </svg>
+</button>
+<button id="top" class="fab" aria-label="回到顶部">↑</button>
+<script>
+  var bar=document.getElementById('progress'), topBtn=document.getElementById('top');
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var p=h>0?(window.scrollY/h)*100:0;
+    bar.style.width=p+'%';
+    if(window.scrollY>500){topBtn.classList.add('show');}else{topBtn.classList.remove('show');}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  document.getElementById('print').addEventListener('click',function(){window.print();});
+</script>
+</body>
+</html>
