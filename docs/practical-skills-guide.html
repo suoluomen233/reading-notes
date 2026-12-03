@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>普通人一生实用硬技能指南 · 经典书籍实操拆解</title>
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-card: #fcfbf7;
+      --bg-header: rgba(244, 241, 234, 0.94);
+      --border-card: #e5dfd2;
+      --accent-red: #b84a39;
+      --accent-red-soft: #f6e7e3;
+      --quote-bg: #f7ede9;
+      --tag-ev-bg: #eae7df;
+      --tag-ev-text: #59544b;
+      --tag-case-bg: #f3ead8;
+      --tag-case-text: #855c1e;
+      --conc-bg: #edf1ed;
+      --conc-border: #3d6b52;
+      --text-main: #262421;
+      --text-body: #3b3833;
+      --text-muted: #8a8377;
+      --watermark: #f1ede2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 64px;
+    }
+
+    /* 顶部阅读进度条 */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(184, 74, 57, 0.12);
+      z-index: 1000;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-red);
+      transition: width 0.1s ease-out;
+    }
+
+    /* 顶部吸顶导航 */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--bg-header);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-card);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .nav-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .doc-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.03em;
+    }
+
+    .doc-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 200px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      border: 1px solid #d9d1c3;
+      border-radius: 6px;
+      background: #fffdf9;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-red);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      border: 1px solid #dcd5c7;
+      background: #faf8f2;
+      color: #5c574e;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
+
+    .pill-btn.active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 760px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .intro-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 6px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      color: #5c574e;
+      line-height: 1.7;
+    }
+
+    .intro-banner strong {
+      color: var(--text-main);
+    }
+
+    /* 卡片样式（复刻暖纸编辑排版风格） */
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 4px;
+      padding: 24px 22px 24px;
+      box-shadow: 0 2px 10px rgba(38, 36, 33, 0.03);
+      overflow: hidden;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent-red);
+    }
+
+    .card-header {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #ede8dc;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      z-index: 2;
+    }
+
+    .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin-top: 3px;
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+      font-family: "Songti SC", "Noto Serif CJK SC", serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-cat {
+      font-size: 0.74rem;
+      color: var(--accent-red);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .card-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+    }
+
+    .card-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .watermark-num {
+      position: absolute;
+      top: -8px;
+      right: -2px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.4rem;
+      font-weight: 700;
+      color: var(--watermark);
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 通用标签 */
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 3px;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .tag-thesis {
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+      margin-top: 3px;
+    }
+
+    .tag-evidence {
+      background: var(--tag-ev-bg);
+      color: var(--tag-ev-text);
+    }
+
+    .tag-case {
+      background: var(--tag-case-bg);
+      color: var(--tag-case-text);
+    }
+
+    .tag-conclusion {
+      background: var(--conc-border);
+      color: #ffffff;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    /* 论点区 */
+    .section-block {
+      margin-bottom: 18px;
+    }
+
+    .thesis-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .thesis-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    /* 书籍原旨引用块 */
+    .quote-box {
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent-red);
+      padding: 14px 16px;
+      margin: 16px 0 20px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .quote-text {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 0.96rem;
+      color: #3a2e2b;
+      line-height: 1.75;
+    }
+
+    .quote-src {
+      margin-top: 8px;
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* 论据与事例列表 */
+    .tag-header {
+      margin-bottom: 10px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.95rem;
+      color: var(--text-body);
+      line-height: 1.75;
+    }
+
+    .bullet-list li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .bullet-list li strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .bullet-list li code {
+      background: #efeae0;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      color: #8c382b;
+    }
+
+    /* 底部结论框 */
+    .conclusion-box {
+      margin-top: 20px;
+      background: var(--conc-bg);
+      border-left: 3.5px solid var(--conc-border);
+      padding: 14px 16px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .conclusion-text {
+      display: inline;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #223329;
+      line-height: 1.75;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 4px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-note {
+      max-width: 760px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 20px 16px 20px;
+      }
+      .card-title {
+        font-size: 1.24rem;
+      }
+      .watermark-num {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressBar"></div>
+  </div>
+
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="nav-title-bar">
+        <div class="doc-title">普通人一生实用硬技能 · 经典书籍实操拆解</div>
+        <div class="doc-count" id="resultCount">共 10 篇</div>
+      </div>
+      <div class="controls-row">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="搜索痛点或关键词（如：腰酸、跳闸、胎压、炒菜、租房）..."
+        />
+        <div class="filter-pills" id="filterPills">
+          <button class="pill-btn active" data-filter="all">全部</button>
+          <button class="pill-btn" data-filter="body">身体维护</button>
+          <button class="pill-btn" data-filter="home">居家与机械</button>
+          <button class="pill-btn" data-filter="food">饮食自主</button>
+          <button class="pill-btn" data-filter="tech">效率与信息</button>
+          <button class="pill-btn" data-filter="finance">财务与防卫</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="cardsContainer">
+    <div class="intro-banner">
+      <strong>知行合一阅读提示：</strong>认知如果只停留在头脑里，就只是廉价的信息噪音；只有转化为能解决具体生活痛点的动作与工具，才成为别人拿不走的护城河。每篇均按<strong>「论点 — 原著精粹 — 底层论据 — 现实事例 — 行动结论」</strong>结构拆解，支持离线永久保存与检索。
+    </div>
+
+
+    <article class="card" data-category="body">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">壹</span>
+          <div class="title-group">
+            <div class="meta-cat">身体维护</div>
+            <h2 class="card-title">渐进式自重训练与关节强化</h2>
+            <p class="card-subtitle">《囚徒健身》 · 保罗·威德</p>
+          </div>
+        </div>
+        <div class="watermark-num">01</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">真正的身体自主不依赖健身房器械，而在于循序渐进地强化肌腱与关节，建立全身协同的控制力。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“肌肉充血只需几周，但肌腱和关节的强韧需要数月乃至数年。跳过基础动作直接挑战大重量，等于在沙地上盖高楼。”</p>
+        <footer class="quote-src">—— 《囚徒健身》 · 技法的精髓</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>软组织适应滞后规律</strong>：肌肉血供丰富、增长快，而肌腱与韧带血供少、代谢慢。盲目上大重量或高冲击动作，最先受损的往往是膝盖、肩袖和腰椎间盘。</li>
+          <li><strong>闭链运动更贴近真实发力</strong>：俯卧撑、深蹲、引体向上、桥等自重动作要求手或脚固定在支撑面上，迫使核心与深层稳定肌群同步参与，避免孤立训练造成的肌肉失衡。</li>
+          <li><strong>十级退阶门槛消除受伤风险</strong>：通过调整杠杆力臂（如从墙壁俯卧撑过渡到标准俯卧撑），任何体能起点的人都能找到刚好刺激肌肉又不压迫关节的负荷区间。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：久坐族膝盖弹响与下肢无力</strong> —— 不急于做负重深蹲或长跑，先从“支撑深蹲”（手扶门框下蹲至大腿平行地面，保持重心落在足弓与脚跟）练起，每天3组×15次，两周强化股四头肌内侧头与膝周韧带。</li>
+          <li><strong>事例二：上背圆肩与单杠零基础</strong> —— 利用家中门框或低杠做“水平引体向上”（身体倾斜45度拉起），逐步过渡到“悬垂静止”练握力与肩胛下沉，再冲击标准引体向上，避免耸肩代偿引发肩峰撞击。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">不追逐一次性力竭的汗水，把动作做慢、做标准，从最基础的退阶动作稳步推进——强韧的关节和可控的体重，是人到中年最硬的底气。</p>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="body">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">贰</span>
+          <div class="title-group">
+            <div class="meta-cat">身体维护</div>
+            <h2 class="card-title">痛点非病灶：体态失衡与自我松解</h2>
+            <p class="card-subtitle">《疼痛消除》 · 皮特·埃戈斯库</p>
+          </div>
+        </div>
+        <div class="watermark-num">02</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">慢性腰背痛与肩颈僵硬大多不是局部“老化”，而是长期固定姿势导致承重关节偏离中立位、周边肌肉被迫代偿的结果。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“疼痛只是身体发出的求救信号，而不是疾病本身；疼痛出现的位置，极少是问题真正的根源。”</p>
+        <footer class="quote-src">—— 《疼痛消除》 · 运动功能康复原理</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>关节力线连锁反应</strong>：人体踝、膝、髋、肩四大承重关节在垂直线上相互支撑。长期低头或久坐会使骨盆前倾/后倾，迫使腰方肌与竖脊肌全天处于紧绷拉扯状态。</li>
+          <li><strong>筋膜张力与局部缺血</strong>：持续紧张的肌肉会挤压局部毛细血管，代谢废物堆积产生酸痛。单纯按摩痛点只能暂时止痛，必须同时松解拮抗肌并激活沉睡的稳定肌（如臀中肌、下斜方肌）。</li>
+          <li><strong>疼痛红黄绿灯辨别法</strong>：肌肉拉伸时的微酸属于安全信号；一旦出现刺痛、麻木或关节卡顿感，说明已触及神经或韧带预警，必须立即停止。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：伏案一整天后腰部酸痛难忍</strong> —— 仰卧在地板或瑜伽垫上，将小腿平放在椅子面（髋关节与膝关节均呈90度），双手掌心朝上自然打开静躺10分钟（静态背靠位），利用重力让紧绷的髂腰肌与腰椎自然归位。</li>
+          <li><strong>事例二：长期用鼠标导致右肩胛内侧僵硬</strong> —— 靠墙站立，将网球或筋膜球垫在脊柱与肩胛骨之间的酸痛点上，缓慢屈膝上下滚动30秒寻找激痛点，深呼吸停留20秒后，再做10次贴墙手臂上举激活中下斜方肌。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">腰疼别只盯着腰揉，肩酸别只靠贴膏药——先用筋膜球释放过紧的代偿肌肉，再用低负荷动作唤醒深层稳定肌，等于为自己配了一位随身康复师。</p>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="home">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">叁</span>
+          <div class="title-group">
+            <div class="meta-cat">居家维修</div>
+            <h2 class="card-title">家庭水电排障与五金通用法则</h2>
+            <p class="card-subtitle">《家庭维修全书》 · 美国《读者文摘》编著</p>
+          </div>
+        </div>
+        <div class="watermark-num">03</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">90%的居家水电小故障并不需要专业技师，只要守住“断电关阀”的安全底线，遵循由外到内的排查顺序即可自行解决。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“任何居家维修的第一步都不是拿起扳手，而是找到总闸和总水阀——控制住能量与水源，你就永远不会把小毛病修成大事故。”</p>
+        <footer class="quote-src">—— 《家庭维修全书》 · 基础安全与排障规程</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>水路密封与虹吸原理</strong>：水龙头滴水九成是内部陶瓷阀芯磨损或橡胶垫圈老化；下水道反味或慢水，多因P型/S型存水弯内毛发油污堆积破坏了水封。</li>
+          <li><strong>电路分路隔离定位法</strong>：配电箱空气开关跳闸，通常对应“过载/短路”（纯过流保护）或“漏电”（带试验按钮的漏保跳起）。逐一拔掉该回路插头再合闸，即可在两分钟内锁定故障电器。</li>
+          <li><strong>紧固件力学匹配原则</strong>：实心砖墙/混凝土墙必须使用塑料膨胀管或金属膨胀螺栓；石膏板空心墙则需使用飞机膨胀栓或蝴蝶锚栓，否则承重后极易整块脱落。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：厨房水龙头关紧后仍滴水</strong> —— 先关闭水槽下方角阀并打开龙头泄压，用一字螺丝刀撬开把手冷热红蓝标，拧出内六角固定螺丝取下把手，用活动扳手卸下压盖取出旧陶瓷阀芯，按同规格（常见35mm或40mm）换新装回，成本不到15元。</li>
+          <li><strong>事例二：卫生间洗脸盆下水缓慢且泛异味</strong> —— 在存水弯正下方垫一个水盆，徒手逆时针拧开存水弯底部的清扫口螺旋盖，掏出缠绕的毛发与皂垢，冲洗密封圈后拧紧并放水测试是否渗漏，全程无需任何工具。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">家里常备一套基础工具（测电笔、活动扳手、螺丝刀套装、生料带、绝缘胶布），遇事先关水电总阀、拍照记录拆解顺序——动一次手，你就彻底摆脱了对上门维修的焦虑。</p>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="home">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">肆</span>
+          <div class="title-group">
+            <div class="meta-cat">机械维保</div>
+            <h2 class="card-title">车辆行前点检与日常机械养护</h2>
+            <p class="card-subtitle">《精通摩托车骑行》 · 戴维·霍夫</p>
+          </div>
+        </div>
+        <div class="watermark-num">04</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">无论是两轮摩托车、自行车还是家用汽车，机械抛锚几乎从不是突然发生的，而是日常忽视胎压、油液与传动紧固的必然累积。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“轮胎接触地面的面积只有几张信用卡大小，你所有的加速、转向与制动，最终都取决于这几平方英寸橡胶与路面的摩擦力。”</p>
+        <footer class="quote-src">—— 《精通摩托车骑行》 · 抓地力与行前检查（T-CLOCS）</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>胎压与热胀冷缩定律</strong>：冷胎胎压过低会导致胎壁过度形变发热、油耗飙升甚至高速爆胎；胎压过高则会缩小接地面积、降低湿滑路面抓地力。必须在冷车状态下按厂家标准值校准。</li>
+          <li><strong>油液乳化与磨损指示刻度</strong>：机油不仅润滑还承担散热与清洁金属碎屑的功能；刹车片侧面的凹槽与轮胎排水沟内的凸起磨损块，是机械系统留给普通人最直观的更换红线。</li>
+          <li><strong>紧固件震动松脱规律</strong>：单缸或双缸发动机的高频震动会逐步松开未涂螺纹胶的螺丝，定期检查后视镜、脚踏、链条/传动箱及刹车卡钳螺栓能消除重大隐患。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：长途骑行或换季前的5分钟点检（T-CLOCS法）</strong> —— 依次检查<strong>T（轮胎）</strong>：冷胎气压与胎纹磨损块；<strong>C（操控）</strong>：油门回弹顺畅度与刹车拉杆自由行程；<strong>L（灯光电瓶）</strong>：近远光、转向灯及刹车灯联动；<strong>O（油液）</strong>：视窗机油液位与刹车油壶上下限；<strong>C/S（车架与边撑）</strong>：减震器是否渗油、边撑熄火开关是否灵敏。</li>
+          <li><strong>事例二：野外或郊区遭遇轮胎慢漏气</strong> —— 随车携带便携式数显充气泵与胶条补胎工具，先用肥皂水或唾液找到气门芯或钉孔漏气点；若胎压尚能维持，补足气压低速骑行至最近维修店；若钉孔在胎面中央，拔钉后用螺旋钻清理孔道并插入硫化胶条，10分钟即可恢复行驶。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">不盲信“车到山前必有路”，每次出发前花三分钟绕车检查胎压、油液与刹车——懂一点基础机械逻辑，人在路上才真正拥有自由。</p>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="food">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">伍</span>
+          <div class="title-group">
+            <div class="meta-cat">饮食自主</div>
+            <h2 class="card-title">脱离菜谱的四大底层烹饪元素</h2>
+            <p class="card-subtitle">《盐、脂肪、酸、热》 · 萨明·诺斯拉特</p>
+          </div>
+        </div>
+        <div class="watermark-num">05</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">家常做饭难吃或翻车，不是因为记不住几十道菜谱，而是没有理解盐、脂肪、酸与热量如何改变食材的分子结构与风味平衡。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“只要你掌握了盐如何调味、脂肪如何传递香气、酸如何提亮口感、热如何改变质地，你就能用冰箱里剩下的任何食材做出好菜。”</p>
+        <footer class="quote-src">—— 《盐、脂肪、酸、热》 · 烹饪的四大支柱</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>盐的渗透与保水机制</strong>：提前15～30分钟用盐腌制肉类，盐分会溶解部分肌球蛋白形成凝胶层，锁住内部水分，让煎炒后的鸡胸肉或瘦肉嫩而不柴。</li>
+          <li><strong>脂肪的导热与风味载体作用</strong>：油脂能填平锅具与食材之间的微孔实现均匀传热，并在140℃～165℃触发“美拉德反应”，产生焦香风味物质。</li>
+          <li><strong>酸度的感官平衡法则</strong>：油脂与蛋白质容易带来厚重感，出锅前滴入几滴米醋、陈醋或柠檬汁，能瞬间刺激唾液分泌、中和腻感，同时放大食物本身的鲜甜。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：普通铁锅煎鸡蛋或煎鱼不粘锅秘诀</strong> —— 遵循“热锅凉油”物理原理：先把空锅烧至微微冒烟（金属受热膨胀闭合表面微孔），倒入冷油晃匀润锅，立刻转中小火放入擦干表面水分的食材（水遇热油会爆溅并破坏油膜），待底部煎定型自然脱离锅底后再翻面。</li>
+          <li><strong>事例二：清炒绿叶菜不出水、不变黄</strong> —— 青菜洗净后务必沥干水分，大火热油下蒜末爆香，倒入青菜后全程保持最大火快速翻炒40秒至断生，<strong>关火前10秒再撒盐</strong>（过早放盐会因渗透压导致青菜大量出水变蔫），出锅前淋半勺香油锁住翠绿光泽。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">做饭不是背诵“盐少许、炒片刻”的玄学公式——控制好锅温、擦干食材水分、肉类提前盐渍、出锅前点酸提味，普通家常菜也能稳稳胜过重油重盐的外卖。</p>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="food">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">陆</span>
+          <div class="title-group">
+            <div class="meta-cat">饮食自主</div>
+            <h2 class="card-title">看穿包装营销：配料表与营养成分表</h2>
+            <p class="card-subtitle">《吃的真相》 · 云无心</p>
+          </div>
+        </div>
+        <div class="watermark-num">06</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">食品包装正面的“零添加”“高钙”“非油炸”大多是商业修辞，背面的配料表与营养成分表才是判断食物真实价值的唯一凭证。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“所有脱离剂量谈毒性的食品安全恐慌都是伪科学，而所有藏在配料表前三位里的糖与油，才是每天悄悄吞噬健康的真凶。”</p>
+        <footer class="quote-src">—— 《吃的真相》 · 食品标签与科学饮食常识</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>配料表降序排列铁律</strong>：国家规定食品配料必须按加入量由高到低依次排列。如果一款“全麦面包”排第一位的是小麦粉而非全麦粉，或“果汁饮料”第一位是水加白砂糖，它本质上就是精制糖水。</li>
+          <li><strong>营养成分表NRV%警戒线</strong>：关注“每100克”对应的能量、蛋白质、脂肪、碳水化合物和钠。每100克固体食物钠含量超过600mg（NRV%≥30%）即属高盐食品，长期摄入会显著增加心血管负担。</li>
+          <li><strong>低温冷链与安全解冻原则</strong>：4℃～60℃是细菌繁殖的“危险温度带”。冷冻肉类放在室温下长时间浸泡解冻，表面细菌会呈几何级数滋生，最安全的方式是提前一晚移入冰箱冷藏室缓慢解冻。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：超市挑选真正的纯牛奶与无糖酸奶</strong> —— 翻转瓶身直接看配料表：优质纯牛奶的配料表只有“生牛乳”三个字（蛋白质含量≥3.2g/100ml为佳）；若出现“水、白砂糖、乳粉、食用香精”，则是含乳饮料而非牛奶。</li>
+          <li><strong>事例二：工作日高效备餐与冰箱分区收纳</strong> —— 周末采购的肉类按每顿单人份分装进保鲜袋压平冷冻（扁平状在冷藏室解冻快且受热均匀）；绿叶菜用厨房纸吸干表面水汽再装袋冷藏，可将保鲜期从2天延长至5天，减少食材浪费。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">进超市养成“翻面看配料表”的习惯：配料越短越接近天然原型，钠与添加糖的NRV%越低越安全——用最低的食材成本，就能为身体提供稳定干净的能量。</p>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="tech">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">柒</span>
+          <div class="title-group">
+            <div class="meta-cat">效率工具</div>
+            <h2 class="card-title">消除重复劳动：轻量级自动化与微工具</h2>
+            <p class="card-subtitle">《Python编程快速上手：让繁琐工作自动化》 · 阿尔·斯威加特</p>
+          </div>
+        </div>
+        <div class="watermark-num">07</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">普通人学一点脚本或极简工具思维，目的不是转行当程序员，而是把人生从复制粘贴、手动改名和机械统计中解放出来。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“如果你发现自己正在电脑前重复执行同一套机械操作超过十次，就该停下来让计算机替你干活——人的大脑是用来思考的，不是用来当人肉搬运工的。”</p>
+        <footer class="quote-src">—— 《Python编程快速上手》 · 自动化思维导论</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>高频低复杂度任务最值得自动化</strong>：批量重命名数百张照片、合并几十份表格、从PDF提取特定字段、定时备份文件夹，这类任务规则固定但极耗心神，自动化后准确率可达100%。</li>
+          <li><strong>本地单文件工具的零依赖优势</strong>：把常用计算器、计时器、清单或数据处理逻辑封装成单个离线HTML网页或轻量脚本，不依赖网络、无广告弹窗、数据完全保存在本地，跨设备打开即用。</li>
+          <li><strong>自然语言成为新时代“编译器”</strong>：如今普通人无需死记复杂语法，只需清晰描述“输入什么格式、按什么规则处理、输出什么结果”，即可借助AI生成可运行的本地小工具。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：工作或学习中需要处理上百份零散文档/成绩表</strong> —— 不再逐个打开复制粘贴，只需把所有文件放入同一文件夹，明确列出合并规则（如按姓名匹配、自动计算总分与排名），生成一键批处理脚本或表格公式，原本半天的工作压缩至3秒完成。</li>
+          <li><strong>事例二：搭建个人无广告离线工具箱</strong> —— 针对日常高频刚需（如百公里油耗记录、周期性训练打卡、读书笔记检索），拒绝下载满是开屏广告和会员套路的商业App，直接定制纯本地存储的离线单页工具，永久免费且完全贴合个人习惯。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">遇到机械重复的电脑杂活，先问自己一句“能不能让工具批量解决”——能亲手为自己造出趁手小工具的人，在任何岗位上都拥有降维打击般的效率。</p>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="tech">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">捌</span>
+          <div class="title-group">
+            <div class="meta-cat">信息防卫</div>
+            <h2 class="card-title">精准检索与过滤情绪噪音的核查术</h2>
+            <p class="card-subtitle">《学会提问》 · 尼尔·布朗 &amp; 斯图尔特·基利</p>
+          </div>
+        </div>
+        <div class="watermark-num">08</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">在算法专门推送焦虑与愤怒的时代，信息筛选能力直接决定了你交多少智商税——先拆解“结论与证据”，再决定要不要相信。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“任何试图说服你的文章或短视频，都在隐瞒某些前提假设。当你学会追问‘你的证据从哪来、有没有反例’时，你就对情绪操纵免疫了。”</p>
+        <footer class="quote-src">—— 《学会提问》 · 批判性思维核心框架</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>情绪词与事实的剥离机制</strong>：营销号与伪科普最喜欢使用“震惊”“专家紧急呼吁”“再不看就晚了”等情绪化词汇，用来绕过读者的理性审查直接触发恐慌购买。</li>
+          <li><strong>相关性不等于因果性</strong>：某些研究显示“吃某食物的人更长寿”，背后真正起作用的往往是这部分人整体收入更高、作息更规律，而非单一食物的神奇功效。</li>
+          <li><strong>交叉验证与一手信源溯源</strong>：遇到重大健康、政策或消费决策信息，利用搜索引擎的高级指令或权威数据库（如国家标准库、学术文献、官方公告）进行多源比对，绝不轻信单一截图。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：刷到“某日常食物致癌”或“某神药包治百病”的短视频</strong> —— 冷静三步核查：第一步，搜索该说法的关键词加上“辟谣”或“科学原理”；第二步，查看结论是否给出具体摄入剂量（脱离剂量谈毒性均为耍流氓）；第三步，核对发布者是否挂有商品橱窗准备带货。</li>
+          <li><strong>事例二：网上搜索专业资料或解决报错难题</strong> —— 学会精准关键词组合：使用双引号 <code>"精确短语"</code> 锁定原词，使用 <code>filetype:pdf</code> 直接检索行业标准报告或学术论文，过滤掉大量互相抄袭的营销软文。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">看到让你瞬间感到焦虑、愤怒或狂喜的信息，先让子弹飞一分钟——剥离情绪形容词、追问一手数据来源，就能挡掉生活中90%的消费陷阱与精神内耗。</p>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="finance">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">玖</span>
+          <div class="title-group">
+            <div class="meta-cat">财务防卫</div>
+            <h2 class="card-title">极简现金流底线与“安全感账户”</h2>
+            <p class="card-subtitle">《小狗钱钱》 · 博多·舍费尔</p>
+          </div>
+        </div>
+        <div class="watermark-num">09</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">普通人实现财务从容的第一步不是追逐高收益理财，而是压缩非必要欲望，建立起足以覆盖半年刚性支出的现金防线。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“不要在还没有养大你的‘鹅’之前就急着吃掉它；真正的自信，源于你银行账户里有一笔随时可以支撑你体面生活的备用金。”</p>
+        <footer class="quote-src">—— 《小狗钱钱》 · 鹅与金蛋的财富法则</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>固定成本决定人生容错率</strong>：房贷、车贷、分期消费等刚性月供越高，人对单一收入来源的依赖就越死，遇到不合理职场压榨时越不敢说“不”。</li>
+          <li><strong>防御性现金缓冲垫原理</strong>：将6个月的最低基本生活费存入高流动性、低风险的独立账户（应急备用金），能在失业、疾病或家庭突发开支时避免被迫低价变卖资产或借高利贷。</li>
+          <li><strong>延迟满足与“72小时冷静期”</strong>：绝大多数冲动消费源于多巴胺瞬时刺激，强制设定72小时等待期后，超过70%的购物欲会自然消退。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：算清并守住自己的“生存底线账本”</strong> —— 连续记录三个月真实开支，剔除面子消费与冲动网购，计算出维持健康体面生活的最低月支出（例如房租水电+买菜做饭+基础交通=2500元），将15000元存入独立零钱通/货币基金作为不可挪用的安全垫。</li>
+          <li><strong>事例二：面对电商大促或种草短视频的消费诱惑</strong> —— 在下单前执行“三问法则”：家里是否已有功能相同的物品？这件东西半年后使用频率有多高？它需要我工作多少小时来交换？想清楚后再等三天，把省下的钱直接转入储蓄账户。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">欲望越少，别人能拿捏你的筹码就越少——算清每月最低生存成本、攒够半年应急备用金，这笔钱未必让你暴富，但能赋予你随时转身离开消耗环境的自由。</p>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="finance">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">拾</span>
+          <div class="title-group">
+            <div class="meta-cat">生活防卫</div>
+            <h2 class="card-title">日常契约审视与非对抗性维权沟通</h2>
+            <p class="card-subtitle">《沃顿商学院最受欢迎的谈判课》 · 斯图尔特·戴蒙德</p>
+          </div>
+        </div>
+        <div class="watermark-num">10</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">在租房、购车、医疗和消费纠纷中，情绪失控吵架只会让你失去主动权；保留书面证据、援引对方自己的规则并提出具体方案，才是解决问题的利器。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“在谈判中，情绪化是最大的敌人。保持冷静、尊重对方，同时坚定地用对方自己制定的标准和书面承诺来推进谈判，你往往能拿到远超预期的结果。”</p>
+        <footer class="quote-src">—— 《沃顿商学院最受欢迎的谈判课》 · 准则与情绪管理</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>白纸黑字优于口头承诺</strong>：任何合同（租房、装修、买保险、入职）发生争议时，口头保证几乎无法举证，唯有写进补充条款或聊天记录确认的文字才具备法律约束力。</li>
+          <li><strong>“援引对方准则”的心理威力</strong>：直接指责对方“黑心”会激发防御心理；而平静地拿出对方官网宣传页、平台服务协议或行业规定对照事实，对方在规则面前很难直接赖账。</li>
+          <li><strong>留证成本极低但回报极高</strong>：交接房屋、车辆维修或大额网购拆箱时，一段30秒带时间水印的连贯视频，足以省去后续数周扯皮。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：租房入住与退租押金防坑全流程</strong> —— 入住当天拿手机围绕全屋拍一段连贯视频，重点记录水电燃气表底数、墙面原有划痕、空调及热水器运行状态，发给房东/中介微信留存；退租时按原样打扫干净并对照视频核验，若遇无理克扣押金，平静引用合同条款并提示将向住建局及12345反馈。</li>
+          <li><strong>事例二：遇到商品瑕疵或服务缩水时的沟通话术</strong> —— 绝不与一线客服对骂，先截图保存订单、商品描述与问题照片，拨通官方客服后保持语气温和但立场坚定：“您好，我理解您的工作流程，但根据贵司页面明确标注的‘XX保障条款’，目前情况已不符合约定，我的具体诉求是退货退款并补偿运费，麻烦帮我登记升级处理。”</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">重要合同逐字看核心条款（违约责任、退费条件、免责声明），日常交接随手拍视频留痕，遇到纠纷不吵不闹、摆证据提方案——温和而有边界感，是普通人行走社会最好的护身符。</p>
+      </div>
+    </article>
+    
+
+    <div class="empty-state" id="emptyState">
+      未找到包含该关键词的技能卡片，请尝试更换搜索词或点击“全部”查看。
+    </div>
+  </main>
+
+  <footer class="footer-note">
+    单文件离线知识库 · 可直接保存至本地或托管于个人 GitHub 仓库随时查阅
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const pills = document.querySelectorAll(".pill-btn");
+      const cards = document.querySelectorAll(".card");
+      const emptyState = document.getElementById("emptyState");
+      const resultCount = document.getElementById("resultCount");
+      const progressBar = document.getElementById("progressBar");
+
+      let currentFilter = "all";
+
+      function filterCards() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          const text = card.innerText.toLowerCase();
+          const matchCat = currentFilter === "all" || cat === currentFilter;
+          const matchText = !keyword || text.includes(keyword);
+
+          if (matchCat && matchText) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+
+        resultCount.textContent = `显示 ${visibleCount} / ${cards.length} 篇`;
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pills.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.getAttribute("data-filter");
+          filterCards();
+        });
+      });
+
+      searchInput.addEventListener("input", filterCards);
+
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + "%";
+      });
+    })();
+  </script>
+</body>
+</html>

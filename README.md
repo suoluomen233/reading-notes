@@ -16,6 +16,7 @@
 | 06 | [原则](docs/principles.html) | Ray Dalio | 五步流程、痛苦+反思=进步、创意择优、可信度加权 |
 | 07 | [高效能人士的七个习惯](docs/seven-habits.html) | Stephen Covey | 七个习惯、情感账户、关注圈/影响圈、P/PC 平衡 |
 | 08 | [富兰克林自传](docs/franklin-autobiography.html) | Benjamin Franklin | 十三美德、每日打卡、Junto 读书会、仿写练笔 |
+| 09 | [普通人一生实用硬技能指南](docs/practical-skills-guide.html) | 综合 | 十章：自重训练、自我松解、水电排障、车辆点检、烹饪四元素、配料表、自动化、检索核查、现金流底线、非对抗维权 |
 
 入口页：[index.html](index.html)
 
