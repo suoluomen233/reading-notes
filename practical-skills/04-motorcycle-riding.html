@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 《精通摩托车骑行》 · 全书核心知识点实操拆解</title>
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-card: #fcfbf7;
+      --bg-header: rgba(244, 241, 234, 0.95);
+      --border-card: #e5dfd2;
+      --accent-red: #b84a39;
+      --accent-red-soft: #f6e7e3;
+      --quote-bg: #f7ede9;
+      --tag-ev-bg: #eae7df;
+      --tag-ev-text: #59544b;
+      --tag-case-bg: #f3ead8;
+      --tag-case-text: #855c1e;
+      --conc-bg: #edf1ed;
+      --conc-border: #3d6b52;
+      --text-main: #262421;
+      --text-body: #3b3833;
+      --text-muted: #8a8377;
+      --watermark: #f1ede2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+    .progress-track {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      background: rgba(184, 74, 57, 0.12); z-index: 1000;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--accent-red); transition: width 0.1s ease-out;
+    }
+    .top-nav {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--bg-header);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-card);
+      padding: 11px 16px;
+    }
+    .nav-inner { max-width: 780px; margin: 0 auto; }
+    .nav-title-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 8px;
+    }
+    .doc-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.03em;
+    }
+    .doc-count { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; font-weight: 600; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-input {
+      flex: 1 1 200px; padding: 6px 12px; font-size: 0.84rem;
+      border: 1px solid #d9d1c3; border-radius: 5px; background: #fffdf9;
+      color: var(--text-main); outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent-red); }
+    .filter-pills {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      border: 1px solid #dcd5c7; background: #faf8f2; color: #5c574e;
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 4px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent-red); color: var(--accent-red); }
+    .pill-btn.active {
+      background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; font-weight: 600;
+    }
+    .container {
+      max-width: 780px; margin: 20px auto 0; padding: 0 16px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .intro-banner {
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 5px; padding: 15px 18px; font-size: 0.88rem; color: #5c574e; line-height: 1.7;
+    }
+    .intro-banner strong { color: var(--text-main); }
+    .card {
+      position: relative; background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 4px; padding: 24px 22px; box-shadow: 0 2px 10px rgba(38, 36, 33, 0.03); overflow: hidden;
+    }
+    .card.hidden { display: none; }
+    .card-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-red); }
+    .card-header {
+      position: relative; display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #ede8dc;
+    }
+    .card-title-row { display: flex; align-items: flex-start; gap: 12px; z-index: 2; }
+    .num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 28px; padding: 0 6px; margin-top: 3px;
+      background: var(--accent-red-soft); color: var(--accent-red);
+      font-family: "Songti SC", "Noto Serif CJK SC", serif; font-weight: 700; font-size: 0.88rem;
+      border-radius: 3px; flex-shrink: 0;
+    }
+    .title-group { display: flex; flex-direction: column; }
+    .meta-cat { font-size: 0.74rem; color: var(--accent-red); font-weight: 600; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .card-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.36rem; font-weight: 700; color: var(--text-main); line-height: 1.35; letter-spacing: 0.02em;
+    }
+    .card-subtitle { font-size: 0.83rem; color: var(--text-muted); margin-top: 4px; }
+    .watermark-num {
+      position: absolute; top: -8px; right: -2px; font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.4rem; font-weight: 700; color: var(--watermark); line-height: 1;
+      user-select: none; pointer-events: none; z-index: 1;
+    }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 2px 8px;
+      border-radius: 3px; line-height: 1.4; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .tag-thesis { background: var(--accent-red-soft); color: var(--accent-red); margin-top: 3px; }
+    .tag-evidence { background: var(--tag-ev-bg); color: var(--tag-ev-text); }
+    .tag-case { background: var(--tag-case-bg); color: var(--tag-case-text); }
+    .tag-conclusion { background: var(--conc-border); color: #ffffff; margin-right: 6px; vertical-align: 1px; }
+    .section-block { margin-bottom: 18px; }
+    .thesis-row { display: flex; align-items: flex-start; gap: 10px; }
+    .thesis-text { font-size: 1.02rem; font-weight: 600; color: var(--text-main); line-height: 1.7; }
+    .quote-box {
+      background: var(--quote-bg); border-left: 3px solid var(--accent-red);
+      padding: 14px 16px; margin: 16px 0 20px; border-radius: 0 4px 4px 0;
+    }
+    .quote-text {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 0.96rem; color: #3a2e2b; line-height: 1.75;
+    }
+    .quote-src { margin-top: 8px; text-align: right; font-size: 0.8rem; color: var(--text-muted); }
+    .tag-header { margin-bottom: 10px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .bullet-list li {
+      position: relative; padding-left: 14px; font-size: 0.95rem; color: var(--text-body); line-height: 1.75;
+    }
+    .bullet-list li::before {
+      content: "·"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--text-main);
+    }
+    .bullet-list li strong { color: var(--text-main); font-weight: 600; }
+    .bullet-list li code {
+      background: #efeae0; padding: 1px 5px; border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; color: #8c382b;
+    }
+    .conclusion-box {
+      margin-top: 20px; background: var(--conc-bg); border-left: 3.5px solid var(--conc-border);
+      padding: 14px 16px; border-radius: 0 4px 4px 0;
+    }
+    .conclusion-text { display: inline; font-size: 0.96rem; font-weight: 600; color: #223329; line-height: 1.75; }
+    .empty-state {
+      display: none; text-align: center; padding: 40px 20px; background: var(--bg-card);
+      border: 1px solid var(--border-card); border-radius: 4px; color: var(--text-muted); font-size: 0.95rem;
+    }
+    .back-top-btn {
+      position: fixed; right: 18px; bottom: 22px; background: var(--accent-red); color: #fff;
+      border: none; border-radius: 4px; padding: 8px 12px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s; z-index: 950;
+    }
+    .back-top-btn.visible { opacity: 1; pointer-events: auto; }
+    .footer-note {
+      max-width: 780px; margin: 28px auto 0; padding: 0 16px; text-align: center;
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .card-title { font-size: 1.22rem; }
+      .watermark-num { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="nav-title-bar">
+        <div class="doc-title">[04] 《精通摩托车骑行》 · 全书核心实操拆解</div>
+        <div class="doc-count" id="resultCount">共 8 篇</div>
+      </div>
+      <div class="controls-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="搜索驾驶或维保关键词（如：胎压、点检、抓地力、逆操舵、雨天、补胎、链条、盲区）..." />
+        <div class="filter-pills" id="filterPills">
+          <button class="pill-btn active" data-filter="all">全书总览 (8篇)</button>
+          <button class="pill-btn" data-filter="行前准备">行前准备</button>
+          <button class="pill-btn" data-filter="制动物理">制动物理</button>
+          <button class="pill-btn" data-filter="转向与弯道">转向与弯道</button>
+          <button class="pill-btn" data-filter="复杂路面">复杂路面</button>
+          <button class="pill-btn" data-filter="防御性驾驶">防御性驾驶</button>
+          <button class="pill-btn" data-filter="日常维保">日常维保</button>
+          <button class="pill-btn" data-filter="野外应急">野外应急</button>
+          <button class="pill-btn" data-filter="长途体能">长途体能</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="cardsContainer">
+    <div class="intro-banner">
+      <strong>单书深度全集说明：</strong>本文件聚焦<strong>《精通摩托车骑行》（戴维·霍夫）</strong>，系统提炼全书 <strong>8 个核心知识点与 16 个现实生活事例</strong>。涵盖行前T-CLOCS点检、抓地力预算、逆操舵与弯道走线、复杂路面避险、防御性驾驶预判及野外应急维修全体系。
+    </div>
+
+
+    <article class="card" data-chapter="行前准备">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">壹</span>
+          <div class="title-group">
+            <div class="meta-cat">《精通摩托车骑行》 · 行前准备</div>
+            <h2 class="card-title">行前5分钟T-CLOCS点检与冷胎气压管理</h2>
+            <p class="card-subtitle">戴维·霍夫 · T-CLOCS点检与冷胎气压</p>
+          </div>
+        </div>
+        <div class="watermark-num">01</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">无论是两轮摩托车、自行车还是家用汽车，机械抛锚几乎从不是突然发生的，而是日常忽视胎压、油液与传动紧固的必然累积。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“轮胎接触地面的面积只有几张信用卡大小，你所有的加速、转向与制动，最终都取决于这几平方英寸橡胶与路面的摩擦力。”</p>
+        <footer class="quote-src">—— 《精通摩托车骑行》 · 第一章：行前检查（T-CLOCS）</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>胎压与热胀冷缩定律</strong>：冷胎胎压过低会导致胎壁过度形变发热、油耗飙升甚至高速爆胎；胎压过高则会缩小接地面积、降低湿滑路面抓地力。必须在冷车状态下按厂家标准值校准。</li>
+          <li><strong>油液乳化与磨损指示刻度</strong>：机油不仅润滑还承担散热与清洁金属碎屑的功能；刹车片侧面的凹槽与轮胎排水沟内的凸起磨损块，是机械系统留给普通人最直观的更换红线。</li>
+          <li><strong>紧固件震动松脱规律</strong>：单缸或双缸发动机的高频震动会逐步松开未涂螺纹胶的螺丝，定期检查后视镜、脚踏、链条及刹车卡钳螺栓能消除重大隐患。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：长途骑行或换季前的5分钟点检（T-CLOCS法）</strong> —— 依次检查<strong>T（轮胎）</strong>：冷胎气压与胎纹磨损块；<strong>C（操控）</strong>：油门回弹顺畅度与刹车拉杆自由行程；<strong>L（灯光电瓶）</strong>：近远光、转向灯及刹车灯联动；<strong>O（油液）</strong>：视窗机油液位与刹车油壶上下限；<strong>C/S（车架与边撑）</strong>：减震器是否渗油、边撑熄火开关是否灵敏。</li>
+          <li><strong>事例二：通过油耗变化提前发现车辆亚健康</strong> —— 每次加满油记录里程并计算百公里油耗，若在路况和驾驶习惯未变的情况下油耗突然升高15%以上，往往是胎压不足、空气滤芯堵塞或刹车卡钳轻微拖刹的早期信号。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">不盲信“车到山前必有路”，每次出发前花三分钟绕车检查冷胎气压、油液视窗与刹车行程——养成记录油耗与点检的习惯，能把90%的半路抛锚挡在车库门内。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="制动物理">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">贰</span>
+          <div class="title-group">
+            <div class="meta-cat">《精通摩托车骑行》 · 制动物理</div>
+            <h2 class="card-title">抓地力预算与紧急制动“前7后3”法则</h2>
+            <p class="card-subtitle">戴维·霍夫 · 重心转移与前7后3刹车分配</p>
+          </div>
+        </div>
+        <div class="watermark-num">02</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">紧急刹车时车辆重心剧烈前移，前轮承受巨大下压力并承担70%以上制动力；渐进式捏紧前刹而非一把捏死，才能在不触发抱死的前提下最短距离刹停。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“在直立状态下刹车最安全；如果你想在弯道中减速，必须先扶正车身再大力制动，或者极轻柔地循迹带刹。”</p>
+        <footer class="quote-src">—— 《精通摩托车骑行》 · 牵引力管理与制动物理</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>动态载荷前移与轮胎接地扩张</strong>：前刹刚轻捏时前减震下沉，前轮胎接地面积瞬间扩大、抓地力达到峰值；若未等减震压缩就直接猛捏死前刹，前轮会在尚未建立下压力前瞬间抱死侧滑。</li>
+          <li><strong>“两段式渐进捏刹”手感训练</strong>：前10%行程轻柔建立前叉下沉（加载轮胎），随后90%行程迅速稳健加力直至最大制动力。</li>
+          <li><strong>后刹的车身姿态稳定作用</strong>：急刹瞬间提前零点几秒轻踩后刹能抑制车身过度前倾点头，保持轴距稳定。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：空旷停车场每月10分钟紧急制动肌肉记忆练习</strong> —— 加速至40km/h保持车身直立、视线平视远方，先轻点后刹同时两段式渐进捏紧前刹，捏离合降挡至刹停，感受前减震压缩与ABS介入的脉动手感。</li>
+          <li><strong>事例二：弯道中突然发现前方有障碍物需要减速</strong> —— 切勿在车身大幅倾斜时一把捏死前刹（极易导致前轮折叠侧滑），应先顺势推把扶正车身回直，随后渐进式加力捏紧前刹并配合后刹稳定车身。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">刹车记住“直立车身、先加载前叉再加力、绝不在大倾角弯中猛捏前刹”——练熟两段式渐进制动，关键时刻能救命。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="转向与弯道">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">叁</span>
+          <div class="title-group">
+            <div class="meta-cat">《精通摩托车骑行》 · 转向与弯道</div>
+            <h2 class="card-title">高速转向物理：逆操舵（推把）与弯道视野</h2>
+            <p class="card-subtitle">戴维·霍夫 · 逆操舵原理与外内外走线</p>
+          </div>
+        </div>
+        <div class="watermark-num">03</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">时速超过25公里后，两轮车转向依靠的是陀螺进动与倾斜倾角——向右推右手把车身会立刻向右倾倒转弯；视线永远投向弯道出口而非前轮前方。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“在盲弯里，永远留出你视线能看清的停止距离——不要把自己的生命押注在‘对面弯心一定没有逆行车辆或落石’的侥幸上。”</p>
+        <footer class="quote-src">—— 《精通摩托车骑行》 · 逆操舵与弯道走线</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>逆操舵（Counter-steering）瞬时响应机制</strong>：轻推右侧车把会使前轮微向左偏、重心瞬间向右倾倒，从而实现干净利落的右转，反应速度远快于身体摇晃。</li>
+          <li><strong>“迟入弯”安全视野最大化</strong>：入弯前在车道外侧保持更久，等看清弯心与出口路况后再切向弯心（晚Apex），能大幅拓宽视野并避免出弯冲向对向车道。</li>
+          <li><strong>目标凝视心理陷阱</strong>：眼睛死盯路边护栏或碎石，双手会不自觉把车把推向障碍物；必须强制转动头部把视线锁定在安全通行路径上。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：山路连续盲弯安全控速与走线</strong> —— 入弯前在直道完成降挡减速（保持发动机有牵引力），沿车道外侧延迟入弯看清弯后路况，确认无对向越线车辆与落石后再切向弯心，稳住油门平顺加速出弯。</li>
+          <li><strong>事例二：高速行驶中突然需要闪避前方掉落物</strong> —— 迅速向安全一侧轻推同侧车把让车身快速倾倒变线，随即反推回正，切勿在闪避过程中猛捏刹车。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">高速变线轻推同侧车把，山路过弯坚持“弯前减速、延迟入弯、视线盯住出口”——不压黄线借道，享受弯道的同时守住绝对安全边界。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="复杂路面">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">肆</span>
+          <div class="title-group">
+            <div class="meta-cat">《精通摩托车骑行》 · 复杂路面</div>
+            <h2 class="card-title">湿滑路面避险：雨天白线、金属井盖与碎石</h2>
+            <p class="card-subtitle">戴维·霍夫 · 低附着陷阱与雨夜骑行</p>
+          </div>
+        </div>
+        <div class="watermark-num">04</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">刚下小雨的前15分钟路面油泥混合比大雨中更滑；经过白色交通标线、铁井盖和弯心浮沙时，保持车身直立、稳住油门匀速通过。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“干燥沥青路面上的日常操作习惯，在湿滑白线和金属井盖上会立刻变成摔车指令。”</p>
+        <footer class="quote-src">—— 《精通摩托车骑行》 · 特殊路况牵引力应对</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>“首雨15分钟”油膜浮起效应</strong>：长期积聚在沥青缝隙里的机油与橡胶粉尘遇到初雨会浮在表面形成润滑泥浆，直到大雨持续冲刷后摩擦系数才会回升。</li>
+          <li><strong>热熔标线与铁井盖零排水性</strong>：白色斑马线与金属井盖遇水后几乎没有微观粗糙度，在上面倾角压弯或重刹必然导致轮胎瞬间打滑。</li>
+          <li><strong>积水坑深度未知风险</strong>：浑浊积水下可能隐藏深坑或锐利石块，遇积水应减速缓慢直行通过。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：雨天经过路口斑马线或施工铁板时的标准动作</strong> —— 提前在粗糙沥青路面上完成减速，经过白色斑马线或铁板时保持车身垂直地面、油门稳住不加速也不刹车、双腿轻夹油箱稳定重心通过。</li>
+          <li><strong>事例二：乡村道路或山路遇到铺满砂石的弯道</strong> —— 提前减速至极低车速，尽量扶直车身像骑越野车一样缓慢通过砂石带，切忌大倾角压弯或后轮猛给油。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">雨天骑行把跟车距离拉长一倍，避开刚下雨的前一刻钟，过白线、井盖和积水时保持车身直立匀速通过。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="防御性驾驶">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">伍</span>
+          <div class="title-group">
+            <div class="meta-cat">《精通摩托车骑行》 · 防御性驾驶</div>
+            <h2 class="card-title">防御性驾驶核心：假设所有司机都看不见你</h2>
+            <p class="card-subtitle">戴维·霍夫 · 隐形人假设与路口博弈</p>
+          </div>
+        </div>
+        <div class="watermark-num">05</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">汽车A柱盲区与人的视觉选择性忽略常让两轮车“隐形”；永远不要把路权当护身符，提前预判路口左转车与前车突然变道。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“墓碑上刻着‘他拥有合法路权’没有任何意义——假设自己对周围所有汽车都是隐形的，你才能提前留出逃生空间。”</p>
+        <footer class="quote-src">—— 《精通摩托车骑行》 · 交通风险识别与空间管理</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>运动盲区与单眼距离误判</strong>：汽车司机习惯在车流中搜寻大型汽车轮廓，大脑容易直接过滤掉窄小的两轮车，且难以准确判断单灯摩托车的接近速度。</li>
+          <li><strong>“两秒安全跟车距”缓冲原则</strong>：与前车保持至少2～3秒以上跟车距离，不仅留出反应时间，还能看清前车前方的路况与突发障碍。</li>
+          <li><strong>静止车流旁行车“开门杀”警戒</strong>：经过路边停靠车辆或堵车长龙时，必须留出至少1.2米以上横向门距并备好刹车。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：通过无红绿灯十字路口或面对对向等待左转的汽车</strong> —— 提前收油减速，手指搭在刹车拉杆上（备刹状态），观察对向汽车前轮是否开始转动（<strong>看前轮转动比看司机眼神或转向灯更早更准</strong>），一旦前轮微动立刻减速让行。</li>
+          <li><strong>事例二：不在大货车盲区与并排位置停留</strong> —— 遇到大货车或公交车时，要么保持足够远的安全距离，要么在确认前方无障碍后鸣笛闪灯快速干脆超越，绝不与大车并排行驶。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">过路口看前车前轮是否转动、手指提前搭刹车、远离大货车侧后方盲区、经过停靠车辆留出开门距离——防御性预判让你一生远离事故。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="日常维保">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">陆</span>
+          <div class="title-group">
+            <div class="meta-cat">《精通摩托车骑行》 · 日常维保</div>
+            <h2 class="card-title">自己动手保养车辆：换机油、清空滤与洗链条</h2>
+            <p class="card-subtitle">戴维·霍夫 · 机油、滤芯与链条传动养护</p>
+          </div>
+        </div>
+        <div class="watermark-num">06</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">基础保养没有任何技术门槛，自己动手更换机油、清理空气滤芯和保养传动链条，不仅省钱，更能亲手检查放油螺丝上的铁屑判断发动机健康。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“亲手为自己的座驾更换机油和清洗链条的过程，能让你建立起对机械状态最直观的信心。”</p>
+        <footer class="quote-src">—— 《精通摩托车骑行》 · 周期性机械养护</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>热车放油流动性原理</strong>：骑行5分钟让机油温热后再拧开放油螺丝，机油粘度降低能更彻底地把油底壳底部的油泥与金属微粒冲刷出来。</li>
+          <li><strong>磁性放油螺丝的健康监测价值</strong>：擦拭放油螺丝顶端的磁铁，少量细腻如泥的铁粉属正常磨损；若出现明显金属碎屑则提示齿轮或轴承异常。</li>
+          <li><strong>链条张紧度与油封保护</strong>：带O型/X型油封的链条严禁使用汽油或强酸碱清洗（会腐蚀橡胶油封导致内部润滑脂流失），必须使用煤油或专用链条清洗剂。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：每500～800公里自助清洁与润滑链条</strong> —— 支起大撑（严禁挂挡着车转动后轮洗链条，极易卷伤手指！必须熄火空挡用手转动后轮），喷上专用链条清洗剂用三面刷刷净油泥，擦干静置10分钟后将链条蜡喷在链条内侧，静置20分钟成膜后再骑行。</li>
+          <li><strong>事例二：换季或尘土路段骑行后清理空气滤芯</strong> —— 拆开空滤盒盖取出滤芯，纸质干式滤芯用气枪从内向外吹净灰尘（破损或过脏直接更换），海绵湿式滤芯清洗晾干后均匀揉入少许专用空滤油，保证发动机进气顺畅省油。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">洗链条务必熄火空挡手动转轮（保护手指）、用专用清洗剂不伤油封、换机油趁温热排放——把基础维保握在自己手里，车况永远处于巅峰。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="野外应急">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">柒</span>
+          <div class="title-group">
+            <div class="meta-cat">《精通摩托车骑行》 · 野外应急</div>
+            <h2 class="card-title">野外扎胎冷硫化补胎与电瓶亏电应急脱困</h2>
+            <p class="card-subtitle">戴维·霍夫 · 真空胎补胎与电瓶亏电搭电</p>
+          </div>
+        </div>
+        <div class="watermark-num">07</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">长途出行最常见的小意外是轮胎扎钉慢漏气和低温电瓶亏电，随车备齐两件轻量级应急工具即可在十分钟内独立脱困。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“荒郊野岭里手机没有信号时，一颗生锈的铁钉或一块老化的电瓶就能困住你一整天，而解决它们只需要十分钟的动手常识。”</p>
+        <footer class="quote-src">—— 《精通摩托车骑行》 · 路边应急维修与长途准备</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>真空胎自密封与胶条硫化原理</strong>：现代无内胎真空胎扎钉后只要不拔钉，气密层会暂时包裹钉身减缓漏气；插入涂胶硫化胶条后，橡胶会与胎体冷硫化融合封死孔道。</li>
+          <li><strong>未带充气泵时的“先补后拔”策略</strong>：若未带充气泵发现扎钉但胎压尚足，千万不要在野外盲目拔钉，直接低速骑行到最近维修店再处理。</li>
+          <li><strong>电瓶搭电正负极防短路顺序</strong>：车辆停放超过两周易导致电瓶亏电，搭电时必须遵循“先接正极红夹、再接负极黑夹，启动后先拆负极再拆正极”以防火花短路。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：郊区或摩旅途中发现轮胎扎钉漏气自助补胎</strong> —— 随车携带迷你数显充气泵与胶条补胎包：用肥皂水确认漏气点，若钉孔位于胎面中央，先给轮胎充饱气（让胎面有支撑力），拔钉后用螺旋钻垂直清理孔道，将穿好胶条的叉钻推入2/3深度并快速直拔出来，剪平多余胶条并补足标准胎压即可。</li>
+          <li><strong>事例二：冬季早晨电瓶亏电无法启动应急处理</strong> —— 取出巴掌大的锂电应急启动电源，红夹夹紧电瓶正极（+）、黑夹夹紧电瓶负极（-）或车架金属搭铁处，拧钥匙启动车辆后，先取下黑夹再取下红夹，骑行30分钟以上让发电机为电瓶补充电量。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">长途背包里常备“迷你充气泵+胶条补胎包+应急启动电源”这三样轻量装备，自己动手练熟一次补胎与搭电，再远的路程心里也踏实。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="长途体能">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">捌</span>
+          <div class="title-group">
+            <div class="meta-cat">《精通摩托车骑行》 · 长途体能</div>
+            <h2 class="card-title">长途摩旅体能分配：腿夹油箱与护具防风失温</h2>
+            <p class="card-subtitle">戴维·霍夫 · 骑行姿势减震与抗疲劳策略</p>
+          </div>
+        </div>
+        <div class="watermark-num">08</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">骑行6小时以上腰酸手麻，往往是因为手臂死死撑住车把而不是用双腿夹紧油箱、核心稳住上身；防风保暖与每90分钟补水休息同样关键。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“握车把应该像握着两只小鸟——既不能让它们飞走，也不能把它们捏死；支撑上身重量的是你的大腿与核心，而不是手腕。”</p>
+        <footer class="quote-src">—— 《精通摩托车骑行》 · 长途骑行人体工学与疲劳管理</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>风冷效应加速体温流失</strong>：环境温度15℃时以80km/h骑行，体感温度会骤降至5℃以下，肌肉僵硬会大幅降低反应速度。</li>
+          <li><strong>双腿夹持油箱减负原理</strong>：双膝内侧适度夹紧油箱两侧，能让刹车与加速时的惯性直接传递给车架，彻底解放双臂与肩膀肌肉。</li>
+          <li><strong>低血糖与脱水导致注意力涣散</strong>：长途骑行精力高度集中，每1.5小时停车下车活动脊柱、补充水分与少量碳水能防止疲劳走神。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：消除长途骑行右手发麻与腰背僵硬</strong> —— 调整刹车与离合拉杆角度，使手腕与小臂呈自然直线（避免手腕上翘压迫正中神经）；骑行中双膝轻夹油箱、手肘微曲放松，每90分钟进服务区下车做两组扩胸与深蹲促进下肢血液回流。</li>
+          <li><strong>事例二：长途跨省骑行“洋葱式穿衣法”应对温差</strong> —— 内层穿速干排汗衣（避免出汗后冷风吹透着凉），中层穿抓绒或轻薄羽绒保暖，外层穿带CE护具的防风耐磨骑行服与骑行裤，随身携带分体式雨衣应对突发降雨。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">双腿轻夹油箱、手臂放松微曲、洋葱式穿衣防风失温、每90分钟停车伸展补水——保护好体能与体温，才能平安享受每一段长途风景。</p>
+      </div>
+    </article>
+
+    <div class="empty-state" id="emptyState">
+      未找到匹配该关键词或章节的卡片，请点击“全书总览”重置筛选。
+    </div>
+  </main>
+
+  <button class="back-top-btn" id="backTopBtn" title="返回顶部">↑ 顶部</button>
+  <footer class="footer-note">
+    普通人实用硬技能个人图书馆 · 第 04 册 · 离线单文件永久可用
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const pills = document.querySelectorAll(".pill-btn");
+      const cards = document.querySelectorAll(".card");
+      const emptyState = document.getElementById("emptyState");
+      const resultCount = document.getElementById("resultCount");
+      const progressBar = document.getElementById("progressBar");
+      const backTopBtn = document.getElementById("backTopBtn");
+      let currentChapter = "all";
+
+      function filterCards() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const ch = card.getAttribute("data-chapter");
+          const text = card.innerText.toLowerCase();
+          const matchCh = currentChapter === "all" || ch === currentChapter;
+          const matchText = !keyword || text.includes(keyword);
+          if (matchCh && matchText) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+        resultCount.textContent = `显示 ${visibleCount} / ${cards.length} 篇`;
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pills.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentChapter = btn.getAttribute("data-filter");
+          filterCards();
+        });
+      });
+      searchInput.addEventListener("input", filterCards);
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + "%";
+        if (scrollTop > 400) backTopBtn.classList.add("visible");
+        else backTopBtn.classList.remove("visible");
+      });
+      backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

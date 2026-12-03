@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 《家庭维修全书》 · 全书核心知识点实操拆解</title>
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-card: #fcfbf7;
+      --bg-header: rgba(244, 241, 234, 0.95);
+      --border-card: #e5dfd2;
+      --accent-red: #b84a39;
+      --accent-red-soft: #f6e7e3;
+      --quote-bg: #f7ede9;
+      --tag-ev-bg: #eae7df;
+      --tag-ev-text: #59544b;
+      --tag-case-bg: #f3ead8;
+      --tag-case-text: #855c1e;
+      --conc-bg: #edf1ed;
+      --conc-border: #3d6b52;
+      --text-main: #262421;
+      --text-body: #3b3833;
+      --text-muted: #8a8377;
+      --watermark: #f1ede2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+    .progress-track {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      background: rgba(184, 74, 57, 0.12); z-index: 1000;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--accent-red); transition: width 0.1s ease-out;
+    }
+    .top-nav {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--bg-header);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-card);
+      padding: 11px 16px;
+    }
+    .nav-inner { max-width: 780px; margin: 0 auto; }
+    .nav-title-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 8px;
+    }
+    .doc-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.03em;
+    }
+    .doc-count { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; font-weight: 600; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-input {
+      flex: 1 1 200px; padding: 6px 12px; font-size: 0.84rem;
+      border: 1px solid #d9d1c3; border-radius: 5px; background: #fffdf9;
+      color: var(--text-main); outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent-red); }
+    .filter-pills {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      border: 1px solid #dcd5c7; background: #faf8f2; color: #5c574e;
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 4px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent-red); color: var(--accent-red); }
+    .pill-btn.active {
+      background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; font-weight: 600;
+    }
+    .container {
+      max-width: 780px; margin: 20px auto 0; padding: 0 16px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .intro-banner {
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 5px; padding: 15px 18px; font-size: 0.88rem; color: #5c574e; line-height: 1.7;
+    }
+    .intro-banner strong { color: var(--text-main); }
+    .card {
+      position: relative; background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 4px; padding: 24px 22px; box-shadow: 0 2px 10px rgba(38, 36, 33, 0.03); overflow: hidden;
+    }
+    .card.hidden { display: none; }
+    .card-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-red); }
+    .card-header {
+      position: relative; display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #ede8dc;
+    }
+    .card-title-row { display: flex; align-items: flex-start; gap: 12px; z-index: 2; }
+    .num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 28px; padding: 0 6px; margin-top: 3px;
+      background: var(--accent-red-soft); color: var(--accent-red);
+      font-family: "Songti SC", "Noto Serif CJK SC", serif; font-weight: 700; font-size: 0.88rem;
+      border-radius: 3px; flex-shrink: 0;
+    }
+    .title-group { display: flex; flex-direction: column; }
+    .meta-cat { font-size: 0.74rem; color: var(--accent-red); font-weight: 600; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .card-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.36rem; font-weight: 700; color: var(--text-main); line-height: 1.35; letter-spacing: 0.02em;
+    }
+    .card-subtitle { font-size: 0.83rem; color: var(--text-muted); margin-top: 4px; }
+    .watermark-num {
+      position: absolute; top: -8px; right: -2px; font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.4rem; font-weight: 700; color: var(--watermark); line-height: 1;
+      user-select: none; pointer-events: none; z-index: 1;
+    }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 2px 8px;
+      border-radius: 3px; line-height: 1.4; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .tag-thesis { background: var(--accent-red-soft); color: var(--accent-red); margin-top: 3px; }
+    .tag-evidence { background: var(--tag-ev-bg); color: var(--tag-ev-text); }
+    .tag-case { background: var(--tag-case-bg); color: var(--tag-case-text); }
+    .tag-conclusion { background: var(--conc-border); color: #ffffff; margin-right: 6px; vertical-align: 1px; }
+    .section-block { margin-bottom: 18px; }
+    .thesis-row { display: flex; align-items: flex-start; gap: 10px; }
+    .thesis-text { font-size: 1.02rem; font-weight: 600; color: var(--text-main); line-height: 1.7; }
+    .quote-box {
+      background: var(--quote-bg); border-left: 3px solid var(--accent-red);
+      padding: 14px 16px; margin: 16px 0 20px; border-radius: 0 4px 4px 0;
+    }
+    .quote-text {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 0.96rem; color: #3a2e2b; line-height: 1.75;
+    }
+    .quote-src { margin-top: 8px; text-align: right; font-size: 0.8rem; color: var(--text-muted); }
+    .tag-header { margin-bottom: 10px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .bullet-list li {
+      position: relative; padding-left: 14px; font-size: 0.95rem; color: var(--text-body); line-height: 1.75;
+    }
+    .bullet-list li::before {
+      content: "·"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--text-main);
+    }
+    .bullet-list li strong { color: var(--text-main); font-weight: 600; }
+    .bullet-list li code {
+      background: #efeae0; padding: 1px 5px; border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; color: #8c382b;
+    }
+    .conclusion-box {
+      margin-top: 20px; background: var(--conc-bg); border-left: 3.5px solid var(--conc-border);
+      padding: 14px 16px; border-radius: 0 4px 4px 0;
+    }
+    .conclusion-text { display: inline; font-size: 0.96rem; font-weight: 600; color: #223329; line-height: 1.75; }
+    .empty-state {
+      display: none; text-align: center; padding: 40px 20px; background: var(--bg-card);
+      border: 1px solid var(--border-card); border-radius: 4px; color: var(--text-muted); font-size: 0.95rem;
+    }
+    .back-top-btn {
+      position: fixed; right: 18px; bottom: 22px; background: var(--accent-red); color: #fff;
+      border: none; border-radius: 4px; padding: 8px 12px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s; z-index: 950;
+    }
+    .back-top-btn.visible { opacity: 1; pointer-events: auto; }
+    .footer-note {
+      max-width: 780px; margin: 28px auto 0; padding: 0 16px; text-align: center;
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .card-title { font-size: 1.22rem; }
+      .watermark-num { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="nav-title-bar">
+        <div class="doc-title">[03] 《家庭维修全书》 · 全书核心实操拆解</div>
+        <div class="doc-count" id="resultCount">共 8 篇</div>
+      </div>
+      <div class="controls-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="搜索维修项目（如：跳闸、插座、水龙头、阀芯、生料带、下水道、马桶、膨胀栓、合页、玻璃胶）..." />
+        <div class="filter-pills" id="filterPills">
+          <button class="pill-btn active" data-filter="all">全书总览 (8篇)</button>
+          <button class="pill-btn" data-filter="电路与安全">电路与安全</button>
+          <button class="pill-btn" data-filter="给排水系统">给排水系统</button>
+          <button class="pill-btn" data-filter="墙体与五金">墙体与五金</button>
+          <button class="pill-btn" data-filter="门窗与家具">门窗与家具</button>
+          <button class="pill-btn" data-filter="密封与表面">密封与表面</button>
+          <button class="pill-btn" data-filter="家电养护">家电养护</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="cardsContainer">
+    <div class="intro-banner">
+      <strong>单书深度全集说明：</strong>本文件聚焦<strong>《家庭维修全书》（美国《读者文摘》编著）</strong>，系统提炼全书 <strong>8 个核心知识点与 16 个现实生活事例</strong>。涵盖家庭电路排障、给排水疏通密封、墙体五金紧固、门窗铰链调校、玻璃胶与墙面修补及家电日常养护。
+    </div>
+
+
+    <article class="card" data-chapter="电路与安全">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">壹</span>
+          <div class="title-group">
+            <div class="meta-cat">《家庭维修全书》 · 电路与安全</div>
+            <h2 class="card-title">水电维修安全铁律与跳闸快速排障</h2>
+            <p class="card-subtitle">美国《读者文摘》编著 · 配电箱识别与跳闸定位</p>
+          </div>
+        </div>
+        <div class="watermark-num">01</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">90%的居家水电小故障并不需要专业技师，只要守住“断电关阀”的安全底线，遵循由外到内的排查顺序即可自行解决。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“任何居家维修的第一步都不是拿起扳手，而是找到总闸和总水阀——控制住能量与水源，你就永远不会把小毛病修成大事故。”</p>
+        <footer class="quote-src">—— 《家庭维修全书》 · 基础安全与排障规程</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>空气开关与漏电保护器区分</strong>：纯空气开关跳闸多为电路过载或短路；带“T试验按钮”且跳闸后复位按钮凸起的漏电保护器跳闸，说明回路中有电器外壳漏电或线路受潮。</li>
+          <li><strong>分路隔离二分法定位故障</strong>：拔掉跳闸回路上的所有电器插头后再尝试合闸，若能合上，再逐一插回电器，插到哪一个跳闸就是该电器损坏。</li>
+          <li><strong>验电笔双保险确认</strong>：关闭对应分路开关后，操作前仍需用验电笔或插座相位检测仪复测零火线无电，防止老旧房屋存在“零火线接反”或串线风险。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：家里突然局部断电跳闸</strong> —— 打开强电箱查看哪一路开关掉下；若漏保复位按钮弹出，先按下复位按钮再向上推闸。若推不上去，拔掉该区域（如厨房）的电水壶、微波炉、冰箱插头再试，通常能迅速锁定是电水壶底座进水或插座受潮所致。</li>
+          <li><strong>事例二：用插座检测仪一键排查全屋接地与接线隐患</strong> —— 花十几元买一个三孔插座相位检测仪插入插座，通过三个指示灯组合即可瞬间判断是否存在“缺地线”“零火接反”等隐患，确保大功率家电用电安全。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">家里常备一支数显验电笔和插座检测仪，遇电先拉闸、动手先验电——看懂强电箱上的分路标签，电路小故障你自己两分钟就能定位。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="电路与安全">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">贰</span>
+          <div class="title-group">
+            <div class="meta-cat">《家庭维修全书》 · 电路与安全</div>
+            <h2 class="card-title">更换墙壁插座、开关与LED吸顶灯芯</h2>
+            <p class="card-subtitle">美国《读者文摘》编著 · 插座开关更换与灯具维修</p>
+          </div>
+        </div>
+        <div class="watermark-num">02</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">墙壁插座插孔松动打火或LED吸顶灯闪烁不亮，内部全部是模块化接线端子；断开分路电闸后，一把十字螺丝刀十分钟即可换新。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“拆解任何带电设备的接线前，用手机拍一张清晰的接线特写照片——这是防止重新接线出错最可靠的保险。”</p>
+        <footer class="quote-src">—— 《家庭维修全书》 · 家庭电气配件更换</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>标准三色电线识别规范</strong>：国家标准中火线（L）通常为红/棕/黄色，零线（N）为蓝色，保护地线（PE）为黄绿双色；开关只控制火线通断。</li>
+          <li><strong>铜芯压接牢固防虚接发热</strong>：电线剥皮长度约10～12毫米插入接线柱，拧紧螺丝后必须用力轻拽确认不松脱，虚接会导致高电阻发热甚至烧毁面板。</li>
+          <li><strong>LED吸顶灯磁吸灯板模块化结构</strong>：现代吸顶灯不亮95%是恒流驱动电源老化或个别灯珠烧毁，直接购买带磁铁吸附的成品LED替换灯板即可秒换。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：更换松动打火的墙壁五孔插座</strong> —— 拉下对应房间分路电闸并用电笔确认无电；用一字螺丝刀从面板底部凹槽撬开装饰盖板，拧下左右两颗固定螺丝拉出底座，拍照记录L/N/PE三根线位置，松开压线螺丝换上新插座并拧紧复原。</li>
+          <li><strong>事例二：卧室LED吸顶灯频闪或不亮零成本级别修复</strong> —— 断电拧开灯罩，购买同功率尺寸的磁吸LED灯板（约15～25元），用快速接线端子把天花板两根电源线与新灯板对接（不区分零火线），磁铁直接吸在铁底盘上盖回灯罩即恢复明亮。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">拉闸断电、验电笔复测、拆线先拍照、压线后轻拽确认牢固——掌握这四步，换插座、换开关、换吸顶灯芯完全不用求人。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="给排水系统">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">叁</span>
+          <div class="title-group">
+            <div class="meta-cat">《家庭维修全书》 · 给排水系统</div>
+            <h2 class="card-title">水龙头滴水根治与生料带顺时针缠绕铁律</h2>
+            <p class="card-subtitle">美国《读者文摘》编著 · 龙头阀芯与角阀生料带工艺</p>
+          </div>
+        </div>
+        <div class="watermark-num">03</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">水龙头关不严滴水九成是内部陶瓷阀芯磨损或进砂石，三角阀渗水则是生料带缠绕方向或圈数不对，成本十几元即可完美根治。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“水路密封靠的不是蛮力拧死，而是清洁的螺纹接触面、顺时针缠绕的生料带，以及完好无损的橡胶垫圈。”</p>
+        <footer class="quote-src">—— 《家庭维修全书》 · 龙头与阀门维修</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>陶瓷阀芯标准化尺寸体系</strong>：现代单柄冷热水龙头内部均采用35mm或40mm通用陶瓷阀芯，底座定位脚标准统一，拆卸旧芯测量直径即可网购同款。</li>
+          <li><strong>生料带顺时针缠绕力学原理</strong>：面对外螺纹端面顺时针缠绕12～15圈生料带，拧入内丝接口时旋转方向与缠绕方向一致，生料带会被越拧越紧实；逆时针缠绕则会被全部推散。</li>
+          <li><strong>角阀断裂防锈预处理</strong>：更换老旧生锈角阀前，先关闭入户总水阀并打开低处龙头泄尽余水，拧动时保持扳手与阀体垂直发力，防止把墙内内丝弯头拧裂。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：厨房或卫生间单柄水龙头关紧后仍滴水</strong> —— 关闭水槽下方冷热角阀并抬起龙头把手泄压；用小一字螺丝刀撬开把手上的红蓝冷热标志盖，用内六角扳手拧松内部顶丝取下把手；拧开装饰盖并用活动扳手卸下铜压盖，取出旧陶瓷阀芯换上同规格新芯装回。</li>
+          <li><strong>事例二：花洒软管或马桶进水软管接口渗水</strong> —— 拧开软管螺母检查内部黑色或硅胶平垫圈是否老化压扁，花几毛钱换一枚新硅胶平垫圈并用手拧紧后再用扳手轻带半圈即可止漏（带平垫圈的活接螺母无需缠生料带）。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">带胶垫的活接螺母靠垫圈密封（不缠生料带），纯金属螺纹接口必须顺时针缠15圈生料带——搞懂这两条水路铁律，家里再无滴水烦恼。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="给排水系统">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">肆</span>
+          <div class="title-group">
+            <div class="meta-cat">《家庭维修全书》 · 给排水系统</div>
+            <h2 class="card-title">下水道存水弯清理与马桶长流水维修</h2>
+            <p class="card-subtitle">美国《读者文摘》编著 · 下水疏通除臭与马桶水箱维修</p>
+          </div>
+        </div>
+        <div class="watermark-num">04</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">卫生间反臭或下水慢多因存水弯毛发堵塞；马桶水箱一直嘶嘶流水浪费水费，通常只是进水阀浮球卡滞或排水阀止水硅胶片老化。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“存水弯里那一小段静止的水封，是隔绝下水道沼气与异味进入室内唯一的物理屏障。”</p>
+        <footer class="quote-src">—— 《家庭维修全书》 · 排水与卫浴洁具养护</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>水封干涸与虹吸破坏机制</strong>：长时间不用的地漏或被毛发架空形成虹吸的存水弯会失去水封，导致下水道臭气直冲室内。</li>
+          <li><strong>物理疏通优于强酸强碱腐蚀</strong>：化学疏通剂剧烈放热易使PVC塑料下水管软化变形，毛发堵塞优先使用带倒刺的塑料疏通条或手摇弹簧疏通器。</li>
+          <li><strong>马桶水箱双阀联动原理</strong>：进水阀靠浮球浮力上升顶死进水口；排水阀靠底部硅胶密封圈压紧排水口，两者均可免工具直接卡扣拆洗。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：洗脸盆下水缓慢且泛异味</strong> —— 在存水弯正下方垫一个水盆，徒手逆时针拧开存水弯底部的清扫口螺旋盖，掏出缠绕的毛发与皂垢，冲洗橡胶密封圈后拧紧放水测试，全程无需任何工具。</li>
+          <li><strong>事例二：马桶水箱一直微弱流水（水面超过溢流管或底部漏水）</strong> —— 掀开水箱盖观察：若水面不断漫过中间溢流管，说明进水阀浮球未止水，逆时针旋转调节杆降低浮球高度即可；若水面低于溢流管仍流水，逆时针旋转拆下中央排水阀，擦净底部硅胶止水片水垢或花十元换一片新止水片。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">洗脸盆下水慢直接拧开存水弯底盖清毛发，马桶长流水掀开水箱盖调浮球或擦止水片——卫浴间九成小毛病自己五分钟就能搞定。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="墙体与五金">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">伍</span>
+          <div class="title-group">
+            <div class="meta-cat">《家庭维修全书》 · 墙体与五金</div>
+            <h2 class="card-title">墙面打孔与紧固件选型：告别置物架脱落</h2>
+            <p class="card-subtitle">美国《读者文摘》编著 · 墙体材质识别与膨胀栓力学</p>
+          </div>
+        </div>
+        <div class="watermark-num">05</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">在墙上挂重物脱落的根本原因，是把实心墙用的塑料膨胀管塞进了空心石膏板，或者钻头直径选得比膨胀管大。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“钻头直径必须与膨胀管外径严格一致——孔打大了膨胀管会跟着螺丝一起空转，根本吃不住力。”</p>
+        <footer class="quote-src">—— 《家庭维修全书》 · 墙体紧固与锚栓系统</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>敲击听音辨识墙体结构</strong>：指关节敲击墙面声音沉闷厚实为混凝土/实心砖墙（承重墙）；声音空洞有回响为石膏板轻钢龙骨隔墙或空心砖墙。</li>
+          <li><strong>三类墙体专属锚栓匹配</strong>：实心混凝土用6mm/8mm塑料膨胀管或金属拉爆螺栓；空心石膏板必须用飞机膨胀栓或蝴蝶锚栓（靠背面撑开翅膀受力）；瓷砖打孔需先用玻璃钻头破釉面再换冲击钻。</li>
+          <li><strong>电钻胶带限深法</strong>：在钻头上用绝缘胶带缠一圈标记膨胀管长度，打孔到胶带位置立刻停止，防止打穿墙体或打坏暗埋管线。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：实心墙稳固安装窗帘杆或重型置物架</strong> —— 先用墙体探测仪或观察插座垂直正上方避开暗线；选6mm硬质合金冲击钻头并缠胶带限深，垂直墙面打孔后用吹气球吹净孔内灰尘，用锤子将6mm塑料膨胀管完全敲入与墙面齐平，再拧入自攻螺丝。</li>
+          <li><strong>事例二：在空心石膏板隔墙上挂画或安装路由器支架</strong> —— 切勿使用普通塑料膨胀管，改用“飞机膨胀栓”或“锌合金螺旋自攻锚栓”，先用手电钻打孔再将锚栓捏合塞入，拧入螺丝时锚栓背面会在石膏板内侧展开形成大面积支撑面。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">打孔前先敲墙听音、避开插座正上方线路、钻头缠胶带限深、实心墙用尼龙膨胀管而空心墙用飞机锚栓——挂再重的架子也纹丝不动。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="门窗与家具">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">陆</span>
+          <div class="title-group">
+            <div class="meta-cat">《家庭维修全书》 · 门窗与家具</div>
+            <h2 class="card-title">五金门窗调校术：柜门对齐与异响消除</h2>
+            <p class="card-subtitle">美国《读者文摘》编著 · 欧式铰链三维微调与滑轨润滑</p>
+          </div>
+        </div>
+        <div class="watermark-num">06</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">衣柜门下垂刮擦、抽屉卡顿或门锁发涩，本质上都是铰链微调螺丝失衡或粉尘积垢，一把十字螺丝刀加石墨润滑即可完美校准。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“欧式柜门合页上那两颗不起眼的调节螺丝，能让你在两分钟内把歪斜半厘米的门板调得严丝合缝。”</p>
+        <footer class="quote-src">—— 《家庭维修全书》 · 家具五金与门窗维护</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>欧式杯状铰链三维调节结构</strong>：合页臂前方的螺丝控制门板左右倾斜（消除门缝歪斜）；后方的螺丝控制门板前后进深（消除关闭不严）；底座上下螺丝控制整体高度。</li>
+          <li><strong>锁芯与合页润滑禁忌</strong>：锁芯发涩切忌滴食用油或机油（油脂会粘附灰尘形成油泥彻底卡死弹子），必须使用干性石墨粉（铅笔芯刮粉）或专用锁芯润滑剂。</li>
+          <li><strong>塑钢/断桥铝推拉窗滑轮高度调节</strong>：推拉窗沉重刮轨时，窗扇底部侧面通常有内六角调节孔，顺时针拧动可顶升滑轮让窗扇离开轨道摩擦面。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：校准下垂歪斜的衣柜门或橱柜门</strong> —— 打开柜门，用十字螺丝刀拧紧上部合页臂靠前方的调节螺丝（将门板顶部拉向侧板），同时稍微拧松下部合页的同位置螺丝，门板底部立刻抬起恢复水平对齐。</li>
+          <li><strong>事例二：防盗门钥匙难插拔与合页咯吱响应急处理</strong> —— 用美工刀刮一点2B铅笔芯石墨粉涂在钥匙齿槽上，插入锁芯反复抽拉转动几次即恢复顺滑；合页轴心喷少许WD-40白锂润滑脂并开合几下，异响瞬间消失。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">柜门歪了调合页螺丝，推拉窗沉了调底部滑轮，锁芯发涩涂铅笔芯石墨粉——学会这三招五金微调，家里门窗家具永远顺滑如新。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="密封与表面">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">柒</span>
+          <div class="title-group">
+            <div class="meta-cat">《家庭维修全书》 · 密封与表面</div>
+            <h2 class="card-title">厨卫防霉玻璃胶重打与墙面钉眼无痕修补</h2>
+            <p class="card-subtitle">美国《读者文摘》编著 · 防霉玻璃胶施工与墙面修补</p>
+          </div>
+        </div>
+        <div class="watermark-num">07</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">水槽边和马桶底座玻璃胶发黑发霉不能直接覆盖打新胶，必须彻底铲除旧胶、保持干燥并贴美纹纸；墙面小破损用成品补墙膏即可无痕修复。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“打好玻璃胶的秘诀不在手艺多高超，而在施工前彻底铲净旧霉胶、吹干缝隙水汽，以及在两侧贴上两道美纹纸。”</p>
+        <footer class="quote-src">—— 《家庭维修全书》 · 室内密封与墙面翻新</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>霉菌孢子穿透生长特性</strong>：旧玻璃胶内部已滋生黑色霉菌根系，直接覆盖打新胶不出两个月就会从内部再次黑透。</li>
+          <li><strong>中性防霉硅酮胶选型原则</strong>：厨卫潮湿环境必须选用标注“中性防霉（0级防霉）”的硅酮密封胶，酸性胶会腐蚀金属五金且刺鼻。</li>
+          <li><strong>美纹纸边界控制法</strong>：在缝隙两侧各留3～4毫米均匀间距贴好美纹纸，刮平胶体后趁胶未固化立即撕掉美纹纸，即可得到笔直如机器施工的胶线。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：厨房水槽或马桶底座发霉玻璃胶翻新全流程</strong> —— 用专用除胶铲刀和美工刀彻底刮净发黑旧胶，用吹风机热风吹干缝隙水分；沿缝隙两侧贴好美纹纸，胶嘴斜切45度均匀打入中性防霉胶，用蘸了洗洁精水的手指或刮胶板一气呵成抹平，立刻撕掉美纹纸并静置24小时固化。</li>
+          <li><strong>事例二：退租或日常墙面钉孔、磕碰掉漆修补</strong> —— 清理洞口浮灰，挤出成品白色补墙膏用自带小刮板压实刮平（较深孔洞分两次填补防干裂），完全干透后用400目细砂纸轻轻打磨至与周围墙面平齐。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">重打玻璃胶记住“铲净、吹干、贴美纹纸、抹平即撕纸”，墙面小洞用补墙膏分次填平打磨——花几十元就能让厨卫和墙面焕然一新。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="家电养护">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">捌</span>
+          <div class="title-group">
+            <div class="meta-cat">《家庭维修全书》 · 家电养护</div>
+            <h2 class="card-title">家电延寿自主维保：空调、洗衣机与冰箱</h2>
+            <p class="card-subtitle">美国《读者文摘》编著 · 过滤网清洗与密封圈保养</p>
+          </div>
+        </div>
+        <div class="watermark-num">08</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">绝大多数家用电器制冷变差、耗电飙升或异味滋生并非压缩机损坏，而是滤网积灰、冷凝器堵塞或门封条老化所致。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“定期清洗滤网与散热片所花费的二十分钟，能为你省下高昂的上门清洗费和每年多交的电费。”</p>
+        <footer class="quote-src">—— 《家庭维修全书》 · 家用电器预防性维护</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>热交换风阻与能耗飙升关联</strong>：空调滤网积灰超过1毫米，风量下降30%以上，压缩机被迫长时间高频运转导致耗电量剧增且不制冷。</li>
+          <li><strong>滚筒洗衣机门封褶皱与排污口积垢</strong>：每次洗完衣服若立刻关紧舱门，密封圈凹槽内积水极易滋生黑霉；右下角排污口滤网需每季度清理硬币线头。</li>
+          <li><strong>冰箱门封条磁力与冷凝器散热</strong>：门封条老化漏冷会导致冰箱结冰耗电，用一张A4纸夹在门缝中抽拉即可测试密封度。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：夏季空调开启前自主深度清洁</strong> —— 拔掉空调电源，掀开室内机面板抽出两片过滤网，用花洒配合中性洗洁精软刷冲洗晾干；若散热翅片有灰尘，喷洒免拆洗空调清洁剂静置15分钟（污水会随排水管自动流出），装回滤网即可吹出清新冷风。</li>
+          <li><strong>事例二：滚筒洗衣机去异味与排水慢自助处理</strong> —— 每次洗完衣服用干抹布擦干门封橡胶圈凹槽水渍并保持舱门微开通风；打开洗衣机右下角小盖板，先拉出细排水管排净余水，再逆时针拧开粗排污口滤网掏出缠绕的毛发硬币。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">换季洗空调滤网、用完洗衣机擦干门封并敞门通风、每季度清理一次排污口——简单定期维保能让家电安静省电地多用好几年。</p>
+      </div>
+    </article>
+
+    <div class="empty-state" id="emptyState">
+      未找到匹配该关键词或章节的卡片，请点击“全书总览”重置筛选。
+    </div>
+  </main>
+
+  <button class="back-top-btn" id="backTopBtn" title="返回顶部">↑ 顶部</button>
+  <footer class="footer-note">
+    普通人实用硬技能个人图书馆 · 第 03 册 · 离线单文件永久可用
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const pills = document.querySelectorAll(".pill-btn");
+      const cards = document.querySelectorAll(".card");
+      const emptyState = document.getElementById("emptyState");
+      const resultCount = document.getElementById("resultCount");
+      const progressBar = document.getElementById("progressBar");
+      const backTopBtn = document.getElementById("backTopBtn");
+      let currentChapter = "all";
+
+      function filterCards() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const ch = card.getAttribute("data-chapter");
+          const text = card.innerText.toLowerCase();
+          const matchCh = currentChapter === "all" || ch === currentChapter;
+          const matchText = !keyword || text.includes(keyword);
+          if (matchCh && matchText) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+        resultCount.textContent = `显示 ${visibleCount} / ${cards.length} 篇`;
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pills.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentChapter = btn.getAttribute("data-filter");
+          filterCards();
+        });
+      });
+      searchInput.addEventListener("input", filterCards);
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + "%";
+        if (scrollTop > 400) backTopBtn.classList.add("visible");
+        else backTopBtn.classList.remove("visible");
+      });
+      backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

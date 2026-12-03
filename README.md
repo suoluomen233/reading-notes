@@ -16,9 +16,26 @@
 | 06 | [原则](docs/principles.html) | Ray Dalio | 五步流程、痛苦+反思=进步、创意择优、可信度加权 |
 | 07 | [高效能人士的七个习惯](docs/seven-habits.html) | Stephen Covey | 七个习惯、情感账户、关注圈/影响圈、P/PC 平衡 |
 | 08 | [富兰克林自传](docs/franklin-autobiography.html) | Benjamin Franklin | 十三美德、每日打卡、Junto 读书会、仿写练笔 |
-| 09 | [普通人一生实用硬技能指南](practical-skills/) | 综合 | 十章：自重训练、自我松解、水电排障、车辆点检、烹饪四元素、配料表、自动化、检索核查、现金流底线、非对抗维权 |
+| 09 | [普通人一生实用硬技能指南](practical-skills/) | 综合 | 十章·10 篇单页：自重训练、自我松解、水电排障、车辆点检、烹饪四元素、配料表、自动化、检索核查、现金流底线、非对抗维权 |
 
 入口页：[index.html](index.html)
+
+## 实用硬技能 · 十章单页
+
+栏目入口：[practical-skills/](practical-skills/) ｜ 每章均可单独打开、单独收藏、单独打印为 PDF。
+
+| # | 篇目 | 原作 | 单页 |
+|---|---|---|---|
+| 01 | 渐进式自重训练与关节强化 | 《囚徒健身》· 保罗·威德 | [打开](practical-skills/01-prison-fitness.html) |
+| 02 | 痛点非病灶：体态失衡与自我松解 | 《疼痛消除》| [打开](practical-skills/02-pain-relief.html) |
+| 03 | 家庭水电排障与五金通用法则 | 《家庭维修全书》| [打开](practical-skills/03-home-repair.html) |
+| 04 | 车辆行前点检与日常机械养护 | 《精通摩托车骑行》| [打开](practical-skills/04-motorcycle-riding.html) |
+| 05 | 脱离菜谱的四大底层烹饪元素 | 《盐脂肪酸热》| [打开](practical-skills/05-salt-fat-acid-heat.html) |
+| 06 | 看穿包装营销：配料表与营养成分表 | 《吃的真相》| [打开](practical-skills/06-food-truth.html) |
+| 07 | 消除重复劳动：轻量级自动化与微工具 | 《Python 编程快速上手》| [打开](practical-skills/07-python-automation.html) |
+| 08 | 精准检索与过滤情绪噪音的核查术 | 《学会提问》| [打开](practical-skills/08-asking-questions.html) |
+| 09 | 极简现金流底线与「安全感账户」 | 《小狗钱钱》| [打开](practical-skills/09-money-for-kids.html) |
+| 10 | 日常契约审视与非对抗性维权沟通 | 《沃顿商学院最受欢迎的谈判课》| [打开](practical-skills/10-negotiation.html) |
 
 ## 使用
 

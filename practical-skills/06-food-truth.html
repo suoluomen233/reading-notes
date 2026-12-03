@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06 《吃的真相》 · 全书核心知识点实操拆解</title>
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-card: #fcfbf7;
+      --bg-header: rgba(244, 241, 234, 0.95);
+      --border-card: #e5dfd2;
+      --accent-red: #b84a39;
+      --accent-red-soft: #f6e7e3;
+      --quote-bg: #f7ede9;
+      --tag-ev-bg: #eae7df;
+      --tag-ev-text: #59544b;
+      --tag-case-bg: #f3ead8;
+      --tag-case-text: #855c1e;
+      --conc-bg: #edf1ed;
+      --conc-border: #3d6b52;
+      --text-main: #262421;
+      --text-body: #3b3833;
+      --text-muted: #8a8377;
+      --watermark: #f1ede2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+    .progress-track {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      background: rgba(184, 74, 57, 0.12); z-index: 1000;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--accent-red); transition: width 0.1s ease-out;
+    }
+    .top-nav {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--bg-header);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-card);
+      padding: 11px 16px;
+    }
+    .nav-inner { max-width: 780px; margin: 0 auto; }
+    .nav-title-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 8px;
+    }
+    .doc-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.03em;
+    }
+    .doc-count { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; font-weight: 600; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-input {
+      flex: 1 1 200px; padding: 6px 12px; font-size: 0.84rem;
+      border: 1px solid #d9d1c3; border-radius: 5px; background: #fffdf9;
+      color: var(--text-main); outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent-red); }
+    .filter-pills {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      border: 1px solid #dcd5c7; background: #faf8f2; color: #5c574e;
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 4px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent-red); color: var(--accent-red); }
+    .pill-btn.active {
+      background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; font-weight: 600;
+    }
+    .container {
+      max-width: 780px; margin: 20px auto 0; padding: 0 16px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .intro-banner {
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 5px; padding: 15px 18px; font-size: 0.88rem; color: #5c574e; line-height: 1.7;
+    }
+    .intro-banner strong { color: var(--text-main); }
+    .card {
+      position: relative; background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 4px; padding: 24px 22px; box-shadow: 0 2px 10px rgba(38, 36, 33, 0.03); overflow: hidden;
+    }
+    .card.hidden { display: none; }
+    .card-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-red); }
+    .card-header {
+      position: relative; display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #ede8dc;
+    }
+    .card-title-row { display: flex; align-items: flex-start; gap: 12px; z-index: 2; }
+    .num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 28px; padding: 0 6px; margin-top: 3px;
+      background: var(--accent-red-soft); color: var(--accent-red);
+      font-family: "Songti SC", "Noto Serif CJK SC", serif; font-weight: 700; font-size: 0.88rem;
+      border-radius: 3px; flex-shrink: 0;
+    }
+    .title-group { display: flex; flex-direction: column; }
+    .meta-cat { font-size: 0.74rem; color: var(--accent-red); font-weight: 600; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .card-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.36rem; font-weight: 700; color: var(--text-main); line-height: 1.35; letter-spacing: 0.02em;
+    }
+    .card-subtitle { font-size: 0.83rem; color: var(--text-muted); margin-top: 4px; }
+    .watermark-num {
+      position: absolute; top: -8px; right: -2px; font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.4rem; font-weight: 700; color: var(--watermark); line-height: 1;
+      user-select: none; pointer-events: none; z-index: 1;
+    }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 2px 8px;
+      border-radius: 3px; line-height: 1.4; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .tag-thesis { background: var(--accent-red-soft); color: var(--accent-red); margin-top: 3px; }
+    .tag-evidence { background: var(--tag-ev-bg); color: var(--tag-ev-text); }
+    .tag-case { background: var(--tag-case-bg); color: var(--tag-case-text); }
+    .tag-conclusion { background: var(--conc-border); color: #ffffff; margin-right: 6px; vertical-align: 1px; }
+    .section-block { margin-bottom: 18px; }
+    .thesis-row { display: flex; align-items: flex-start; gap: 10px; }
+    .thesis-text { font-size: 1.02rem; font-weight: 600; color: var(--text-main); line-height: 1.7; }
+    .quote-box {
+      background: var(--quote-bg); border-left: 3px solid var(--accent-red);
+      padding: 14px 16px; margin: 16px 0 20px; border-radius: 0 4px 4px 0;
+    }
+    .quote-text {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 0.96rem; color: #3a2e2b; line-height: 1.75;
+    }
+    .quote-src { margin-top: 8px; text-align: right; font-size: 0.8rem; color: var(--text-muted); }
+    .tag-header { margin-bottom: 10px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .bullet-list li {
+      position: relative; padding-left: 14px; font-size: 0.95rem; color: var(--text-body); line-height: 1.75;
+    }
+    .bullet-list li::before {
+      content: "·"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--text-main);
+    }
+    .bullet-list li strong { color: var(--text-main); font-weight: 600; }
+    .bullet-list li code {
+      background: #efeae0; padding: 1px 5px; border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; color: #8c382b;
+    }
+    .conclusion-box {
+      margin-top: 20px; background: var(--conc-bg); border-left: 3.5px solid var(--conc-border);
+      padding: 14px 16px; border-radius: 0 4px 4px 0;
+    }
+    .conclusion-text { display: inline; font-size: 0.96rem; font-weight: 600; color: #223329; line-height: 1.75; }
+    .empty-state {
+      display: none; text-align: center; padding: 40px 20px; background: var(--bg-card);
+      border: 1px solid var(--border-card); border-radius: 4px; color: var(--text-muted); font-size: 0.95rem;
+    }
+    .back-top-btn {
+      position: fixed; right: 18px; bottom: 22px; background: var(--accent-red); color: #fff;
+      border: none; border-radius: 4px; padding: 8px 12px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s; z-index: 950;
+    }
+    .back-top-btn.visible { opacity: 1; pointer-events: auto; }
+    .footer-note {
+      max-width: 780px; margin: 28px auto 0; padding: 0 16px; text-align: center;
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .card-title { font-size: 1.22rem; }
+      .watermark-num { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="nav-title-bar">
+        <div class="doc-title">[06] 《吃的真相》 · 全书核心实操拆解</div>
+        <div class="doc-count" id="resultCount">共 8 篇</div>
+      </div>
+      <div class="controls-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="搜索饮食与营养关键词（如：配料表、钠、NRV、反式脂肪、解冻、冷冻、隔夜菜、补钙、牛奶）..." />
+        <div class="filter-pills" id="filterPills">
+          <button class="pill-btn active" data-filter="all">全书总览 (8篇)</button>
+          <button class="pill-btn" data-filter="食品标签解码">食品标签解码</button>
+          <button class="pill-btn" data-filter="厨房卫生冷链">厨房卫生冷链</button>
+          <button class="pill-btn" data-filter="备餐与保鲜">备餐与保鲜</button>
+          <button class="pill-btn" data-filter="饮食迷思核查">饮食迷思核查</button>
+          <button class="pill-btn" data-filter="营养素真相">营养素真相</button>
+          <button class="pill-btn" data-filter="果蔬清洁">果蔬清洁</button>
+          <button class="pill-btn" data-filter="理性食谱">理性食谱</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="cardsContainer">
+    <div class="intro-banner">
+      <strong>单书深度全集说明：</strong>本文件聚焦<strong>《吃的真相》（云无心）</strong>，系统提炼全书 <strong>8 个核心知识点与 16 个现实生活事例</strong>。破除食品营销话术与养生伪科学，覆盖配料表阅读、NRV%警戒线、家庭冷链安全、备餐保鲜及常见饮食迷思科学核查。
+    </div>
+
+
+    <article class="card" data-chapter="食品标签解码">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">壹</span>
+          <div class="title-group">
+            <div class="meta-cat">《吃的真相》 · 食品标签解码</div>
+            <h2 class="card-title">看穿包装正面修辞：配料表降序排列铁律</h2>
+            <p class="card-subtitle">云无心 · 配料表降序铁律与营销话术识破</p>
+          </div>
+        </div>
+        <div class="watermark-num">01</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">食品包装正面的“零添加”“全麦”“高钙”大多是商业修辞，背面的配料表按加入量由高到低排列，才是食物真实成分的照妖镜。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“国家标准强制要求配料表按含量降序排列——排在第一位的不是你以为的那个健康食材，这款食品就只是披着健康外衣的糖油混合物。”</p>
+        <footer class="quote-src">—— 《吃的真相》 · 食品标签与消费理性</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>配料表降序排列铁律</strong>：配料表第一位含量最高，依次递减。许多标榜“全麦面包”的产品第一位是“小麦粉”，全麦粉排在第三四位，本质仍是精制碳水。</li>
+          <li><strong>添加糖的多种马甲识别</strong>：配料表中出现的白砂糖、果葡糖浆、麦芽糖浆、浓缩果汁、蜂蜜，在生理代谢上全部属于游离添加糖。</li>
+          <li><strong>“零添加”的商业误导逻辑</strong>：许多原本工艺就不需要防腐剂的食品（如高盐酱油、纯蜂蜜）印上“零添加”大字，只是利用消费者的信息不对称收取溢价。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：超市挑选真正的纯牛奶、酸奶与酱油</strong> —— 买牛奶只看配料表有“生牛乳”三个字（蛋白质≥3.2g/100ml为佳），配料第一位是“水”的均为含乳饮料；买酱油直接看配料表（水、非转基因大豆、小麦、食用盐）及“氨基酸态氮”数值（≥0.8g/100ml即为特级酱油，无需迷信天价概念款）。</li>
+          <li><strong>事例二：避开伪健康代餐饼干与燕麦片</strong> —— 购买速食燕麦时选择配料只有“燕麦”的纯燕麦片，避开添加了植脂末、白砂糖和香精的“营养麦片”，不仅价格便宜一半，升糖指数也低得多。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">进超市养成“拿起来先翻背面看配料表前三位”的习惯：配料越短、越接近食物天然原型越好——不为包装正面的焦虑营销多花一分冤枉钱。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="食品标签解码">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">贰</span>
+          <div class="title-group">
+            <div class="meta-cat">《吃的真相》 · 食品标签解码</div>
+            <h2 class="card-title">营养成分表NRV%标尺：三秒避开隐形高钠与反式脂肪</h2>
+            <p class="card-subtitle">云无心 · 营养成分表NRV%警戒线与隐形高钠</p>
+          </div>
+        </div>
+        <div class="watermark-num">02</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">日常饮食中比食品添加剂危险百倍的，是悄悄超标的钠（盐）与反式脂肪酸；学会看营养成分表里的NRV%百分比，三秒避开心血管隐形杀手。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“所有脱离剂量谈毒性的食品安全恐慌都是伪科学，而每天随手买下的高钠零食与含糖饮料，才是实实在在的慢性健康杀手。”</p>
+        <footer class="quote-src">—— 《吃的真相》 · 现代饮食营养与剂量原则</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>NRV%（营养素参考值百分比）标尺</strong>：代表每100克或每份食物中某营养素占全天推荐摄入量的比例。世界卫生组织建议成人每日食盐不超过5克（约2000mg钠）。</li>
+          <li><strong>高钠食品30%警戒红线</strong>：若每100克食物的钠含量超过600mg（即钠的NRV% ≥ 30%），就属于典型高盐食品（如挂面、话梅、薯片、火腿肠）。</li>
+          <li><strong>反式脂肪酸的配料表别名</strong>：配料表中出现“氢化植物油、精炼植物油、植脂末、起酥油、人造奶油”时，即便营养成分表标示反式脂肪为0（国家允许≤0.3g/100g标为0），大量食用仍会累积心血管风险。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：挑选挂面与速冻饺子时的隐形盐避坑</strong> —— 很多普通白挂面为了增加筋道，每100克钠含量高达1200mg（吃二两面条还没放调料就已经吃进3克盐），购买时对比几款包装，挑选每100克钠含量低于200mg的低钠挂面。</li>
+          <li><strong>事例二：日常控糖与饮料替换方案</strong> —— 一瓶500ml普通甜饮料含糖约50克，直接突破全天上限；养成看营养成分表“碳水化合物”一栏的习惯，无糖茶饮或白开水配柠檬片是成本最低的能量补给。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">买包装食品瞄一眼营养成分表：每100克钠含量超过600mg（NRV%≥30%）的尽量少买，配料表带“氢化/起酥油/植脂末”的直接放回货架。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="厨房卫生冷链">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">叁</span>
+          <div class="title-group">
+            <div class="meta-cat">《吃的真相》 · 厨房卫生冷链</div>
+            <h2 class="card-title">食品安全温度带（4℃～60℃）与冷藏室缓慢解冻法</h2>
+            <p class="card-subtitle">云无心 · 细菌繁殖危险温度带与科学解冻</p>
+          </div>
+        </div>
+        <div class="watermark-num">03</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">家庭厨房最常见的急性肠胃炎隐患源于常温泡水解冻肉类；把肉提前一晚放进4℃冷藏室缓慢解冻，既抑制细菌又锁住肉汁不发柴。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“4℃到60℃是致病菌疯狂繁殖的‘危险温度带’——把冻肉扔在室温水池里泡一下午，等于给细菌搭建了一座恒温培养皿。”</p>
+        <footer class="quote-src">—— 《吃的真相》 · 厨房微生物安全与冷链</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>细菌指数级分裂温度带</strong>：在4℃～60℃区间内，沙门氏菌、金黄色葡萄球菌等每20分钟就能分裂繁殖一代；高于75℃彻底加热中心温度才可杀灭绝大多数致病菌。</li>
+          <li><strong>低温缓慢解冻保水机制</strong>：在0℃～4℃冰箱冷藏室缓慢融化冰晶，水分有充足时间重新被肌肉纤维吸收，既减少血水流失又杜绝表面细菌超标。</li>
+          <li><strong>反复冻融品质劣化定律</strong>：解冻后的肉类再次冷冻会形成更大冰晶刺破细胞壁，导致肉质干柴且细菌基数成倍增加。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：肉类解冻的三种正确方案</strong> —— 首选<strong>提前一晚移入冰箱冷藏室</strong>（最鲜嫩卫生）；次选<strong>微波炉解冻档</strong>（解冻后立刻下锅烹饪）；紧急情况将密封袋装肉浸入<strong>流动冷水</strong>中（每30分钟换一次水，切忌用热水浸泡导致外熟内生）。</li>
+          <li><strong>事例二：生熟分开防交叉污染</strong> —— 家里至少准备两块砧板（或正反面严格区分）：切过生肉生鱼的刀具和砧板必须用洗洁精彻底刷洗并开水烫冲后，才能接触熟食、凉拌菜或水果。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">冻肉提前一晚放冷藏室解冻、绝不室温泡水、解冻后不二次复冻、生熟砧板严格分开——守住这四条厨房底线，肠胃病远离全家。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="备餐与保鲜">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">肆</span>
+          <div class="title-group">
+            <div class="meta-cat">《吃的真相》 · 备餐与保鲜</div>
+            <h2 class="card-title">高效备餐与冰箱分区收纳：少浪费且省做饭时间</h2>
+            <p class="card-subtitle">云无心 · 周末分装冷冻与果蔬保鲜技巧</p>
+          </div>
+        </div>
+        <div class="watermark-num">04</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">把大块鲜肉按每次单顿食量压平分装冷冻，绿叶菜吸干表面水汽再冷藏，不仅大幅延长食材保鲜期，还能让工作日做饭时间缩短一半。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“整块冻成冰疙瘩的肉每次都要整块解冻，是家庭食材浪费和细菌滋生的主要根源；按顿分装压平冷冻是最聪明的厨房习惯。”</p>
+        <footer class="quote-src">—— 《吃的真相》 · 家庭食材规划与保鲜科学</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>薄片增大比表面积加速热交换</strong>：把分装袋里的肉压成1厘米厚的扁平薄饼状冷冻，冷冻速度更快（冰晶更细小不伤肉质），解冻时间也缩短至整块肉的三分之一。</li>
+          <li><strong>乙烯催熟气体隔离原则</strong>：苹果、香蕉、番茄成熟时会释放大量乙烯气体，与绿叶菜或黄瓜混放会加速蔬菜变黄腐烂。</li>
+          <li><strong>冰箱温度梯度分区存放</strong>：冰箱门架温度最高适合放调味品；冷藏室上层放直接入口的酸奶熟食；下层抽屉温度最低放蔬菜与待解冻生肉。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：周末30分钟肉类分装冷冻标准流程</strong> —— 周末买回猪肉、鸡胸肉或牛肉后，趁新鲜直接切成每顿单人份的肉丝或肉片，装入食品级保鲜袋并<strong>用手掌压成扁平薄饼状</strong>排出空气封口，写上日期贴好放入冷冻室，随吃随取绝不反复解冻。</li>
+          <li><strong>事例二：绿叶菜保鲜期从2天延长至5天技巧</strong> —— 买回家的青菜先不水洗（沾水易腐烂），用一张厨房纸吸干叶片表面露水，根部朝下放入保鲜袋扎紧口竖直放入冷藏室果蔬抽屉，做饭前再取出冲洗。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">肉类按顿压平分装冷冻、绿叶菜不洗吸干水汽冷藏、苹果香蕉与蔬菜分开放——用科学保鲜减少浪费，省钱又省心。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="饮食迷思核查">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">伍</span>
+          <div class="title-group">
+            <div class="meta-cat">《吃的真相》 · 饮食迷思核查</div>
+            <h2 class="card-title">科学破除饮食恐慌：隔夜菜保存与“千滚水”真相</h2>
+            <p class="card-subtitle">云无心 · 隔夜菜亚硝酸盐与千滚水真相</p>
+          </div>
+        </div>
+        <div class="watermark-num">05</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">炒熟的菜只要在刚出锅尚未被筷子翻动前拨出冷藏，次日彻底加热，亚硝酸盐含量远低于国家安全标准；真正该少吃的是腌制咸菜与常温久放的凉拌菜。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“决定剩菜亚硝酸盐含量的不是‘是否过夜’，而是保存温度以及是否被唾液细菌污染。”</p>
+        <footer class="quote-src">—— 《吃的真相》 · 常见食品安全谣言解析</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>低温抑制硝酸盐还原菌原理</strong>：蔬菜本身含无毒的硝酸盐，细菌在室温下会将其转化为亚硝酸盐；4℃冷藏环境下细菌繁殖极慢，24小时内亚硝酸盐增量微乎其微。</li>
+          <li><strong>“出锅先拨出”避免唾液菌群接种</strong>：全家人用筷子翻拌过的剩菜会混入大量口腔细菌，加速变质；在开吃前用干净勺子先拨出一份装盒冷藏最安全。</li>
+          <li><strong>千滚水亚硝酸盐含量实测数据</strong>：自来水反复烧开20次后，亚硝酸盐含量仅为国家饮用水安全上限（1mg/L）的几十分之一，完全无需倒掉重烧。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：上班族安全带饭（自带午餐便当）操作规范</strong> —— 晚上做饭多炒一份时，<strong>在刚出锅还没动筷子前</strong>就用干净铲子拨入玻璃保鲜盒，盖好盖子放至不烫手立即放进冰箱冷藏（无需等完全冰凉才放冰箱，现代冰箱完全能承受余温且能更快穿过细菌繁殖带），次日中午微波炉高火彻底加热3分钟至中心滚烫。</li>
+          <li><strong>事例二：绿叶菜现炒现吃、根茎瓜果类适合带饭</strong> —— 菠菜、油麦菜等绿叶菜复热后口感变差，适合晚餐现吃；土豆、胡萝卜、西兰花、豆角与肉类复热后风味依然极佳，最适合作为次日工作餐。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">带饭或留剩菜记住“出锅没动筷前先拨出、不烫手立刻进冷藏、次日彻底热透”，绿叶菜现吃、根茎肉类留作便当，安全又营养。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="营养素真相">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">陆</span>
+          <div class="title-group">
+            <div class="meta-cat">《吃的真相》 · 营养素真相</div>
+            <h2 class="card-title">高效补钙与优质蛋白：别再迷信骨头汤和阿胶</h2>
+            <p class="card-subtitle">云无心 · 蛋白质效率与高性价比补钙</p>
+          </div>
+        </div>
+        <div class="watermark-num">06</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">骨头汤里白色浓汤其实是乳化的脂肪与嘌呤，钙含量微乎其微；纯牛奶、无糖酸奶、卤水豆腐和深绿色叶菜才是普通人成本最低的补钙与优质蛋白来源。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“喝十碗浓白猪骨汤摄取的钙质，还不如喝半杯纯牛奶或吃二两北豆腐来得实在。”</p>
+        <footer class="quote-src">—— 《吃的真相》 · 蛋白质、钙质与日常营养配比</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>骨骼羟基磷灰石难溶物理性质</strong>：骨头中的钙以极难溶于水的羟基磷灰石形式存在，即便炖煮数小时加醋，汤中溶出的游离钙也不足20mg/100ml。</li>
+          <li><strong>鸡蛋与乳制品的完全氨基酸谱</strong>：全蛋（包含蛋黄）拥有最接近人体需求的氨基酸组成，健康成年人每天吃1～2个全蛋不会导致胆固醇超标。</li>
+          <li><strong>草酸焯水去除法提升蔬菜钙吸收</strong>：菠菜、苋菜虽然含钙，但草酸高会阻碍吸收；沸水焯烫30秒即可去除80%以上草酸。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：普通人低成本高营养“每日黄金蛋白补钙组合”</strong> —— 每天保证：1袋纯牛奶（250ml，约提供300mg钙与8g优质蛋白） + 1～2个水煮蛋 + 巴掌大小瘦肉/鱼虾/北豆腐 + 一盘焯水或快炒深绿叶菜，无需购买任何昂贵蛋白粉或保健钙片。</li>
+          <li><strong>事例二：乳糖不耐受喝牛奶腹胀的替代方案</strong> —— 改喝无糖酸奶（发酵过程已分解大部分乳糖）、低乳糖舒化奶，或每天多吃二两卤水北豆腐（每100克含钙约138mg）。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">补钙认准纯牛奶、无糖酸奶和卤水豆腐，补充蛋白认准全蛋、瘦肉、鱼虾和豆制品——踏踏实实吃天然原型食物，胜过一切昂贵滋补品。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="果蔬清洁">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">柒</span>
+          <div class="title-group">
+            <div class="meta-cat">《吃的真相》 · 果蔬清洁</div>
+            <h2 class="card-title">科学洗菜去农残：流水搓洗与浸泡时间控制</h2>
+            <p class="card-subtitle">云无心 · 农残去除与果蔬科学清洗</p>
+          </div>
+        </div>
+        <div class="watermark-num">07</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">目前正规超市与农贸市场检出的农药多为水溶性或光解性低毒农药；用流动清水冲洗并轻柔搓洗30秒即可去除绝大多数表面残留，浸泡超过15分钟反而会让农残重新渗入菜叶。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“不需要购买昂贵的‘果蔬清洗机’或特殊洗洁精——流动的清水配合手指轻柔搓洗，就是最安全高效的去农残方式。”</p>
+        <footer class="quote-src">—— 《吃的真相》 · 农药残留与厨房清洗科学</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>先洗后切防止水溶性维生素与农残内渗</strong>：青菜和水果必须在完整状态下清洗后再切段，切开后浸泡会导致维生素C大量流失并让表面残留进入切口。</li>
+          <li><strong>浸泡时间10分钟上限铁律</strong>：静态浸泡超过15分钟，水中溶解的微量残留物会因渗透压平衡重新被蔬菜表皮吸收。</li>
+          <li><strong>焯水对脂溶性残留的进一步清除</strong>：对于西兰花、菜花、豆角等结构复杂的蔬菜，清洗后沸水焯烫1分钟能进一步去除虫卵与残留。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：不同类型果蔬的高效清洗流程</strong> —— 叶菜类（油菜、生菜）：掰开叶片在流动自来水下逐片冲洗并轻搓30秒，沥干后再切；表面带绒毛或凹凸的水果（草莓、葡萄）：先不摘蒂，在清水中加一勺面粉或小苏打轻搅2分钟吸附杂质，再用流水彻底冲净后去蒂食用。</li>
+          <li><strong>事例二：削皮水果的清洗盲区规避</strong> —— 削苹果、橙子或切西瓜前，先用流水冲洗外皮表面泥土与残留，避免削皮刀把外皮上的细菌带入果肉。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">果蔬坚持“先洗后切、流水搓洗30秒、浸泡不超过10分钟”——简单干净又省水，完全不必为智商税清洗设备买单。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="理性食谱">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">捌</span>
+          <div class="title-group">
+            <div class="meta-cat">《吃的真相》 · 理性食谱</div>
+            <h2 class="card-title">不挨饿的体重与能量管理：食物体积与进食顺序</h2>
+            <p class="card-subtitle">云无心 · 饮食结构与能量密度管理</p>
+          </div>
+        </div>
+        <div class="watermark-num">08</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">节食饿肚子会让身体判定进入饥荒模式并主动降低基础代谢；通过调整“先吃蔬菜和蛋白质、最后吃主食”的进食顺序，不挨饿也能稳住血糖与体脂。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“胃壁的饱腹感信号主要取决于食物的物理体积与蛋白质、膳食纤维的消化速度，而不是单纯的卡路里数字。”</p>
+        <footer class="quote-src">—— 《吃的真相》 · 能量平衡与体重管理</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>进食顺序平缓餐后血糖曲线</strong>：先吃富含膳食纤维的蔬菜，再吃肉蛋豆制品延缓胃排空，最后吃米饭面条，能显著降低餐后血糖峰值与困倦感。</li>
+          <li><strong>能量密度替换法则</strong>：用体积大、水分与纤维高的食物（如清炒时蔬、杂粮饭、清蒸鱼）替代体积小、热量极高的精制油糖食品（如酥皮点心、油炸薯片）。</li>
+          <li><strong>蛋白质热效应优势</strong>：人体消化蛋白质需要消耗其自身20%～30%的热量，足量蛋白既保住肌肉又提供持久饱腹感。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：午饭后不犯困的“211餐盘”与进食顺序法</strong> —— 每顿正餐按“2拳头蔬菜 + 1掌心优质蛋白 + 1拳头主食（米饭中掺1/3燕麦、糙米或玉米）”搭配；动筷时先吃几口青菜和瘦肉垫底，再搭配主食一起吃，下午工作精力明显更充沛。</li>
+          <li><strong>事例二：下午茶或夜宵嘴馋时的低负担替换</strong> —— 饿了想吃零食时，用无糖酸奶拌几颗坚果、一根黄瓜/圣女果或一个水煮蛋替代奶茶蛋糕，解馋的同时毫不增加内脏脂肪负担。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">不靠饿肚子减肥，每顿按“两拳蔬菜、一掌蛋白、一拳杂粮主食”搭配，先吃菜肉再吃饭——吃饱吃好且精力充沛。</p>
+      </div>
+    </article>
+
+    <div class="empty-state" id="emptyState">
+      未找到匹配该关键词或章节的卡片，请点击“全书总览”重置筛选。
+    </div>
+  </main>
+
+  <button class="back-top-btn" id="backTopBtn" title="返回顶部">↑ 顶部</button>
+  <footer class="footer-note">
+    普通人实用硬技能个人图书馆 · 第 06 册 · 离线单文件永久可用
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const pills = document.querySelectorAll(".pill-btn");
+      const cards = document.querySelectorAll(".card");
+      const emptyState = document.getElementById("emptyState");
+      const resultCount = document.getElementById("resultCount");
+      const progressBar = document.getElementById("progressBar");
+      const backTopBtn = document.getElementById("backTopBtn");
+      let currentChapter = "all";
+
+      function filterCards() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const ch = card.getAttribute("data-chapter");
+          const text = card.innerText.toLowerCase();
+          const matchCh = currentChapter === "all" || ch === currentChapter;
+          const matchText = !keyword || text.includes(keyword);
+          if (matchCh && matchText) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+        resultCount.textContent = `显示 ${visibleCount} / ${cards.length} 篇`;
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pills.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentChapter = btn.getAttribute("data-filter");
+          filterCards();
+        });
+      });
+      searchInput.addEventListener("input", filterCards);
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + "%";
+        if (scrollTop > 400) backTopBtn.classList.add("visible");
+        else backTopBtn.classList.remove("visible");
+      });
+      backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

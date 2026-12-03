@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>08 《学会提问》 · 全书核心知识点实操拆解</title>
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-card: #fcfbf7;
+      --bg-header: rgba(244, 241, 234, 0.95);
+      --border-card: #e5dfd2;
+      --accent-red: #b84a39;
+      --accent-red-soft: #f6e7e3;
+      --quote-bg: #f7ede9;
+      --tag-ev-bg: #eae7df;
+      --tag-ev-text: #59544b;
+      --tag-case-bg: #f3ead8;
+      --tag-case-text: #855c1e;
+      --conc-bg: #edf1ed;
+      --conc-border: #3d6b52;
+      --text-main: #262421;
+      --text-body: #3b3833;
+      --text-muted: #8a8377;
+      --watermark: #f1ede2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+    .progress-track {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      background: rgba(184, 74, 57, 0.12); z-index: 1000;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--accent-red); transition: width 0.1s ease-out;
+    }
+    .top-nav {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--bg-header);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-card);
+      padding: 11px 16px;
+    }
+    .nav-inner { max-width: 780px; margin: 0 auto; }
+    .nav-title-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 8px;
+    }
+    .doc-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.03em;
+    }
+    .doc-count { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; font-weight: 600; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-input {
+      flex: 1 1 200px; padding: 6px 12px; font-size: 0.84rem;
+      border: 1px solid #d9d1c3; border-radius: 5px; background: #fffdf9;
+      color: var(--text-main); outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent-red); }
+    .filter-pills {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      border: 1px solid #dcd5c7; background: #faf8f2; color: #5c574e;
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 4px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent-red); color: var(--accent-red); }
+    .pill-btn.active {
+      background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; font-weight: 600;
+    }
+    .container {
+      max-width: 780px; margin: 20px auto 0; padding: 0 16px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .intro-banner {
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 5px; padding: 15px 18px; font-size: 0.88rem; color: #5c574e; line-height: 1.7;
+    }
+    .intro-banner strong { color: var(--text-main); }
+    .card {
+      position: relative; background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 4px; padding: 24px 22px; box-shadow: 0 2px 10px rgba(38, 36, 33, 0.03); overflow: hidden;
+    }
+    .card.hidden { display: none; }
+    .card-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-red); }
+    .card-header {
+      position: relative; display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #ede8dc;
+    }
+    .card-title-row { display: flex; align-items: flex-start; gap: 12px; z-index: 2; }
+    .num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 28px; padding: 0 6px; margin-top: 3px;
+      background: var(--accent-red-soft); color: var(--accent-red);
+      font-family: "Songti SC", "Noto Serif CJK SC", serif; font-weight: 700; font-size: 0.88rem;
+      border-radius: 3px; flex-shrink: 0;
+    }
+    .title-group { display: flex; flex-direction: column; }
+    .meta-cat { font-size: 0.74rem; color: var(--accent-red); font-weight: 600; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .card-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.36rem; font-weight: 700; color: var(--text-main); line-height: 1.35; letter-spacing: 0.02em;
+    }
+    .card-subtitle { font-size: 0.83rem; color: var(--text-muted); margin-top: 4px; }
+    .watermark-num {
+      position: absolute; top: -8px; right: -2px; font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.4rem; font-weight: 700; color: var(--watermark); line-height: 1;
+      user-select: none; pointer-events: none; z-index: 1;
+    }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 2px 8px;
+      border-radius: 3px; line-height: 1.4; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .tag-thesis { background: var(--accent-red-soft); color: var(--accent-red); margin-top: 3px; }
+    .tag-evidence { background: var(--tag-ev-bg); color: var(--tag-ev-text); }
+    .tag-case { background: var(--tag-case-bg); color: var(--tag-case-text); }
+    .tag-conclusion { background: var(--conc-border); color: #ffffff; margin-right: 6px; vertical-align: 1px; }
+    .section-block { margin-bottom: 18px; }
+    .thesis-row { display: flex; align-items: flex-start; gap: 10px; }
+    .thesis-text { font-size: 1.02rem; font-weight: 600; color: var(--text-main); line-height: 1.7; }
+    .quote-box {
+      background: var(--quote-bg); border-left: 3px solid var(--accent-red);
+      padding: 14px 16px; margin: 16px 0 20px; border-radius: 0 4px 4px 0;
+    }
+    .quote-text {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 0.96rem; color: #3a2e2b; line-height: 1.75;
+    }
+    .quote-src { margin-top: 8px; text-align: right; font-size: 0.8rem; color: var(--text-muted); }
+    .tag-header { margin-bottom: 10px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .bullet-list li {
+      position: relative; padding-left: 14px; font-size: 0.95rem; color: var(--text-body); line-height: 1.75;
+    }
+    .bullet-list li::before {
+      content: "·"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--text-main);
+    }
+    .bullet-list li strong { color: var(--text-main); font-weight: 600; }
+    .bullet-list li code {
+      background: #efeae0; padding: 1px 5px; border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; color: #8c382b;
+    }
+    .conclusion-box {
+      margin-top: 20px; background: var(--conc-bg); border-left: 3.5px solid var(--conc-border);
+      padding: 14px 16px; border-radius: 0 4px 4px 0;
+    }
+    .conclusion-text { display: inline; font-size: 0.96rem; font-weight: 600; color: #223329; line-height: 1.75; }
+    .empty-state {
+      display: none; text-align: center; padding: 40px 20px; background: var(--bg-card);
+      border: 1px solid var(--border-card); border-radius: 4px; color: var(--text-muted); font-size: 0.95rem;
+    }
+    .back-top-btn {
+      position: fixed; right: 18px; bottom: 22px; background: var(--accent-red); color: #fff;
+      border: none; border-radius: 4px; padding: 8px 12px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s; z-index: 950;
+    }
+    .back-top-btn.visible { opacity: 1; pointer-events: auto; }
+    .footer-note {
+      max-width: 780px; margin: 28px auto 0; padding: 0 16px; text-align: center;
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .card-title { font-size: 1.22rem; }
+      .watermark-num { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="nav-title-bar">
+        <div class="doc-title">[08] 《学会提问》 · 全书核心实操拆解</div>
+        <div class="doc-count" id="resultCount">共 8 篇</div>
+      </div>
+      <div class="controls-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="搜索批判性思维关键词（如：情绪词、假设、带货、相关性、幸存者偏差、基数、搜索指令、pdf）..." />
+        <div class="filter-pills" id="filterPills">
+          <button class="pill-btn active" data-filter="all">全书总览 (8篇)</button>
+          <button class="pill-btn" data-filter="框架拆解">框架拆解</button>
+          <button class="pill-btn" data-filter="概念审查">概念审查</button>
+          <button class="pill-btn" data-filter="隐含假设">隐含假设</button>
+          <button class="pill-btn" data-filter="因果推理">因果推理</button>
+          <button class="pill-btn" data-filter="样本偏差">样本偏差</button>
+          <button class="pill-btn" data-filter="数据识谎">数据识谎</button>
+          <button class="pill-btn" data-filter="信息溯源">信息溯源</button>
+          <button class="pill-btn" data-filter="认知免疫">认知免疫</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="cardsContainer">
+    <div class="intro-banner">
+      <strong>单书深度全集说明：</strong>本文件聚焦<strong>《学会提问》（尼尔·布朗 &amp; 斯图尔特·基利）</strong>，系统提炼全书 <strong>8 个核心知识点与 16 个现实生活事例</strong>。系统掌握信息防卫与独立思考工具箱：拆解论点理由、识破情绪操纵、挖掘隐含假设、辨析数据陷阱及一手信源精准溯源。
+    </div>
+
+
+    <article class="card" data-chapter="框架拆解">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">壹</span>
+          <div class="title-group">
+            <div class="meta-cat">《学会提问》 · 框架拆解</div>
+            <h2 class="card-title">剥离情绪噪音：先找出“结论是什么、理由有哪些”</h2>
+            <p class="card-subtitle">尼尔·布朗 &amp; 斯图尔特·基利 · 论题、结论与理由三要素</p>
+          </div>
+        </div>
+        <div class="watermark-num">01</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">在算法专门推送焦虑与愤怒的时代，信息筛选能力直接决定了你交多少智商税——先拆解“结论与证据”，再决定要不要相信。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“任何试图说服你的文章或短视频，都在隐瞒某些前提假设。当你学会追问‘你的证据从哪来、有没有反例’时，你就对情绪操纵免疫了。”</p>
+        <footer class="quote-src">—— 《学会提问》 · 批判性思维核心框架</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>海绵式思维 vs 淘金式思维</strong>：海绵式被动吸收一切信息，容易被情绪牵着走；淘金式思维一边阅读一边在心中不断提问，筛选出真正站得住脚的干货。</li>
+          <li><strong>情绪词与事实的剥离机制</strong>：营销号与伪科普最喜欢使用“震惊”“专家紧急呼吁”“再不看就晚了”等情绪化词汇，用来绕过读者的理性审查直接触发恐慌购买。</li>
+          <li><strong>无理由的结论只是个人观点</strong>：如果一篇长文通篇都在渲染焦虑却拿不出任何可核查的事实理由，它不值得你浪费一秒钟情绪。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：刷到“某日常食物致癌”或“某神药包治百病”的短视频</strong> —— 冷静执行三步过滤：第一步，把标题里所有感叹号和形容词删掉还原成中性陈述句；第二步，看结尾是否挂有商品橱窗或引导私信卖课；第三步，追问“有没有公开发表的权威临床或国家标准依据”。</li>
+          <li><strong>事例二：阅读长篇热点评论文章的“十秒抓主干法”</strong> —— 跳过开头煽情故事，直接看结尾作者希望你做什么（结论），再往回找支撑这个结论的2～3条硬事实（理由），迅速判断逻辑是否严密。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">看到让你瞬间感到焦虑、愤怒或狂喜的信息，先让子弹飞一分钟——删掉情绪形容词、看一眼发布者是不是在带货，就能挡掉生活中90%的智商税。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="概念审查">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">贰</span>
+          <div class="title-group">
+            <div class="meta-cat">《学会提问》 · 概念审查</div>
+            <h2 class="card-title">识别模糊空词：追问“你说的这个词到底指什么”</h2>
+            <p class="card-subtitle">尼尔·布朗 &amp; 斯图尔特·基利 · 歧义词与偷换概念陷阱</p>
+          </div>
+        </div>
+        <div class="watermark-num">02</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">广告与宏大叙事中最常用的“纯天然”“深度排毒”“财富自由”“科学验证”大多没有明确可测量的定义，专用来制造美好幻觉。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“一个词越充满正能量和光环，它被用来掩盖空洞逻辑的可能性就越大；不弄清关键词的具体定义，任何争论都是鸡同鸭讲。”</p>
+        <footer class="quote-src">—— 《学会提问》 · 哪些词句意思不明确</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>光环词情绪绑架效应</strong>：诸如“高端定制”“古法秘制”“能量场”等词汇直接触发美好联想，让人忘记追问实际成分与功效标准。</li>
+          <li><strong>概念偷换谬误</strong>：保健品广告常先引用某基础细胞实验（如“某成分在培养皿中抑制癌细胞”），随即偷换成“吃这款产品能防癌”，偷换了体外实验与人体临床的巨大鸿沟。</li>
+          <li><strong>“安全”与“零风险”的相对性</strong>：现实世界不存在绝对零风险，理性的追问应该是“在正常剂量下的风险概率是多少”。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：识破保健品与护肤品“实验室数据”宣传陷阱</strong> —— 看到宣传页写着“经实验室测试98%使用者有效”，立刻查看底部极小字号注释：往往写着“基于30名受试者主观问卷自评结果”，而非双盲临床对照数据，瞬间看穿水分。</li>
+          <li><strong>事例二：职场或商业合作中消除模糊表述</strong> —— 对方承诺“后期给予丰厚回报”或“尽快安排处理”时，温和追问具体标准：“您说的丰厚回报具体按什么比例结算？尽快处理大概在周几前能有反馈？”</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">遇到“纯天然、独家秘方、科学验证、丰厚回报”等模糊光环词，立刻追问具体测量标准与小字注释——不给偷换概念留任何空子。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="隐含假设">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">叁</span>
+          <div class="title-group">
+            <div class="meta-cat">《学会提问》 · 隐含假设</div>
+            <h2 class="card-title">挖掘隐含假设：看清“谁在说话、谁在获利”</h2>
+            <p class="card-subtitle">尼尔·布朗 &amp; 斯图尔特·基利 · 价值观立场与利益相关审查</p>
+          </div>
+        </div>
+        <div class="watermark-num">03</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">每个推荐“必须买某保险/某课程/某生活方式”的观点背后，都藏着作者默认却没说出口的前提假设与利益立场。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“在理由和结论之间架起桥梁的，往往是作者深信不疑却从未明说的隐含假设——把假设亮在阳光下，很多说教立刻不攻自破。”</p>
+        <footer class="quote-src">—— 《学会提问》 · 什么是价值观假设与描述性假设</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>价值观优先级冲突</strong>：不同人对“自由时间 vs 高额收入”“短期享受 vs 长期安全”的排序不同；用单一成功学标准绑架所有人，本质上是强加价值观假设。</li>
+          <li><strong>利益冲突（Conflict of Interest）审查</strong>：由某行业协会或品牌方资助的研究报告，天然倾向于得出有利于该产品的结论。</li>
+          <li><strong>规则制定者的叙事滤镜</strong>：许多社会规训（如“不买某样东西就不体面”）本质上是商业机构为了刺激消费编造的故事。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：面对社交平台上的“同龄人焦虑贩卖”</strong> —— 当看到“30岁前没有做到管理层就彻底废了”这类文章时，用《学会提问》的逻辑拆解其隐含假设：“他默认了所有人都必须挤在同一条狭窄赛道里拼消耗，而忽略了掌握硬技能、降低物欲带来的从容与自由。”</li>
+          <li><strong>事例二：评估理财顾问或销售人员的产品推荐</strong> —— 听完介绍后在心里问一句：“如果我买了这款产品，推荐人能拿到多少佣金？如果不买，对他有什么损失？”立清利益关系后再做决策。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">听任何建议前先问两句：“他默认了什么前提假设？他从我的决定里能获得什么利益？”——看透立场与假设，永远不被别人编织的故事牵着走。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="因果推理">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">肆</span>
+          <div class="title-group">
+            <div class="meta-cat">《学会提问》 · 因果推理</div>
+            <h2 class="card-title">警惕因果谬误：两件事同时发生不代表因果关系</h2>
+            <p class="card-subtitle">尼尔·布朗 &amp; 斯图尔特·基利 · 相关性不等于因果性与混杂变量</p>
+          </div>
+        </div>
+        <div class="watermark-num">04</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">把“A和B总是一起出现”直接等同于“A导致了B”，是日常健康养生与投资决策中最常见、最昂贵的逻辑错误。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“A和B总是一起出现，并不代表A导致了B——很可能是隐藏在背后的第三个因素C同时导致了A和B。”</p>
+        <footer class="quote-src">—— 《学会提问》 · 推理中有没有谬误：因果混淆</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>第三变量（混杂因素）干扰</strong>：研究发现“经常喝红酒的人寿命更长”，真正的原因是这类群体整体收入更高、医疗条件更好、作息更规律，而非红酒本身的功效。</li>
+          <li><strong>时间先后归因谬误（滑坡与巧合）</strong>：感冒通常7天自愈，第5天喝了一碗某种昂贵偏方后第7天好了，人们容易错误地把自愈归功于偏方。</li>
+          <li><strong>逆向因果倒置</strong>：到底是“抑郁的人更爱刷手机”，还是“刷手机导致了抑郁”？很多研究只能证明两者相关，无法证明单向因果。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：判断运动护具、补剂或昂贵学习方法的真实效果</strong> —— 当看到有人现身说法“用了某产品一周就彻底治好腰酸/成绩暴涨”时，追问混杂变量：他同时是否还做了充分休息、体态调整或基础训练？把变量剥离后才能看清真实效果。</li>
+          <li><strong>事例二：避免因偶然巧合建立迷信消费习惯</strong> —— 买某件昂贵物品后恰巧遇到一件好事，清醒认识到两者的独立随机性，不把偶然巧合当成必然规律反复花冤枉钱。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">面对“做了A之后B变好了”的宣传，冷静追问“有没有隐藏的第三个原因C在起作用、如果不做A是不是也会自然恢复”——彻底免疫伪科学归因。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="样本偏差">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">伍</span>
+          <div class="title-group">
+            <div class="meta-cat">《学会提问》 · 样本偏差</div>
+            <h2 class="card-title">识破幸存者偏差：看见那些没能发声的沉默样本</h2>
+            <p class="card-subtitle">尼尔·布朗 &amp; 斯图尔特·基利 · 幸存者偏差与沉默的大多数</p>
+          </div>
+        </div>
+        <div class="watermark-num">05</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">人们总能看到“某某没上大学也发财了”或“某某抽烟喝酒活到90岁”的报道，却看不到成千上万因此陷入困境或早逝的沉默样本。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“只盯着弹孔最多的返航飞机机翼加固装甲是致命的——真正致命的弹孔，打在了那些没能飞回来的飞机引擎上。”</p>
+        <footer class="quote-src">—— 《学会提问》 · 证据的效力：样本代表性</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>幸存者可见度不对称定律</strong>：成功者有平台发声、有动力炫耀，而失败者往往默默退出视野，导致公众严重高估小概率冒险的成功率。</li>
+          <li><strong>个案生动性偏见</strong>：人类大脑更容易被一个亲戚朋友的生动故事打动，而忽略严谨的大样本统计数据。</li>
+          <li><strong>评论区筛选偏差</strong>：商品好评区与自媒体粉丝群经过了高度筛选，无法代表普通用户的真实平均体验。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：评估副业变现或高风险投资宣传</strong> —— 看到有人晒出“做某副业月入五万”的截图时，用大样本分母思维冷静估算：全网有多少万人在做同一个项目？中位数收入是多少？截图本身是否可以伪造？立刻回归理性判断。</li>
+          <li><strong>事例二：网购查看商品评价的“中差评优先法”</strong> —— 跳过前排高度雷同的五星好评，直接点开“追评”和“中差评”，重点看那些使用三个月后的真实故障反馈，判断缺点是否在自己可接受范围内。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">听到个别传奇故事时，强迫自己把镜头拉远去看沉默的大多数分母；网购先看追评与中差评——不被个案幸存者偏差迷惑双眼。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="数据识谎">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">陆</span>
+          <div class="title-group">
+            <div class="meta-cat">《学会提问》 · 数据识谎</div>
+            <h2 class="card-title">数据会撒谎：用“绝对值还原法”识破百分比夸大</h2>
+            <p class="card-subtitle">尼尔·布朗 &amp; 斯图尔特·基利 · 基数忽略与相对百分比欺骗</p>
+          </div>
+        </div>
+        <div class="watermark-num">06</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">某药物或食品宣称“降低患病风险50%”听起来极其惊人，实际上可能只是把原本万分之二的概率降到了万分之一；看穿百分比魔术必须还原原始基数。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“当报告只给你看惊人的增长百分比却刻意隐瞒原始基数时，你几乎可以肯定有人正在用数字玩魔术。”</p>
+        <footer class="quote-src">—— 《学会提问》 · 有没有欺骗性的数据</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>相对风险 vs 绝对风险巨大落差</strong>：从1%降到0.5%，相对风险下降了50%，但绝对风险仅下降了0.5个百分点（意味着200人里只有1人真正受益）。</li>
+          <li><strong>平均数掩盖贫富与极端值分化</strong>：一个人年入千万、九个人年入五万，十人“平均年薪”高达百万；查看“中位数”比平均数更能反映真实水平。</li>
+          <li><strong>截取局部时间段制造假趋势</strong>：只展示某资产最近三个月的暴涨曲线，却刻意隐藏过去五年的暴跌历程。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：阅读健康或财经新闻时的“绝对值还原法”</strong> —— 遇到“每天吃某食物使某病风险暴增40%”的惊悚标题时，顺手查一下该病的自然基准发病率：如果基准发病率只有十万分之三，增加40%也不过十万分之四点二，日常正常食用根本无需恐慌。</li>
+          <li><strong>事例二：考察行业薪资或房产成交价时必看“中位数”</strong> —— 评估某个岗位或小区的真实价格水平时，剔除最高和最低的10%极端样本，看中间50%群体的中位数成交数据。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">看到“暴增50%”“风险翻倍”等百分比宣传时，立刻追问原始基准基数是多少；看收入与价格多看中位数少看平均数。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="信息溯源">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">柒</span>
+          <div class="title-group">
+            <div class="meta-cat">《学会提问》 · 信息溯源</div>
+            <h2 class="card-title">精准检索指令与一手信源交叉验证术</h2>
+            <p class="card-subtitle">尼尔·布朗 &amp; 斯图尔特·基利 · 搜索引擎限定符与一手信源核查</p>
+          </div>
+        </div>
+        <div class="watermark-num">07</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">搜索引擎不是用来盲目点开前三条广告链接的；掌握几个简单的搜索限定符，普通人也能在十秒内直达国家标准、学术文献与一手官方通报。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“在二手转述和自媒体洗稿泛滥的网络里，谁能直接找到一手原始文件，谁就掌握了事实的解释权。”</p>
+        <footer class="quote-src">—— 《学会提问》 · 证据质量评估与溯源</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>一手信源权威层级</strong>：国家法律法规/国家标准（GB） > 同行评议学术期刊与教科书 > 官方机构公告 > 权威媒体深度调查 > 自媒体短视频。</li>
+          <li><strong>检索词去噪音原则</strong>：不要在搜索框输入带情绪的完整问句（如“吃XX真的会得癌症吗”），而应输入客观中性名词组合（如“XX 国家标准 限量 毒理学”）。</li>
+          <li><strong>多源交叉印证机制</strong>：对任何重大公共事件或消费争议，至少比对两家立场不同或独立信源的原始报道，拼出完整事实拼图。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：用高级搜索指令直达专业报告与国家标准</strong> —— 在搜索框中使用双引号 <code>"精确关键词"</code> 锁定原词不拆分；使用 <code>filetype:pdf</code> 直接筛选行业白皮书、教学大纲或国家标准PDF文件；使用减号 <code>-广告词</code> 排除干扰信息。</li>
+          <li><strong>事例二：购买大件家电、保险或签订劳动合同前的信息核查</strong> —— 搜索“品牌型号 + 常见通病 / 拆机评测”查看真实用户长期反馈；查核保险条款时直接下载该产品的《保险条款全文PDF》，直接检索“责任免除”和“等待期”章节，不被业务员口头宣传带偏。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">搜索时少输情绪问句、多用客观名词加双引号和 `filetype:pdf`——习惯顺藤摸瓜找一手原文，你就拥有了独立核查世界真相的望远镜。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="认知免疫">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">捌</span>
+          <div class="title-group">
+            <div class="meta-cat">《学会提问》 · 认知免疫</div>
+            <h2 class="card-title">对抗大脑“确认偏误”：主动寻找一条反对自己的证据</h2>
+            <p class="card-subtitle">尼尔·布朗 &amp; 斯图尔特·基利 · 克服确认偏误与建设性反思</p>
+          </div>
+        </div>
+        <div class="watermark-num">08</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">人类大脑天然喜欢搜集支持自己原有偏见的证据，而自动过滤反面事实；真正的高手在做重大决定前，都会刻意花十分钟扮演自己的反对派。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“如果你连反方最强有力的论据都无法复述出来，那你对这件事其实还没有真正思考清楚。”</p>
+        <footer class="quote-src">—— 《学会提问》 · 克服思维障碍与理性决策</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>确认偏误（Confirmation Bias）信息茧房效应</strong>：你在网上搜“为什么应该买XX”，算法就会源源不断给你推送优点，让你误以为全世界都支持你。</li>
+          <li><strong>事前验尸法（Pre-mortem）降低决策盲区</strong>：在做出大额消费、辞职或投资决定前，先假设“一年后这件事彻底失败了”，倒推最可能出问题的三个原因。</li>
+          <li><strong>允许自己改变主意的智识诚实</strong>：发现新证据后修正原有看法不是软弱，而是认知进化的标志。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：大额购物或重大人生决定前的“正反双搜法”</strong> —— 想买某款摩托车、家电或课程时，除了搜它的评测优点，必须专门在搜索框输入“产品名 + 缺点 / 后悔 / 避坑 / 异响”，把最坏情况摆在桌面上权衡后再掏钱。</li>
+          <li><strong>事例二：与家人或同事发生观念分歧时的降温沟通</strong> —— 先用一句话准确复述对方的核心担忧（“你的意思是担心这样操作会导致后续维护成本太高，对吗？”），对方感受到被理解后防御心理瞬间解除，双方才能共同寻找折中方案。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">做重大决定前专门搜一次“缺点与后悔”，沟通分歧时先复述确认对方核心顾虑——克服确认偏误，你的每一步选择都更稳健。</p>
+      </div>
+    </article>
+
+    <div class="empty-state" id="emptyState">
+      未找到匹配该关键词或章节的卡片，请点击“全书总览”重置筛选。
+    </div>
+  </main>
+
+  <button class="back-top-btn" id="backTopBtn" title="返回顶部">↑ 顶部</button>
+  <footer class="footer-note">
+    普通人实用硬技能个人图书馆 · 第 08 册 · 离线单文件永久可用
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const pills = document.querySelectorAll(".pill-btn");
+      const cards = document.querySelectorAll(".card");
+      const emptyState = document.getElementById("emptyState");
+      const resultCount = document.getElementById("resultCount");
+      const progressBar = document.getElementById("progressBar");
+      const backTopBtn = document.getElementById("backTopBtn");
+      let currentChapter = "all";
+
+      function filterCards() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const ch = card.getAttribute("data-chapter");
+          const text = card.innerText.toLowerCase();
+          const matchCh = currentChapter === "all" || ch === currentChapter;
+          const matchText = !keyword || text.includes(keyword);
+          if (matchCh && matchText) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+        resultCount.textContent = `显示 ${visibleCount} / ${cards.length} 篇`;
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pills.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentChapter = btn.getAttribute("data-filter");
+          filterCards();
+        });
+      });
+      searchInput.addEventListener("input", filterCards);
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + "%";
+        if (scrollTop > 400) backTopBtn.classList.add("visible");
+        else backTopBtn.classList.remove("visible");
+      });
+      backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

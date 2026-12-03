@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 《疼痛消除》 · 全书核心知识点实操拆解</title>
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-card: #fcfbf7;
+      --bg-header: rgba(244, 241, 234, 0.95);
+      --border-card: #e5dfd2;
+      --accent-red: #b84a39;
+      --accent-red-soft: #f6e7e3;
+      --quote-bg: #f7ede9;
+      --tag-ev-bg: #eae7df;
+      --tag-ev-text: #59544b;
+      --tag-case-bg: #f3ead8;
+      --tag-case-text: #855c1e;
+      --conc-bg: #edf1ed;
+      --conc-border: #3d6b52;
+      --text-main: #262421;
+      --text-body: #3b3833;
+      --text-muted: #8a8377;
+      --watermark: #f1ede2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+    .progress-track {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      background: rgba(184, 74, 57, 0.12); z-index: 1000;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--accent-red); transition: width 0.1s ease-out;
+    }
+    .top-nav {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--bg-header);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-card);
+      padding: 11px 16px;
+    }
+    .nav-inner { max-width: 780px; margin: 0 auto; }
+    .nav-title-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 8px;
+    }
+    .doc-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.03em;
+    }
+    .doc-count { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; font-weight: 600; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-input {
+      flex: 1 1 200px; padding: 6px 12px; font-size: 0.84rem;
+      border: 1px solid #d9d1c3; border-radius: 5px; background: #fffdf9;
+      color: var(--text-main); outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent-red); }
+    .filter-pills {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      border: 1px solid #dcd5c7; background: #faf8f2; color: #5c574e;
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 4px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent-red); color: var(--accent-red); }
+    .pill-btn.active {
+      background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; font-weight: 600;
+    }
+    .container {
+      max-width: 780px; margin: 20px auto 0; padding: 0 16px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .intro-banner {
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 5px; padding: 15px 18px; font-size: 0.88rem; color: #5c574e; line-height: 1.7;
+    }
+    .intro-banner strong { color: var(--text-main); }
+    .card {
+      position: relative; background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 4px; padding: 24px 22px; box-shadow: 0 2px 10px rgba(38, 36, 33, 0.03); overflow: hidden;
+    }
+    .card.hidden { display: none; }
+    .card-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-red); }
+    .card-header {
+      position: relative; display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #ede8dc;
+    }
+    .card-title-row { display: flex; align-items: flex-start; gap: 12px; z-index: 2; }
+    .num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 28px; padding: 0 6px; margin-top: 3px;
+      background: var(--accent-red-soft); color: var(--accent-red);
+      font-family: "Songti SC", "Noto Serif CJK SC", serif; font-weight: 700; font-size: 0.88rem;
+      border-radius: 3px; flex-shrink: 0;
+    }
+    .title-group { display: flex; flex-direction: column; }
+    .meta-cat { font-size: 0.74rem; color: var(--accent-red); font-weight: 600; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .card-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.36rem; font-weight: 700; color: var(--text-main); line-height: 1.35; letter-spacing: 0.02em;
+    }
+    .card-subtitle { font-size: 0.83rem; color: var(--text-muted); margin-top: 4px; }
+    .watermark-num {
+      position: absolute; top: -8px; right: -2px; font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.4rem; font-weight: 700; color: var(--watermark); line-height: 1;
+      user-select: none; pointer-events: none; z-index: 1;
+    }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 2px 8px;
+      border-radius: 3px; line-height: 1.4; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .tag-thesis { background: var(--accent-red-soft); color: var(--accent-red); margin-top: 3px; }
+    .tag-evidence { background: var(--tag-ev-bg); color: var(--tag-ev-text); }
+    .tag-case { background: var(--tag-case-bg); color: var(--tag-case-text); }
+    .tag-conclusion { background: var(--conc-border); color: #ffffff; margin-right: 6px; vertical-align: 1px; }
+    .section-block { margin-bottom: 18px; }
+    .thesis-row { display: flex; align-items: flex-start; gap: 10px; }
+    .thesis-text { font-size: 1.02rem; font-weight: 600; color: var(--text-main); line-height: 1.7; }
+    .quote-box {
+      background: var(--quote-bg); border-left: 3px solid var(--accent-red);
+      padding: 14px 16px; margin: 16px 0 20px; border-radius: 0 4px 4px 0;
+    }
+    .quote-text {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 0.96rem; color: #3a2e2b; line-height: 1.75;
+    }
+    .quote-src { margin-top: 8px; text-align: right; font-size: 0.8rem; color: var(--text-muted); }
+    .tag-header { margin-bottom: 10px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .bullet-list li {
+      position: relative; padding-left: 14px; font-size: 0.95rem; color: var(--text-body); line-height: 1.75;
+    }
+    .bullet-list li::before {
+      content: "·"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--text-main);
+    }
+    .bullet-list li strong { color: var(--text-main); font-weight: 600; }
+    .bullet-list li code {
+      background: #efeae0; padding: 1px 5px; border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; color: #8c382b;
+    }
+    .conclusion-box {
+      margin-top: 20px; background: var(--conc-bg); border-left: 3.5px solid var(--conc-border);
+      padding: 14px 16px; border-radius: 0 4px 4px 0;
+    }
+    .conclusion-text { display: inline; font-size: 0.96rem; font-weight: 600; color: #223329; line-height: 1.75; }
+    .empty-state {
+      display: none; text-align: center; padding: 40px 20px; background: var(--bg-card);
+      border: 1px solid var(--border-card); border-radius: 4px; color: var(--text-muted); font-size: 0.95rem;
+    }
+    .back-top-btn {
+      position: fixed; right: 18px; bottom: 22px; background: var(--accent-red); color: #fff;
+      border: none; border-radius: 4px; padding: 8px 12px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s; z-index: 950;
+    }
+    .back-top-btn.visible { opacity: 1; pointer-events: auto; }
+    .footer-note {
+      max-width: 780px; margin: 28px auto 0; padding: 0 16px; text-align: center;
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .card-title { font-size: 1.22rem; }
+      .watermark-num { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="nav-title-bar">
+        <div class="doc-title">[02] 《疼痛消除》 · 全书核心实操拆解</div>
+        <div class="doc-count" id="resultCount">共 8 篇</div>
+      </div>
+      <div class="controls-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="搜索部位或症状（如：腰酸、颈椎、肩胛、膝盖、足弓、骨盆、久坐、筋膜球）..." />
+        <div class="filter-pills" id="filterPills">
+          <button class="pill-btn active" data-filter="all">全书总览 (8篇)</button>
+          <button class="pill-btn" data-filter="康复总纲">康复总纲</button>
+          <button class="pill-btn" data-filter="下背与腰椎">下背与腰椎</button>
+          <button class="pill-btn" data-filter="骨盆与髋部">骨盆与髋部</button>
+          <button class="pill-btn" data-filter="肩颈与上背">肩颈与上背</button>
+          <button class="pill-btn" data-filter="胸椎旋转">胸椎旋转</button>
+          <button class="pill-btn" data-filter="膝关节养护">膝关节养护</button>
+          <button class="pill-btn" data-filter="足踝与步态">足踝与步态</button>
+          <button class="pill-btn" data-filter="日常体态管理">日常体态管理</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="cardsContainer">
+    <div class="intro-banner">
+      <strong>单书深度全集说明：</strong>本文件聚焦<strong>《疼痛消除》（皮特·埃戈斯库）</strong>，系统提炼全书 <strong>8 个核心知识点与 16 个现实生活事例</strong>。系统还原埃戈斯库运动康复法：四大承重关节力线原理、全身上中下段功能性纠偏动作序列与日常体态重塑。
+    </div>
+
+
+    <article class="card" data-chapter="康复总纲">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">壹</span>
+          <div class="title-group">
+            <div class="meta-cat">《疼痛消除》 · 康复总纲</div>
+            <h2 class="card-title">痛点非病灶：四大承重关节力线原理</h2>
+            <p class="card-subtitle">皮特·埃戈斯库 · 生物力学力线与代偿机制</p>
+          </div>
+        </div>
+        <div class="watermark-num">01</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">慢性腰背痛与肩颈僵硬大多不是局部“老化”，而是长期固定姿势导致踝、膝、髋、肩四大承重关节偏离垂直力线的结果。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“疼痛只是身体发出的求救信号，而不是疾病本身；疼痛出现的位置，极少是问题真正的根源。”</p>
+        <footer class="quote-src">—— 《疼痛消除》 · 第一章：运动功能与疼痛真相</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>关节力线连锁反应</strong>：人体踝、膝、髋、肩在垂直线上相互支撑。一旦足弓塌陷或骨盆前倾，上方的腰椎与颈椎就会像歪斜的积木一样被迫扭转代偿。</li>
+          <li><strong>肌肉代偿与局部缺血</strong>：持续紧张的代偿肌肉会挤压局部毛细血管，代谢废物堆积产生酸痛。单纯按摩痛点只能暂时止痛，必须同时松解过紧肌群并激活沉睡的稳定肌。</li>
+          <li><strong>疼痛红黄绿灯辨别法</strong>：肌肉拉伸时的微酸属于安全信号；一旦出现刺痛、麻木或关节卡顿感，说明已触及神经或韧带预警，必须立即停止。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：穿衣镜前3分钟全身力线自测</strong> —— 穿贴身衣物赤脚自然站立于全身镜前，闭眼原地踏步三下后站定睁眼：观察双脚脚尖是否对称朝前（单侧外八常提示同侧髋外旋肌过紧）、双肩是否一高一低、侧面看耳垂是否落在肩峰正上方。</li>
+          <li><strong>事例二：单侧鞋底磨损严重背后的代偿信号</strong> —— 翻看常穿运动鞋鞋底，若右脚后跟外侧明显比左侧磨得快，说明骨盆存在轻微旋转或单侧臀中肌无力，需优先恢复双侧髋关节对称活动度。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">哪里疼别只盯着哪里揉——学会从脚踝、骨盆和肩胛的整体排列找源头，分清肌肉酸胀与神经刺痛，你就能避开绝大多数盲目理疗。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="下背与腰椎">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">贰</span>
+          <div class="title-group">
+            <div class="meta-cat">《疼痛消除》 · 下背与腰椎</div>
+            <h2 class="card-title">久坐腰背劳损：静态背靠位重力复位</h2>
+            <p class="card-subtitle">皮特·埃戈斯库 · 骨盆归位与髂腰肌松解</p>
+          </div>
+        </div>
+        <div class="watermark-num">02</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">长期坐姿会让髂腰肌持续缩短并把腰椎向前拉扯；利用重力静态体位配合筋膜球定点按压，无需吃药即可释放深层腰肌痉挛。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“当骨盆重新回到水平中立位时，紧绷了一整天的竖脊肌和腰方肌才能真正收到‘可以下班休息’的神经指令。”</p>
+        <footer class="quote-src">—— 《疼痛消除》 · 下背部功能恢复序列</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>髂腰肌的双向牵拉机制</strong>：髂腰肌连接腰椎与大腿骨，久坐时处于缩短状态；一旦站起身，缩短的髂腰肌会狠狠向前拽动腰椎，引发起身瞬间的腰酸僵直。</li>
+          <li><strong>静态背靠位的神经抑制效应</strong>：将小腿平放在椅子上保持髋膝双90度仰卧，能彻底卸除重力对腰椎间盘的轴向压力，触发肌梭的交互抑制反射使腰肌自然放松。</li>
+          <li><strong>激痛点缺血性按压原理</strong>：用网球或筋膜球对肌肉硬结施加持续20～30秒的温和压力，松开后局部血管扩张冲刷走致痛代谢物。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：伏案或长途骑行/开车后腰部僵痛</strong> —— 仰卧在地板或瑜伽垫上，将小腿平放在椅子面（髋关节与膝关节均呈90度），双手掌心朝上自然打开静躺10分钟（静态背靠位），配合腹式深呼吸，让骨盆与腰椎在重力下自然归位。</li>
+          <li><strong>事例二：单侧腰眼酸胀（腰方肌劳损）</strong> —— 靠墙站立或仰卧，将筋膜球垫在肋骨下缘与骨盆上缘之间的肌肉软组织处（<strong>避开脊柱骨突</strong>），微调重心寻找酸胀点停留25秒，左右两侧交替处理。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">每天下班回家花10分钟做一次“小腿搭椅静态仰卧”，再用网球按压腰侧与臀部酸痛点——零成本卸掉全天脊柱压力，比周末突击按摩更管用。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="骨盆与髋部">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">叁</span>
+          <div class="title-group">
+            <div class="meta-cat">《疼痛消除》 · 骨盆与髋部</div>
+            <h2 class="card-title">唤醒休眠臀大肌：打破“死臀综合征”</h2>
+            <p class="card-subtitle">皮特·埃戈斯库 · 臀肌激活与旋转失衡矫正</p>
+          </div>
+        </div>
+        <div class="watermark-num">03</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">久坐不仅压迫坐骨神经，更让大脑逐渐忘记如何募集臀部发力，迫使腰椎与大腿后侧腘绳肌超负荷代偿。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“臀部是人体力量传递的中央枢纽；一旦臀肌休眠，每一次弯腰、迈步和跳跃都在偷偷磨损你的腰椎与膝盖。”</p>
+        <footer class="quote-src">—— 《疼痛消除》 · 髋关节功能激活序列</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>臀肌失忆与腘绳肌拉伤风险</strong>：髋部后伸本应由臀大肌主导，臀肌无力时腘绳肌被迫代偿，极易在跑步或急停时发生大腿后侧拉伤。</li>
+          <li><strong>死虫式对骨盆前倾的神经重塑</strong>：仰卧对侧手脚交替伸展，强迫腹横肌在四肢运动时锁住骨盆不前倾、腰部不离地。</li>
+          <li><strong>仰卧“4字”伸展释放梨状肌</strong>：脚踝搭在对侧膝盖上轻柔抱腿，能精准松解深层梨状肌，缓解假性坐骨神经臀腿酸麻。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：跑步或深蹲时感觉大腿前侧酸胀、臀部毫无感觉</strong> —— 训练前先做2组×15次“侧卧蚌式开合”（侧卧屈膝45度，双脚跟紧贴，靠臀部外侧发力缓缓打开上方膝盖，骨盆保持垂直地面不后倒），立刻唤醒臀中肌与臀大肌。</li>
+          <li><strong>事例二：改善久坐骨盆前倾（死虫式核心控制）</strong> —— 仰卧屈髋屈膝90度，双手垂直举向天花板，腰部紧贴垫面；吸气缓慢将右手与左脚同时向远端伸直（不触地），呼气收回，两侧交替12次。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">运动前先做一组蚌式开合与死虫式唤醒臀部和深层核心——让臀部重新承担发力重任，腰椎和膝盖的磨损立刻减半。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="肩颈与上背">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">肆</span>
+          <div class="title-group">
+            <div class="meta-cat">《疼痛消除》 · 肩颈与上背</div>
+            <h2 class="card-title">低头族颈肩救星：胸椎打开与肩胛归位</h2>
+            <p class="card-subtitle">皮特·埃戈斯库 · 胸椎活动度与头前引矫正</p>
+          </div>
+        </div>
+        <div class="watermark-num">04</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">头每前倾2.5厘米，颈椎承受的负荷就会翻倍；解决肩颈僵硬的关键在于松开胸前过紧的胸小肌，唤醒上背菱形肌与中下斜方肌。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“现代人的脖子之所以酸痛，是因为它在替僵硬的胸椎和前扣的肩膀干活。”</p>
+        <footer class="quote-src">—— 《疼痛消除》 · 颈部与上背部排列矫正</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>上交叉综合征力学失衡</strong>：低头看手机使胸大肌、胸小肌与上斜方肌过度紧张，而深层颈屈肌与菱形肌被拉长无力，形成圆肩驼背与头前引。</li>
+          <li><strong>胸椎旋转活动度代偿</strong>：胸椎本应负责躯干旋转与后伸，一旦胸椎因久坐僵死，颈椎与腰椎就必须超负荷扭转来弥补活动度。</li>
+          <li><strong>贴墙天使动作的本体感觉重塑</strong>：后背贴墙做手臂上举，能强迫大脑重新识别“双肩外展、下巴微收”的正确空间位置。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：长期用鼠标导致右肩胛内侧僵硬</strong> —— 靠墙站立，将筋膜球垫在脊柱与肩胛骨之间的酸痛点上，缓慢屈膝上下滚动30秒寻找激痛点，深呼吸停留20秒；随后用门框扶住小臂做弓步前倾，拉伸紧张的胸前肌群30秒。</li>
+          <li><strong>事例二：工间2分钟“贴墙收下巴与W字肩胛激活”</strong> —— 脚跟距墙10厘米，臀部、上背与后脑勺贴紧墙面，下巴水平向后微收（挤出双下巴感），双臂贴墙呈“W”形缓慢上下滑动12次，立刻缓解肩颈沉重。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">低头看手机一小时，起身靠墙做两组“水平收下巴+贴墙W字上举”——松开胸前、夹紧后背，颈椎就能瞬间卸掉十几斤的额外负重。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="胸椎旋转">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">伍</span>
+          <div class="title-group">
+            <div class="meta-cat">《疼痛消除》 · 胸椎旋转</div>
+            <h2 class="card-title">胸椎灵活度解锁：弓箭步转体与猫牛式</h2>
+            <p class="card-subtitle">皮特·埃戈斯库 · 打破躯干僵硬与呼吸受限</p>
+          </div>
+        </div>
+        <div class="watermark-num">05</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">胸椎就像生锈的铰链，一旦失去旋转和伸展能力，每次转身拿东西或挥拍打球都会硬生生拧伤腰椎。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“让胸椎重新学会旋转和伸展，你的呼吸会立刻变深，肩膀和下背部的紧绷感也会随之瓦解。”</p>
+        <footer class="quote-src">—— 《疼痛消除》 · 脊柱旋转与呼吸力学</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>关节相间理论（Joint-by-Joint）</strong>：人体关节遵循“灵活与稳定交替”规律——脚踝需灵活、膝盖需稳定、髋部需灵活、腰椎需稳定、胸椎需灵活。</li>
+          <li><strong>胸廓僵硬限制膈肌呼吸</strong>：含胸驼背会压迫肋骨活动度，迫使人改用浅快的“锁骨呼吸”，进一步加重斜方肌与颈部肌肉劳损。</li>
+          <li><strong>卧位翻书动作的安全性</strong>：侧卧固定下方膝盖后再打开上方手臂转体，能锁住骨盆与腰椎，确保旋转100%发生在胸椎段。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：打羽毛球、跑步或转身拿物前激活胸椎（侧卧翻书）</strong> —— 侧卧屈膝90度，下方手压住上方膝盖防止骨盆翻转，上方手臂从胸前画半圆向另一侧地板打开，眼睛跟随指尖转动并深吸一口气，停留3秒收回，每侧10次。</li>
+          <li><strong>事例二：晨起唤醒全脊柱节段（四足跪姿猫牛式）</strong> —— 双手双膝着地呈四角板凳状，吸气时沉腰抬头挺胸（牛式），呼气时用力推地拱背低头、肚脐贴向脊柱（猫式），缓慢流畅重复12次。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">记住“腰椎要稳、胸椎要活”：每天花三分钟做侧卧翻书和猫牛式，打开僵硬的胸廓，转身发力与深呼吸都会变得无比顺畅。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="膝关节养护">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">陆</span>
+          <div class="title-group">
+            <div class="meta-cat">《疼痛消除》 · 膝关节养护</div>
+            <h2 class="card-title">膝盖弹响与上下楼痛：静力靠墙蹲与内侧头激活</h2>
+            <p class="card-subtitle">皮特·埃戈斯库 · 髌骨轨迹与股四头肌平衡</p>
+          </div>
+        </div>
+        <div class="watermark-num">06</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">大多数非外伤性膝盖前侧疼痛源于股四头肌内外侧肌力不均导致髌骨滑动轨迹偏移；低冲击等长收缩能安全强化膝周韧带。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“膝盖是夹在脚踝和髋部之间的铰链关节——只要脚踝灵活、髋部有力，膝盖就能安享晚年。”</p>
+        <footer class="quote-src">—— 《疼痛消除》 · 膝关节生物力学与恢复</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>股内侧斜肌（VMO）的髌骨稳定作用</strong>：大腿内侧靠近膝盖的泪滴状肌肉负责把髌骨拉回正轨，无力时髌骨向外侧偏磨软骨引发上下楼刺痛。</li>
+          <li><strong>等长静力收缩的镇痛与强韧效应</strong>：维持固定角度的静态靠墙蹲能刺激肌腱胶原蛋白重塑，同时避免关节面反复摩擦。</li>
+          <li><strong>泡沫轴放松髂胫束的间接受益</strong>：松解大腿外侧过紧的阔筋膜张肌与髂胫束，能立刻减少对髌骨向外侧的拉扯力。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：爬山或上下楼梯后膝盖前侧酸痛（靠墙静蹲恢复）</strong> —— 后背紧贴墙面，双脚与肩同宽向前迈出一步，缓慢下滑至膝盖弯曲约45～60度（<strong>确保膝盖不超过脚尖且不痛的角度</strong>），重心均匀落在全脚掌，保持30～45秒为一组，每天3组。</li>
+          <li><strong>事例二：坐姿直腿抬高精准激活股内侧头</strong> —— 坐在椅子上伸直一条腿，脚尖用力向回勾并微微向外旋转15度，收紧大腿前侧肌肉将整条腿抬离椅面10厘米保持5秒后放下，每侧15次。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">膝盖不舒服时暂停跳绳和爬山，改用“无痛角度靠墙静蹲 + 脚尖微外旋直腿抬高”强化股内侧头，让髌骨重新回到平滑轨道上。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="足踝与步态">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">柒</span>
+          <div class="title-group">
+            <div class="meta-cat">《疼痛消除》 · 足踝与步态</div>
+            <h2 class="card-title">人体第一地基：足弓短足训练与小腿松解</h2>
+            <p class="card-subtitle">皮特·埃戈斯库 · 足弓塌陷与大脚趾控制</p>
+          </div>
+        </div>
+        <div class="watermark-num">07</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">双脚是人体唯一的地面接触点，足弓就像天然减震弹簧；足底筋膜紧绷或大脚趾失去独立抓地力，会把冲击力直接上传给膝盖与腰椎。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“不要把双脚终身囚禁在厚底软鞋里——唤醒足底小肌群的抓地本能，全身的平衡与爆发力都会随之觉醒。”</p>
+        <footer class="quote-src">—— 《疼痛消除》 · 足踝功能与步态矫正</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>足弓绞盘减震机制</strong>：迈步蹬地时大脚趾背伸会拉紧足底筋膜，使足弓自动拱起变硬形成推进杠杆；若大脚趾僵硬，足弓就会塌陷内旋。</li>
+          <li><strong>比目鱼肌与跟腱弹性关联</strong>：小腿深层的比目鱼肌过紧会限制脚踝向前折叠的角度，迫使人在下蹲或走路时提前踮脚或膝盖内扣。</li>
+          <li><strong>赤足本体感觉神经刺激</strong>：足底分布着数万个机械感受器，赤脚在平坦安全地面行走或用高尔夫球滚压足底能激活足踝反射。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：预防足底筋膜炎与改善扁平足倾向（短足训练）</strong> —— 坐姿赤脚平放地面，保持脚跟与五根脚趾紧贴地面不蜷曲，尝试用力将大脚趾球向脚后跟方向缩拢，使足弓内侧明显拱起，保持5秒放松，每组15次。</li>
+          <li><strong>事例二：久站或跑步后足底与小腿发紧松解</strong> —— 站立位将网球或筋膜球踩在足弓下方前后缓慢滚动1分钟；随后面对墙壁做“屈膝弓步顶墙拉伸”，后脚跟紧贴地面、微屈后膝感受小腿下端深层比目鱼肌的温和牵拉30秒。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">每天脱鞋做一分钟网球踩足底、练习大脚趾独立抓地与短足拱起——稳住人体最底层的地基，走路跑步都更轻盈省力。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="日常体态管理">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">捌</span>
+          <div class="title-group">
+            <div class="meta-cat">《疼痛消除》 · 日常体态管理</div>
+            <h2 class="card-title">环境胜过意志力：工位、车座与睡眠支撑调整</h2>
+            <p class="card-subtitle">皮特·埃戈斯库 · 办公、驾驶与睡姿微环境改造</p>
+          </div>
+        </div>
+        <div class="watermark-num">08</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">靠意志力提醒自己“挺直腰板”最多坚持五分钟；直接把显示器垫高、调整车座靠背角度并选对枕头，才能全天候保护脊柱。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“改变你每天待八个小时的椅子和屏幕高度，比你每周去一次理疗店有效十倍。”</p>
+        <footer class="quote-src">—— 《疼痛消除》 · 日常生活人体工学改造</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>视线平齐消除低头力矩</strong>：屏幕顶端与眼睛平齐，能使颈椎保持自然生理前凸，将头部受力从27公斤降至正常的5公斤。</li>
+          <li><strong>座椅微前倾与双脚踏实原则</strong>：臀部坐满椅面深处，腰后垫一个支撑靠垫维持腰椎前凸，双脚平踩地面（身高较矮者脚下垫脚踏板）。</li>
+          <li><strong>侧卧与仰卧枕头高度力学匹配</strong>：仰卧时枕头高度应为一拳左右（填满颈后空隙、下巴不仰起）；侧卧时枕头高度应等于单侧肩宽，保持颈椎与胸椎呈水平直线。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：笔记本电脑办公族零成本工位改造</strong> —— 用几本厚书或折叠支架把笔记本屏幕垫高至视线平齐，外接一套几十元的无线键盘鼠标；每专注工作45分钟定闹钟起身接水或靠墙站立1分钟，彻底打断久坐粘连。</li>
+          <li><strong>事例二：摩托车/汽车长途驾驶防腰酸坐姿校准</strong> —— 调整座椅使膝盖略低于或平齐髋关节，靠背角度调至100°～110°（切忌过度后仰躺着开车导致脖子前伸看路），腰部凹陷处垫一块薄毛巾卷提供持续支撑。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">把电脑屏幕垫高到视线平齐、给座椅腰部加个支撑垫、每45分钟起身活动一分钟——用环境设计替你守住体态防线。</p>
+      </div>
+    </article>
+
+    <div class="empty-state" id="emptyState">
+      未找到匹配该关键词或章节的卡片，请点击“全书总览”重置筛选。
+    </div>
+  </main>
+
+  <button class="back-top-btn" id="backTopBtn" title="返回顶部">↑ 顶部</button>
+  <footer class="footer-note">
+    普通人实用硬技能个人图书馆 · 第 02 册 · 离线单文件永久可用
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const pills = document.querySelectorAll(".pill-btn");
+      const cards = document.querySelectorAll(".card");
+      const emptyState = document.getElementById("emptyState");
+      const resultCount = document.getElementById("resultCount");
+      const progressBar = document.getElementById("progressBar");
+      const backTopBtn = document.getElementById("backTopBtn");
+      let currentChapter = "all";
+
+      function filterCards() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const ch = card.getAttribute("data-chapter");
+          const text = card.innerText.toLowerCase();
+          const matchCh = currentChapter === "all" || ch === currentChapter;
+          const matchText = !keyword || text.includes(keyword);
+          if (matchCh && matchText) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+        resultCount.textContent = `显示 ${visibleCount} / ${cards.length} 篇`;
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pills.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentChapter = btn.getAttribute("data-filter");
+          filterCards();
+        });
+      });
+      searchInput.addEventListener("input", filterCards);
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + "%";
+        if (scrollTop > 400) backTopBtn.classList.add("visible");
+        else backTopBtn.classList.remove("visible");
+      });
+      backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>07 《Python编程快速上手》 · 全书核心知识点实操拆解</title>
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-card: #fcfbf7;
+      --bg-header: rgba(244, 241, 234, 0.95);
+      --border-card: #e5dfd2;
+      --accent-red: #b84a39;
+      --accent-red-soft: #f6e7e3;
+      --quote-bg: #f7ede9;
+      --tag-ev-bg: #eae7df;
+      --tag-ev-text: #59544b;
+      --tag-case-bg: #f3ead8;
+      --tag-case-text: #855c1e;
+      --conc-bg: #edf1ed;
+      --conc-border: #3d6b52;
+      --text-main: #262421;
+      --text-body: #3b3833;
+      --text-muted: #8a8377;
+      --watermark: #f1ede2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+    .progress-track {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      background: rgba(184, 74, 57, 0.12); z-index: 1000;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--accent-red); transition: width 0.1s ease-out;
+    }
+    .top-nav {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--bg-header);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-card);
+      padding: 11px 16px;
+    }
+    .nav-inner { max-width: 780px; margin: 0 auto; }
+    .nav-title-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 8px;
+    }
+    .doc-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.03em;
+    }
+    .doc-count { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; font-weight: 600; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-input {
+      flex: 1 1 200px; padding: 6px 12px; font-size: 0.84rem;
+      border: 1px solid #d9d1c3; border-radius: 5px; background: #fffdf9;
+      color: var(--text-main); outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent-red); }
+    .filter-pills {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      border: 1px solid #dcd5c7; background: #faf8f2; color: #5c574e;
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 4px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent-red); color: var(--accent-red); }
+    .pill-btn.active {
+      background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; font-weight: 600;
+    }
+    .container {
+      max-width: 780px; margin: 20px auto 0; padding: 0 16px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .intro-banner {
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 5px; padding: 15px 18px; font-size: 0.88rem; color: #5c574e; line-height: 1.7;
+    }
+    .intro-banner strong { color: var(--text-main); }
+    .card {
+      position: relative; background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 4px; padding: 24px 22px; box-shadow: 0 2px 10px rgba(38, 36, 33, 0.03); overflow: hidden;
+    }
+    .card.hidden { display: none; }
+    .card-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-red); }
+    .card-header {
+      position: relative; display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #ede8dc;
+    }
+    .card-title-row { display: flex; align-items: flex-start; gap: 12px; z-index: 2; }
+    .num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 28px; padding: 0 6px; margin-top: 3px;
+      background: var(--accent-red-soft); color: var(--accent-red);
+      font-family: "Songti SC", "Noto Serif CJK SC", serif; font-weight: 700; font-size: 0.88rem;
+      border-radius: 3px; flex-shrink: 0;
+    }
+    .title-group { display: flex; flex-direction: column; }
+    .meta-cat { font-size: 0.74rem; color: var(--accent-red); font-weight: 600; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .card-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.36rem; font-weight: 700; color: var(--text-main); line-height: 1.35; letter-spacing: 0.02em;
+    }
+    .card-subtitle { font-size: 0.83rem; color: var(--text-muted); margin-top: 4px; }
+    .watermark-num {
+      position: absolute; top: -8px; right: -2px; font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.4rem; font-weight: 700; color: var(--watermark); line-height: 1;
+      user-select: none; pointer-events: none; z-index: 1;
+    }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 2px 8px;
+      border-radius: 3px; line-height: 1.4; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .tag-thesis { background: var(--accent-red-soft); color: var(--accent-red); margin-top: 3px; }
+    .tag-evidence { background: var(--tag-ev-bg); color: var(--tag-ev-text); }
+    .tag-case { background: var(--tag-case-bg); color: var(--tag-case-text); }
+    .tag-conclusion { background: var(--conc-border); color: #ffffff; margin-right: 6px; vertical-align: 1px; }
+    .section-block { margin-bottom: 18px; }
+    .thesis-row { display: flex; align-items: flex-start; gap: 10px; }
+    .thesis-text { font-size: 1.02rem; font-weight: 600; color: var(--text-main); line-height: 1.7; }
+    .quote-box {
+      background: var(--quote-bg); border-left: 3px solid var(--accent-red);
+      padding: 14px 16px; margin: 16px 0 20px; border-radius: 0 4px 4px 0;
+    }
+    .quote-text {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 0.96rem; color: #3a2e2b; line-height: 1.75;
+    }
+    .quote-src { margin-top: 8px; text-align: right; font-size: 0.8rem; color: var(--text-muted); }
+    .tag-header { margin-bottom: 10px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .bullet-list li {
+      position: relative; padding-left: 14px; font-size: 0.95rem; color: var(--text-body); line-height: 1.75;
+    }
+    .bullet-list li::before {
+      content: "·"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--text-main);
+    }
+    .bullet-list li strong { color: var(--text-main); font-weight: 600; }
+    .bullet-list li code {
+      background: #efeae0; padding: 1px 5px; border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; color: #8c382b;
+    }
+    .conclusion-box {
+      margin-top: 20px; background: var(--conc-bg); border-left: 3.5px solid var(--conc-border);
+      padding: 14px 16px; border-radius: 0 4px 4px 0;
+    }
+    .conclusion-text { display: inline; font-size: 0.96rem; font-weight: 600; color: #223329; line-height: 1.75; }
+    .empty-state {
+      display: none; text-align: center; padding: 40px 20px; background: var(--bg-card);
+      border: 1px solid var(--border-card); border-radius: 4px; color: var(--text-muted); font-size: 0.95rem;
+    }
+    .back-top-btn {
+      position: fixed; right: 18px; bottom: 22px; background: var(--accent-red); color: #fff;
+      border: none; border-radius: 4px; padding: 8px 12px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s; z-index: 950;
+    }
+    .back-top-btn.visible { opacity: 1; pointer-events: auto; }
+    .footer-note {
+      max-width: 780px; margin: 28px auto 0; padding: 0 16px; text-align: center;
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .card-title { font-size: 1.22rem; }
+      .watermark-num { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="nav-title-bar">
+        <div class="doc-title">[07] 《Python编程快速上手》 · 全书核心实操拆解</div>
+        <div class="doc-count" id="resultCount">共 8 篇</div>
+      </div>
+      <div class="controls-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="搜索效率与工具关键词（如：自动化、正则、重命名、Excel、PDF、离线、HTML、备份、AI）..." />
+        <div class="filter-pills" id="filterPills">
+          <button class="pill-btn active" data-filter="all">全书总览 (8篇)</button>
+          <button class="pill-btn" data-filter="自动化思维">自动化思维</button>
+          <button class="pill-btn" data-filter="文本清洗">文本清洗</button>
+          <button class="pill-btn" data-filter="文件批处理">文件批处理</button>
+          <button class="pill-btn" data-filter="表格自动化">表格自动化</button>
+          <button class="pill-btn" data-filter="文档批处理">文档批处理</button>
+          <button class="pill-btn" data-filter="离线微工具">离线微工具</button>
+          <button class="pill-btn" data-filter="数据安全">数据安全</button>
+          <button class="pill-btn" data-filter="人机协作">人机协作</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="cardsContainer">
+    <div class="intro-banner">
+      <strong>单书深度全集说明：</strong>本文件聚焦<strong>《Python编程快速上手》（阿尔·斯威加特）</strong>，系统提炼全书 <strong>8 个核心知识点与 16 个现实生活事例</strong>。提炼普通人可落地的自动化思维、正则文本清洗、批量文件整理、表格合并、单文件离线HTML微工具及3-2-1数据安全归档。
+    </div>
+
+
+    <article class="card" data-chapter="自动化思维">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">壹</span>
+          <div class="title-group">
+            <div class="meta-cat">《Python编程快速上手》 · 自动化思维</div>
+            <h2 class="card-title">消除机械重复：识别高价值自动化场景</h2>
+            <p class="card-subtitle">阿尔·斯威加特 · 高价值重复劳动识别</p>
+          </div>
+        </div>
+        <div class="watermark-num">01</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">普通人学一点脚本或极简工具思维，目的不是转行当程序员，而是把人生从复制粘贴、手动改名和机械统计中解放出来。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“如果你发现自己正在电脑前重复执行同一套机械操作超过十次，就该停下来让计算机替你干活——人的大脑是用来思考的，不是用来当人肉搬运工的。”</p>
+        <footer class="quote-src">—— 《Python编程快速上手》 · 自动化思维导论</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>高频低复杂度任务最值得自动化</strong>：批量重命名数百张照片、合并几十份表格、从PDF提取特定字段、定时备份文件夹，这类任务规则固定但极耗心神，自动化后准确率可达100%。</li>
+          <li><strong>人肉操作疲劳误差定律</strong>：人在连续处理超过50条重复数据时，注意力下降导致粘贴错行、漏算漏改的概率急剧上升，而脚本零疲劳且可瞬间复验。</li>
+          <li><strong>自然语言成为新时代“编译器”</strong>：如今普通人无需死记复杂语法，只需清晰描述“输入什么格式、按什么规则处理、输出什么结果”，即可借助AI生成可运行的本地小工具。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：用“输入-规则-输出”三段式向AI描述自动化需求</strong> —— 遇到繁琐杂活时，不笼统说“帮我写个代码”，而是清晰写出：①输入文件格式与列名（如当前文件夹下有30个结构相同的Excel表）；②具体处理规则（按姓名合并、计算总分并按降序排名）；③期望输出文件名称与格式，一次生成即可运行。</li>
+          <li><strong>事例二：建立个人“自动化灵感备忘录”</strong> —— 每当在电脑前感到“这个操作好烦、又要重复几十遍”时，立刻记下这个痛点，周末花15分钟用脚本或表格公式彻底消灭它。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">下次准备在电脑前机械复制粘贴超过十遍时，先强迫自己停下三分钟——把重复规则写清楚交给脚本或公式批量处理，把省下的生命留给运动与阅读。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="文本清洗">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">贰</span>
+          <div class="title-group">
+            <div class="meta-cat">《Python编程快速上手》 · 文本清洗</div>
+            <h2 class="card-title">模式匹配批量清洗：从杂乱文本秒提关键信息</h2>
+            <p class="card-subtitle">阿尔·斯威加特 · 正则表达式模式匹配提取</p>
+          </div>
+        </div>
+        <div class="watermark-num">02</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">面对微信群接龙发来的格式五花八门的报名信息或几万字杂乱文档，模式匹配（正则表达式）能在1秒内精准抓取所有手机号、日期或特定编号。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“正则表达式就像文本世界里的精密磁铁——无论数据埋在多杂乱的段落里，只要描述出它的字符规律就能瞬间吸出来。”</p>
+        <footer class="quote-src">—— 《Python编程快速上手》 · 第七章：模式匹配与正则表达式</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>规律抽象替代逐行人工复制</strong>：中国大陆11位手机号（1开头+10位数字）、日期（4位年+月+日）、邮箱均有固定字符特征，可一键全量提取。</li>
+          <li><strong>标准数据格式归一化</strong>：不同人填写的日期（2026.5.1 / 2026/05/01 / 2026年5月1日）经过模式替换可统一为标准 `2026-05-01`，方便后续排序统计。</li>
+          <li><strong>剪贴板即时处理工作流</strong>：结合剪贴板读写（如 `pyperclip`），复制杂乱文本后运行脚本即可直接把清洗干净的表格数据写回剪贴板粘贴进Excel。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：一键整理微信群接龙报名名单</strong> —— 活动报名接龙常出现“1. 张三 13800138000 100米跑”“2 李四-电话13912345678-跳远”等混乱格式；利用模式匹配提取“中文姓名 + 11位手机号 + 项目关键词”，直接输出干净的三列CSV表格导入Excel。</li>
+          <li><strong>事例二：批量统一文档中的错别字或日期编号格式</strong> —— 在支持正则替换的编辑器（如VS Code或Word通配符）中，用一条替换规则瞬间修正全篇上百处不规范标点或编号。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">遇到杂乱无章的名单或长文本提取，绝不逐行肉眼复制粘贴——用模式匹配规则一键提取并归一化格式，三秒搞定且零错漏。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="文件批处理">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">叁</span>
+          <div class="title-group">
+            <div class="meta-cat">《Python编程快速上手》 · 文件批处理</div>
+            <h2 class="card-title">文件与文件夹批处理：百张照片秒级规范重命名</h2>
+            <p class="card-subtitle">阿尔·斯威加特 · 批量重命名与目录自动归类</p>
+          </div>
+        </div>
+        <div class="watermark-num">03</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">混乱的桌面与“新建文件夹(3)”会严重消耗寻找资料的精力；通过批量重命名与按后缀/日期自动归档脚本，让所有文件井然有序。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“好的文件命名本身就是最好的搜索引擎——看到文件名就知道日期、主题和版本号，根本不需要逐个点开预览。”</p>
+        <footer class="quote-src">—— 《Python编程快速上手》 · 第九、十章：读写与组织文件</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>机器友好型通用文件命名公式</strong>：`YYYYMMDD_项目主题_核心内容_v1.扩展名`（如 `20261203_运动会编排_秩序册_v1.xlsx`），按名称排序即自动按时间顺序排列。</li>
+          <li><strong>试运行（Dry-Run）安全防误删原则</strong>：编写任何批量重命名或移动文件脚本时，先用 `print()` 打印出“原文件名 -> 新文件名”核对无误后，再取消注释执行实际修改。</li>
+          <li><strong>按文件扩展名自动分拣下载文件夹</strong>：脚本可自动扫描杂乱的“下载”目录，将 `.pdf`、`.xlsx`、`.jpg`、`.zip` 分别归入对应子文件夹。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：活动或教学照片/视频批量按序重命名</strong> —— 手机或相机导出的几百个 `IMG_4021.JPG` 文件，用 `os` / `pathlib` 脚本按拍摄时间排序并批量重命名为 `20261015_田径队训练_001.jpg` 至 `200.jpg`，日后查找与汇报一秒定位。</li>
+          <li><strong>事例二：一键清理电脑“下载”文件夹垃圾与归档</strong> —— 运行目录分拣脚本，自动把超过30天未动的安装包归档，把文档、表格、图片分类移入对应文件夹，保持下载目录清爽。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">坚持“YYYYMMDD_主题_版本”命名规范，批量改名前先打印预览再执行——有序的数字桌面能极大降低日常工作内耗。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="表格自动化">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">肆</span>
+          <div class="title-group">
+            <div class="meta-cat">《Python编程快速上手》 · 表格自动化</div>
+            <h2 class="card-title">Excel表格自动化：几十份分表一键合并与自动评级</h2>
+            <p class="card-subtitle">阿尔·斯威加特 · 多表合并与自动评分统计</p>
+          </div>
+        </div>
+        <div class="watermark-num">04</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">在学校体测统计、财务报销汇总或日常数据分析中，手动复制几十个工作表不仅耗时还极易错行；用脚本或公式自动化能把半天工作压缩至3秒。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“把数据录入表、计算规则表与最终展示汇总表分离——源数据只录入一次，所有排名、评级和图表全自动联动生成。”</p>
+        <footer class="quote-src">—— 《Python编程快速上手》 · 第十三章：处理Excel电子表格</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>源数据一维表结构铁律</strong>：原始数据表严禁合并单元格或插入小计行，每一行代表一条独立记录，才能无缝对接自动化汇总与透视分析。</li>
+          <li><strong>跨表批量遍历读取机制</strong>：利用 `openpyxl` 或 `pandas` 遍历文件夹内所有 `.xlsx` 文件，自动提取指定列并纵向拼接成总表，同时标记来源文件名防串行。</li>
+          <li><strong>条件格式与异常值自动标红</strong>：在自动化生成汇总表时顺便设定阈值规则（如缺考、超出正常范围的异常数值自动标红），一秒定位问题数据。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：全校或全班体测/成绩多表自动汇总与等级评定</strong> —— 各班提交独立Excel分表后，运行汇总脚本一键合并全年级300名学生数据，自动匹配评分标准表算出单项得分、总分、优秀/良好/及格等级及班级排名，输出带样式的多工作表报告。</li>
+          <li><strong>事例二：月度账单多平台对账合并</strong> —— 将微信账单CSV与支付宝账单CSV自动清洗统一列名（时间、收支类型、商户、金额、分类），合并生成个人月度收支总表。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">源数据表绝不合并单元格，多份分表用脚本一键纵向拼接，计算与评级全交给公式或代码——彻底告别加班复制粘贴表格。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="文档批处理">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">伍</span>
+          <div class="title-group">
+            <div class="meta-cat">《Python编程快速上手》 · 文档批处理</div>
+            <h2 class="card-title">PDF与Word批处理：批量生成证书通知与提取文献</h2>
+            <p class="card-subtitle">阿尔·斯威加特 · PDF提取合并与Word批量生成</p>
+          </div>
+        </div>
+        <div class="watermark-num">05</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">需要给几十人生成格式相同的通知单、奖状或合同，或者从几十份PDF报告中提取目录与关键页，用批处理工具几秒即可全部生成。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“把固定不变的文档排版做成带占位符的模板，把变化的人名和数据放进表格，程序就能为你批量印制出几百份零差错的正式文档。”</p>
+        <footer class="quote-src">—— 《Python编程快速上手》 · 第十五章：处理PDF和Word文档</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>“Word模板 + Excel名单”邮件合并逻辑</strong>：在 `.docx` 模板中标好 `{{姓名}}`、`{{项目}}`、`{{成绩}}` 字段，脚本读取名单逐行替换并保存为独立文件。</li>
+          <li><strong>PDF无损拆分、合并与加密</strong>：无需上传敏感文件到充满收费套路的在线PDF网站，本地脚本即可实现指定页码提取、多文件合并与加水印。</li>
+          <li><strong>文献摘要批量提取归档</strong>：批量读取本地文件夹内所有PDF文献的标题、首页摘要与页数，自动生成一份可检索的文献索引总表。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：批量生成学生奖状、参赛证或活动通知单</strong> —— 设计好一张排版美观的Word模板，读取Excel获奖名单后批量生成几十份独立Word/PDF文件，直接批量打印，零错别字。</li>
+          <li><strong>事例二：本地离线合并多份扫描件并调整页面顺序</strong> —— 办理证件或提交课题申报材料时，用本地脚本把零散的身份证扫描PDF、申报书PDF与佐证材料按指定顺序无损合并为单一PDF文件。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">拒绝把个人敏感文档上传到陌生收费转换网站——本地模板批量套打与PDF无损合并，安全、免费且效率惊人。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="离线微工具">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">陆</span>
+          <div class="title-group">
+            <div class="meta-cat">《Python编程快速上手》 · 离线微工具</div>
+            <h2 class="card-title">零依赖单文件工具：打造个人无广告离线百宝箱</h2>
+            <p class="card-subtitle">阿尔·斯威加特 · 单文件HTML+LocalStorage架构</p>
+          </div>
+        </div>
+        <div class="watermark-num">06</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">把常用计算器、计时器、记账本或资料检索封装成单个离线HTML网页，不依赖网络、无开屏广告、数据存在本地，跨手机电脑打开即用。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“最趁手的工具永远是为你自己的具体工作流量身定制的——不求功能大而全，但求打开即用、零干扰、零学习成本。”</p>
+        <footer class="quote-src">—— 《Python编程快速上手》 · 构建实用微工具原则</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>商业App的注意力收割陷阱</strong>：市面上的免费记账、打卡、日程工具普遍充斥开屏广告、付费弹窗与社交推送，反而消耗使用者的专注力。</li>
+          <li><strong>HTML + LocalStorage 永久离线架构</strong>：浏览器原生支持的本地存储（LocalStorage）配合JSON导入导出备份，无需安装任何软件或服务器，一个几十KB的HTML文件即可实现完整数据管理。</li>
+          <li><strong>全平台无缝跨端迁移</strong>：同一份单文件HTML放在手机本地、电脑桌面或个人GitHub仓库中，任何设备用浏览器双击即可运行，永不过期停服。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：搭建个人每日开销与油耗统计离线页</strong> —— 定制一个只有“日期、金额/油量、里程数、备注”四个输入框的极简HTML页面，自动计算百公里油耗与月度开支曲线，支持一键导出CSV/JSON备份到手机文件夹，彻底告别商业软件广告。</li>
+          <li><strong>事例二：搭建工作专用编排/训练计时小工具</strong> —— 针对日常高频场景（如运动会赛程分组编排、间隔训练倒计时器、读书笔记标签检索），定制专属单文件网页，打开即用、界面干净。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">少下载那些满屏广告的商业App，学会用“单文件离线HTML + 本地存储 + JSON导出备份”的思路为自己定制小工具——简单、干净、永远属于你自己。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="数据安全">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">柒</span>
+          <div class="title-group">
+            <div class="meta-cat">《Python编程快速上手》 · 数据安全</div>
+            <h2 class="card-title">数字资产防丢铁律：3-2-1备份法与Git仓库托管</h2>
+            <p class="card-subtitle">阿尔·斯威加特 · 3-2-1备份法则与Git版本管理</p>
+          </div>
+        </div>
+        <div class="watermark-num">07</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">电脑硬盘损坏或手机意外丢失随时可能发生；重要教研成果、自制工具与家庭证件扫描件必须坚持“本地+云端仓库”多副本保护。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“在电脑硬盘突然损坏的那一刻，你才会明白：没有做过异地备份的文件，本质上只是暂时借存在硬盘上的幻影。”</p>
+        <footer class="quote-src">—— 《Python编程快速上手》 · 工程化数据安全规范</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>3-2-1数据安全黄金法则</strong>：重要个人成果至少保留3份副本、存储在2种不同介质（如电脑硬盘+U盘/手机）上，其中至少1份异地/云端保存。</li>
+          <li><strong>文本与HTML代码的版本回溯优势</strong>：把自制HTML微工具与Markdown读书笔记托管在私有GitHub仓库中，不仅永久免费云端保存，还能随时回退到任意历史修改版本。</li>
+          <li><strong>敏感秘钥物理隔离原则</strong>：任何个人令牌（Token）、密码或身份证扫描件绝不写入公开网页代码或公共聊天窗口，本地加密保存。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：搭建个人私有GitHub实战工具与知识库</strong> —— 在GitHub创建一个私有仓库（Private Repository），按文件夹分类上传自己定制的离线HTML工具（油耗记账、体测工具、书籍拆解手册），手机和电脑随时打开网页就能查看或下载最新版本。</li>
+          <li><strong>事例二：重要家庭证件电子化加密归档</strong> —— 将身份证、户口本、毕业证、房产证及车辆保单扫描为清晰PDF，打包成带强密码的加密压缩包，同时存放在电脑硬盘与私有网盘中，外出办事随时手机调取。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">重要文件坚持“本地硬盘 + 随身设备 + 云端仓库”三处备份，自制HTML工具放进私有GitHub仓库——永不丢失任何心血积累。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="人机协作">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">捌</span>
+          <div class="title-group">
+            <div class="meta-cat">《Python编程快速上手》 · 人机协作</div>
+            <h2 class="card-title">驾驭AI时代新生产力：结构化需求拆解与结果核验</h2>
+            <p class="card-subtitle">阿尔·斯威加特 · 提示词工程与多模型交叉验证</p>
+          </div>
+        </div>
+        <div class="watermark-num">08</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">AI时代最稀缺的能力不是背诵语法，而是精准定义现实痛点、把复杂任务拆解为清晰步骤，并对AI输出的代码与结论进行边界测试。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“人工智能可以瞬间生成一百行代码，但只有真正站在现实泥泞里解决过问题的人，才知道哪一行在边界条件下会报错。”</p>
+        <footer class="quote-src">—— 《Python编程快速上手》 · 调试与工程化思维</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>最小可行原型（MVP）迭代法</strong>：做复杂工具时先让AI把核心功能跑通（第一版），亲手测试发现细节痛点后再逐步追加筛选、导出或美化功能，避免一次提二十个需求导致逻辑混乱。</li>
+          <li><strong>极端边界测试用例思维</strong>：测试自制工具时故意输入空值、超大数字、特殊字符或中文标点，确保程序在现实复杂输入下不会崩溃。</li>
+          <li><strong>多模型交叉比对消除幻觉</strong>：涉及专业技术规范、法律条款或复杂算法时，用两家不同AI模型交叉核对并对照一手官方文档。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：两步法定制完美贴合个人习惯的离线工具</strong> —— 第一步先要求“生成一个包含核心输入、计算与列表展示的单文件离线HTML，保证零报错”；试用两天发现需要搜索和导出后，第二步再要求“在保留原有数据兼容性的前提下，增加关键词搜索与JSON备份导出按钮”。</li>
+          <li><strong>事例二：报错信息直接复制排障法</strong> —— 运行脚本遇到报错时，不要只说“运行不了”，直接把完整的红色报错堆栈信息复制给AI，通常十秒内就能精准定位缺失依赖或路径格式问题。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">把大需求拆成“先跑通核心、再迭代细节”的两步走，亲手拿真实数据测试边界——你就是自己工作流里最强的产品经理与架构师。</p>
+      </div>
+    </article>
+
+    <div class="empty-state" id="emptyState">
+      未找到匹配该关键词或章节的卡片，请点击“全书总览”重置筛选。
+    </div>
+  </main>
+
+  <button class="back-top-btn" id="backTopBtn" title="返回顶部">↑ 顶部</button>
+  <footer class="footer-note">
+    普通人实用硬技能个人图书馆 · 第 07 册 · 离线单文件永久可用
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const pills = document.querySelectorAll(".pill-btn");
+      const cards = document.querySelectorAll(".card");
+      const emptyState = document.getElementById("emptyState");
+      const resultCount = document.getElementById("resultCount");
+      const progressBar = document.getElementById("progressBar");
+      const backTopBtn = document.getElementById("backTopBtn");
+      let currentChapter = "all";
+
+      function filterCards() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const ch = card.getAttribute("data-chapter");
+          const text = card.innerText.toLowerCase();
+          const matchCh = currentChapter === "all" || ch === currentChapter;
+          const matchText = !keyword || text.includes(keyword);
+          if (matchCh && matchText) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+        resultCount.textContent = `显示 ${visibleCount} / ${cards.length} 篇`;
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pills.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentChapter = btn.getAttribute("data-filter");
+          filterCards();
+        });
+      });
+      searchInput.addEventListener("input", filterCards);
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + "%";
+        if (scrollTop > 400) backTopBtn.classList.add("visible");
+        else backTopBtn.classList.remove("visible");
+      });
+      backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

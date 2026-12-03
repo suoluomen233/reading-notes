@@ -446,6 +446,64 @@
         font-size: 2.8rem;
       }
     }
+
+    /* —— 单篇正文入口 —— */
+    .card-title a {
+      color: inherit;
+      text-decoration: none;
+      background-image: linear-gradient(transparent 92%, rgba(160, 120, 70, .35) 92%);
+    }
+    .card-title a:hover { background-image: linear-gradient(transparent 60%, rgba(160, 120, 70, .3) 60%); }
+    .read-more {
+      margin: 22px 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .read-more a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border: 1px solid var(--border-card);
+      border-radius: 999px;
+      background: #fff;
+      color: #6b4f2a;
+      font-size: .92rem;
+      letter-spacing: .02em;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .read-more a:hover {
+      transform: translateY(-1px);
+      border-color: #c9a87c;
+      box-shadow: 0 4px 14px rgba(120, 90, 50, .12);
+    }
+    .read-more .rm-note { font-size: .82rem; color: #999; letter-spacing: .02em; }
+
+    .single-index {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 26px 0 6px;
+      padding: 14px 18px;
+      border: 1px dashed var(--border-card);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .55);
+    }
+    .si-label { font-size: .84rem; color: #8a7a63; letter-spacing: .08em; }
+    .si-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .si-links a {
+      width: 30px; height: 30px; line-height: 30px;
+      text-align: center; border-radius: 50%;
+      font-size: .82rem; text-decoration: none;
+      color: #6b4f2a; background: #fff;
+      border: 1px solid var(--border-card);
+      transition: background .18s ease, color .18s ease;
+    }
+    .si-links a:hover { background: #6b4f2a; color: #fff; border-color: #6b4f2a; }
   </style>
 </head>
 <body>
@@ -479,7 +537,12 @@
   </header>
 
   <main class="container" id="cardsContainer">
-    <div class="intro-banner">
+        <nav class="single-index" aria-label="十章单页索引">
+      <span class="si-label">单页直达</span>
+      <div class="si-links"><a href="01-prison-fitness.html">01</a><a href="02-pain-relief.html">02</a><a href="03-home-repair.html">03</a><a href="04-motorcycle-riding.html">04</a><a href="05-salt-fat-acid-heat.html">05</a><a href="06-food-truth.html">06</a><a href="07-python-automation.html">07</a><a href="08-asking-questions.html">08</a><a href="09-money-for-kids.html">09</a><a href="10-negotiation.html">10</a></div>
+    </nav>
+
+<div class="intro-banner">
       <strong>知行合一阅读提示：</strong>认知如果只停留在头脑里，就只是廉价的信息噪音；只有转化为能解决具体生活痛点的动作与工具，才成为别人拿不走的护城河。每篇均按<strong>「论点 — 原著精粹 — 底层论据 — 现实事例 — 行动结论」</strong>结构拆解，支持离线永久保存与检索。
     </div>
 
@@ -491,7 +554,7 @@
           <span class="num-badge">壹</span>
           <div class="title-group">
             <div class="meta-cat">身体维护</div>
-            <h2 class="card-title">渐进式自重训练与关节强化</h2>
+            <h2 class="card-title"><a href="01-prison-fitness.html">渐进式自重训练与关节强化</a></h2>
             <p class="card-subtitle">《囚徒健身》 · 保罗·威德</p>
           </div>
         </div>
@@ -535,6 +598,7 @@
         <span class="tag tag-conclusion">结论</span>
         <p class="conclusion-text">不追逐一次性力竭的汗水，把动作做慢、做标准，从最基础的退阶动作稳步推进——强韧的关节和可控的体重，是人到中年最硬的底气。</p>
       </div>
+          <p class="read-more"><a href="01-prison-fitness.html">阅读本篇全文 →</a><span class="rm-note">01 / 10</span></p>
     </article>
     
 
@@ -545,7 +609,7 @@
           <span class="num-badge">贰</span>
           <div class="title-group">
             <div class="meta-cat">身体维护</div>
-            <h2 class="card-title">痛点非病灶：体态失衡与自我松解</h2>
+            <h2 class="card-title"><a href="02-pain-relief.html">痛点非病灶：体态失衡与自我松解</a></h2>
             <p class="card-subtitle">《疼痛消除》 · 皮特·埃戈斯库</p>
           </div>
         </div>
@@ -589,6 +653,7 @@
         <span class="tag tag-conclusion">结论</span>
         <p class="conclusion-text">腰疼别只盯着腰揉，肩酸别只靠贴膏药——先用筋膜球释放过紧的代偿肌肉，再用低负荷动作唤醒深层稳定肌，等于为自己配了一位随身康复师。</p>
       </div>
+          <p class="read-more"><a href="02-pain-relief.html">阅读本篇全文 →</a><span class="rm-note">02 / 10</span></p>
     </article>
     
 
@@ -599,7 +664,7 @@
           <span class="num-badge">叁</span>
           <div class="title-group">
             <div class="meta-cat">居家维修</div>
-            <h2 class="card-title">家庭水电排障与五金通用法则</h2>
+            <h2 class="card-title"><a href="03-home-repair.html">家庭水电排障与五金通用法则</a></h2>
             <p class="card-subtitle">《家庭维修全书》 · 美国《读者文摘》编著</p>
           </div>
         </div>
@@ -643,6 +708,7 @@
         <span class="tag tag-conclusion">结论</span>
         <p class="conclusion-text">家里常备一套基础工具（测电笔、活动扳手、螺丝刀套装、生料带、绝缘胶布），遇事先关水电总阀、拍照记录拆解顺序——动一次手，你就彻底摆脱了对上门维修的焦虑。</p>
       </div>
+          <p class="read-more"><a href="03-home-repair.html">阅读本篇全文 →</a><span class="rm-note">03 / 10</span></p>
     </article>
     
 
@@ -653,7 +719,7 @@
           <span class="num-badge">肆</span>
           <div class="title-group">
             <div class="meta-cat">机械维保</div>
-            <h2 class="card-title">车辆行前点检与日常机械养护</h2>
+            <h2 class="card-title"><a href="04-motorcycle-riding.html">车辆行前点检与日常机械养护</a></h2>
             <p class="card-subtitle">《精通摩托车骑行》 · 戴维·霍夫</p>
           </div>
         </div>
@@ -697,6 +763,7 @@
         <span class="tag tag-conclusion">结论</span>
         <p class="conclusion-text">不盲信“车到山前必有路”，每次出发前花三分钟绕车检查胎压、油液与刹车——懂一点基础机械逻辑，人在路上才真正拥有自由。</p>
       </div>
+          <p class="read-more"><a href="04-motorcycle-riding.html">阅读本篇全文 →</a><span class="rm-note">04 / 10</span></p>
     </article>
     
 
@@ -707,7 +774,7 @@
           <span class="num-badge">伍</span>
           <div class="title-group">
             <div class="meta-cat">饮食自主</div>
-            <h2 class="card-title">脱离菜谱的四大底层烹饪元素</h2>
+            <h2 class="card-title"><a href="05-salt-fat-acid-heat.html">脱离菜谱的四大底层烹饪元素</a></h2>
             <p class="card-subtitle">《盐、脂肪、酸、热》 · 萨明·诺斯拉特</p>
           </div>
         </div>
@@ -751,6 +818,7 @@
         <span class="tag tag-conclusion">结论</span>
         <p class="conclusion-text">做饭不是背诵“盐少许、炒片刻”的玄学公式——控制好锅温、擦干食材水分、肉类提前盐渍、出锅前点酸提味，普通家常菜也能稳稳胜过重油重盐的外卖。</p>
       </div>
+          <p class="read-more"><a href="05-salt-fat-acid-heat.html">阅读本篇全文 →</a><span class="rm-note">05 / 10</span></p>
     </article>
     
 
@@ -761,7 +829,7 @@
           <span class="num-badge">陆</span>
           <div class="title-group">
             <div class="meta-cat">饮食自主</div>
-            <h2 class="card-title">看穿包装营销：配料表与营养成分表</h2>
+            <h2 class="card-title"><a href="06-food-truth.html">看穿包装营销：配料表与营养成分表</a></h2>
             <p class="card-subtitle">《吃的真相》 · 云无心</p>
           </div>
         </div>
@@ -805,6 +873,7 @@
         <span class="tag tag-conclusion">结论</span>
         <p class="conclusion-text">进超市养成“翻面看配料表”的习惯：配料越短越接近天然原型，钠与添加糖的NRV%越低越安全——用最低的食材成本，就能为身体提供稳定干净的能量。</p>
       </div>
+          <p class="read-more"><a href="06-food-truth.html">阅读本篇全文 →</a><span class="rm-note">06 / 10</span></p>
     </article>
     
 
@@ -815,7 +884,7 @@
           <span class="num-badge">柒</span>
           <div class="title-group">
             <div class="meta-cat">效率工具</div>
-            <h2 class="card-title">消除重复劳动：轻量级自动化与微工具</h2>
+            <h2 class="card-title"><a href="07-python-automation.html">消除重复劳动：轻量级自动化与微工具</a></h2>
             <p class="card-subtitle">《Python编程快速上手：让繁琐工作自动化》 · 阿尔·斯威加特</p>
           </div>
         </div>
@@ -859,6 +928,7 @@
         <span class="tag tag-conclusion">结论</span>
         <p class="conclusion-text">遇到机械重复的电脑杂活，先问自己一句“能不能让工具批量解决”——能亲手为自己造出趁手小工具的人，在任何岗位上都拥有降维打击般的效率。</p>
       </div>
+          <p class="read-more"><a href="07-python-automation.html">阅读本篇全文 →</a><span class="rm-note">07 / 10</span></p>
     </article>
     
 
@@ -869,7 +939,7 @@
           <span class="num-badge">捌</span>
           <div class="title-group">
             <div class="meta-cat">信息防卫</div>
-            <h2 class="card-title">精准检索与过滤情绪噪音的核查术</h2>
+            <h2 class="card-title"><a href="08-asking-questions.html">精准检索与过滤情绪噪音的核查术</a></h2>
             <p class="card-subtitle">《学会提问》 · 尼尔·布朗 &amp; 斯图尔特·基利</p>
           </div>
         </div>
@@ -913,6 +983,7 @@
         <span class="tag tag-conclusion">结论</span>
         <p class="conclusion-text">看到让你瞬间感到焦虑、愤怒或狂喜的信息，先让子弹飞一分钟——剥离情绪形容词、追问一手数据来源，就能挡掉生活中90%的消费陷阱与精神内耗。</p>
       </div>
+          <p class="read-more"><a href="08-asking-questions.html">阅读本篇全文 →</a><span class="rm-note">08 / 10</span></p>
     </article>
     
 
@@ -923,7 +994,7 @@
           <span class="num-badge">玖</span>
           <div class="title-group">
             <div class="meta-cat">财务防卫</div>
-            <h2 class="card-title">极简现金流底线与“安全感账户”</h2>
+            <h2 class="card-title"><a href="09-money-for-kids.html">极简现金流底线与“安全感账户”</a></h2>
             <p class="card-subtitle">《小狗钱钱》 · 博多·舍费尔</p>
           </div>
         </div>
@@ -967,6 +1038,7 @@
         <span class="tag tag-conclusion">结论</span>
         <p class="conclusion-text">欲望越少，别人能拿捏你的筹码就越少——算清每月最低生存成本、攒够半年应急备用金，这笔钱未必让你暴富，但能赋予你随时转身离开消耗环境的自由。</p>
       </div>
+          <p class="read-more"><a href="09-money-for-kids.html">阅读本篇全文 →</a><span class="rm-note">09 / 10</span></p>
     </article>
     
 
@@ -977,7 +1049,7 @@
           <span class="num-badge">拾</span>
           <div class="title-group">
             <div class="meta-cat">生活防卫</div>
-            <h2 class="card-title">日常契约审视与非对抗性维权沟通</h2>
+            <h2 class="card-title"><a href="10-negotiation.html">日常契约审视与非对抗性维权沟通</a></h2>
             <p class="card-subtitle">《沃顿商学院最受欢迎的谈判课》 · 斯图尔特·戴蒙德</p>
           </div>
         </div>
@@ -1021,6 +1093,7 @@
         <span class="tag tag-conclusion">结论</span>
         <p class="conclusion-text">重要合同逐字看核心条款（违约责任、退费条件、免责声明），日常交接随手拍视频留痕，遇到纠纷不吵不闹、摆证据提方案——温和而有边界感，是普通人行走社会最好的护身符。</p>
       </div>
+          <p class="read-more"><a href="10-negotiation.html">阅读本篇全文 →</a><span class="rm-note">10 / 10</span></p>
     </article>
     
 

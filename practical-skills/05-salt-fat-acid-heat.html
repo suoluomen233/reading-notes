@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05 《盐、脂肪、酸、热》 · 全书核心知识点实操拆解</title>
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-card: #fcfbf7;
+      --bg-header: rgba(244, 241, 234, 0.95);
+      --border-card: #e5dfd2;
+      --accent-red: #b84a39;
+      --accent-red-soft: #f6e7e3;
+      --quote-bg: #f7ede9;
+      --tag-ev-bg: #eae7df;
+      --tag-ev-text: #59544b;
+      --tag-case-bg: #f3ead8;
+      --tag-case-text: #855c1e;
+      --conc-bg: #edf1ed;
+      --conc-border: #3d6b52;
+      --text-main: #262421;
+      --text-body: #3b3833;
+      --text-muted: #8a8377;
+      --watermark: #f1ede2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+    .progress-track {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      background: rgba(184, 74, 57, 0.12); z-index: 1000;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--accent-red); transition: width 0.1s ease-out;
+    }
+    .top-nav {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--bg-header);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-card);
+      padding: 11px 16px;
+    }
+    .nav-inner { max-width: 780px; margin: 0 auto; }
+    .nav-title-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 8px;
+    }
+    .doc-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.03em;
+    }
+    .doc-count { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; font-weight: 600; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-input {
+      flex: 1 1 200px; padding: 6px 12px; font-size: 0.84rem;
+      border: 1px solid #d9d1c3; border-radius: 5px; background: #fffdf9;
+      color: var(--text-main); outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent-red); }
+    .filter-pills {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      border: 1px solid #dcd5c7; background: #faf8f2; color: #5c574e;
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 4px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent-red); color: var(--accent-red); }
+    .pill-btn.active {
+      background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; font-weight: 600;
+    }
+    .container {
+      max-width: 780px; margin: 20px auto 0; padding: 0 16px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .intro-banner {
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 5px; padding: 15px 18px; font-size: 0.88rem; color: #5c574e; line-height: 1.7;
+    }
+    .intro-banner strong { color: var(--text-main); }
+    .card {
+      position: relative; background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 4px; padding: 24px 22px; box-shadow: 0 2px 10px rgba(38, 36, 33, 0.03); overflow: hidden;
+    }
+    .card.hidden { display: none; }
+    .card-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-red); }
+    .card-header {
+      position: relative; display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #ede8dc;
+    }
+    .card-title-row { display: flex; align-items: flex-start; gap: 12px; z-index: 2; }
+    .num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 28px; padding: 0 6px; margin-top: 3px;
+      background: var(--accent-red-soft); color: var(--accent-red);
+      font-family: "Songti SC", "Noto Serif CJK SC", serif; font-weight: 700; font-size: 0.88rem;
+      border-radius: 3px; flex-shrink: 0;
+    }
+    .title-group { display: flex; flex-direction: column; }
+    .meta-cat { font-size: 0.74rem; color: var(--accent-red); font-weight: 600; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .card-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.36rem; font-weight: 700; color: var(--text-main); line-height: 1.35; letter-spacing: 0.02em;
+    }
+    .card-subtitle { font-size: 0.83rem; color: var(--text-muted); margin-top: 4px; }
+    .watermark-num {
+      position: absolute; top: -8px; right: -2px; font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.4rem; font-weight: 700; color: var(--watermark); line-height: 1;
+      user-select: none; pointer-events: none; z-index: 1;
+    }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 2px 8px;
+      border-radius: 3px; line-height: 1.4; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .tag-thesis { background: var(--accent-red-soft); color: var(--accent-red); margin-top: 3px; }
+    .tag-evidence { background: var(--tag-ev-bg); color: var(--tag-ev-text); }
+    .tag-case { background: var(--tag-case-bg); color: var(--tag-case-text); }
+    .tag-conclusion { background: var(--conc-border); color: #ffffff; margin-right: 6px; vertical-align: 1px; }
+    .section-block { margin-bottom: 18px; }
+    .thesis-row { display: flex; align-items: flex-start; gap: 10px; }
+    .thesis-text { font-size: 1.02rem; font-weight: 600; color: var(--text-main); line-height: 1.7; }
+    .quote-box {
+      background: var(--quote-bg); border-left: 3px solid var(--accent-red);
+      padding: 14px 16px; margin: 16px 0 20px; border-radius: 0 4px 4px 0;
+    }
+    .quote-text {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 0.96rem; color: #3a2e2b; line-height: 1.75;
+    }
+    .quote-src { margin-top: 8px; text-align: right; font-size: 0.8rem; color: var(--text-muted); }
+    .tag-header { margin-bottom: 10px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .bullet-list li {
+      position: relative; padding-left: 14px; font-size: 0.95rem; color: var(--text-body); line-height: 1.75;
+    }
+    .bullet-list li::before {
+      content: "·"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--text-main);
+    }
+    .bullet-list li strong { color: var(--text-main); font-weight: 600; }
+    .bullet-list li code {
+      background: #efeae0; padding: 1px 5px; border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; color: #8c382b;
+    }
+    .conclusion-box {
+      margin-top: 20px; background: var(--conc-bg); border-left: 3.5px solid var(--conc-border);
+      padding: 14px 16px; border-radius: 0 4px 4px 0;
+    }
+    .conclusion-text { display: inline; font-size: 0.96rem; font-weight: 600; color: #223329; line-height: 1.75; }
+    .empty-state {
+      display: none; text-align: center; padding: 40px 20px; background: var(--bg-card);
+      border: 1px solid var(--border-card); border-radius: 4px; color: var(--text-muted); font-size: 0.95rem;
+    }
+    .back-top-btn {
+      position: fixed; right: 18px; bottom: 22px; background: var(--accent-red); color: #fff;
+      border: none; border-radius: 4px; padding: 8px 12px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s; z-index: 950;
+    }
+    .back-top-btn.visible { opacity: 1; pointer-events: auto; }
+    .footer-note {
+      max-width: 780px; margin: 28px auto 0; padding: 0 16px; text-align: center;
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .card-title { font-size: 1.22rem; }
+      .watermark-num { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="nav-title-bar">
+        <div class="doc-title">[05] 《盐、脂肪、酸、热》 · 全书核心实操拆解</div>
+        <div class="doc-count" id="resultCount">共 8 篇</div>
+      </div>
+      <div class="controls-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="搜索烹饪原理或菜品（如：盐渍、炒青菜、铁锅、不粘、烟点、醋、炖肉、蒸鱼、去腥）..." />
+        <div class="filter-pills" id="filterPills">
+          <button class="pill-btn active" data-filter="all">全书总览 (8篇)</button>
+          <button class="pill-btn" data-filter="第一支柱·盐">第一支柱·盐</button>
+          <button class="pill-btn" data-filter="第二支柱·脂肪">第二支柱·脂肪</button>
+          <button class="pill-btn" data-filter="第三支柱·酸">第三支柱·酸</button>
+          <button class="pill-btn" data-filter="第四支柱·热">第四支柱·热</button>
+          <button class="pill-btn" data-filter="实战整合">实战整合</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="cardsContainer">
+    <div class="intro-banner">
+      <strong>单书深度全集说明：</strong>本文件聚焦<strong>《盐、脂肪、酸、热》（萨明·诺斯拉特）</strong>，系统提炼全书 <strong>8 个核心知识点与 16 个现实生活事例</strong>。彻底摆脱死记菜谱，完整拆解盐的渗透保水、脂肪导热物理不粘、酸度感官平衡与干湿热火候控制八大核心模块。
+    </div>
+
+
+    <article class="card" data-chapter="第一支柱·盐">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">壹</span>
+          <div class="title-group">
+            <div class="meta-cat">《盐、脂肪、酸、热》 · 第一支柱·盐</div>
+            <h2 class="card-title">盐的渗透机制：肉类提前盐渍与青菜出锅撒盐</h2>
+            <p class="card-subtitle">萨明·诺斯拉特 · 蛋白质保水凝胶与渗透时间差</p>
+          </div>
+        </div>
+        <div class="watermark-num">01</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">盐不仅提供咸味，更是改变蛋白质分子结构、锁住肉类水分并激发食材本味的化学开关——放盐的时机比放多少更重要。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“在烹饪前提前用盐腌制肉类，盐分会溶解部分肌球蛋白形成保水凝胶，让最容易变柴的鸡胸肉和瘦猪肉也能鲜嫩多汁。”</p>
+        <footer class="quote-src">—— 《盐、脂肪、酸、热》 · 第一章：盐的科学</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>渗透压与蛋白质溶解效应</strong>：刚撒盐时盐分会把肉表面水分吸出，但15～30分钟后，盐水会重新被肌肉纤维吸收并分解部分蛋白质，大幅提升持水能力。</li>
+          <li><strong>绿叶菜渗透出水规律</strong>：蔬菜细胞壁薄，炒制过程中过早放盐会迅速抽出细胞液，导致青菜变蔫、汤汁浑浊，必须在出锅前10秒撒盐。</li>
+          <li><strong>分层叠加调味法</strong>：炖汤或做炖菜时在食材下锅初段放一半盐入底味，出锅前再补另一半盐提鲜，能避免“汤咸肉淡”的割裂感。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：零淀粉也能煎出嫩滑多汁的鸡胸肉或猪里脊</strong> —— 肉片切好后按每500克肉配4～5克盐的比例均匀抹匀（可加少许黑胡椒），放入冷藏室静置20分钟后再下锅煎炒，无需勾芡裹厚淀粉也能保持内部汁水丰盈。</li>
+          <li><strong>事例二：清炒绿叶菜不出水、翠绿爽脆</strong> —— 青菜洗净沥干，大火热油爆香蒜末，倒入青菜猛火快炒40秒至叶片变软断生，<strong>关火前10秒沿锅边撒盐</strong>翻匀即刻出锅，盘底几乎不积水。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">记住这条厨房黄金时间差：肉类提前20分钟用盐腌渍锁水，绿叶青菜出锅前10秒再撒盐——不用复杂调料，食材本身的鲜甜就能彻底释放。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="第一支柱·盐">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">贰</span>
+          <div class="title-group">
+            <div class="meta-cat">《盐、脂肪、酸、热》 · 第一支柱·盐</div>
+            <h2 class="card-title">水煮食材的盐度密码与酱油/豆瓣酱复合咸鲜</h2>
+            <p class="card-subtitle">萨明·诺斯拉特 · 复合鲜味载体与水煮盐度标准</p>
+          </div>
+        </div>
+        <div class="watermark-num">02</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">白水煮面条、煮青菜或煮土豆如果水里不放盐，食材内部永远寡淡无味；同时善用酱油、豆瓣酱、味噌等发酵调味品，能在提供咸度的同时叠加氨基酸鲜味。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“煮意大利面或青菜的水应该尝起来像海水一样微咸——让盐分在沸腾中渗入食材细胞内部，远比出锅后再表面撒盐自然得多。”</p>
+        <footer class="quote-src">—— 《盐、脂肪、酸、热》 · 盐的种类与分层调味</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>沸水扩散入味原理</strong>：食材在加盐沸水中受热膨胀，内部水分与外部盐水交换，使整根面条或整颗蔬菜由内而外具备底味。</li>
+          <li><strong>发酵调味品的谷氨酸协同效应</strong>：生抽、黄豆酱、腐乳等不仅含盐，还富含天然发酵产生的谷氨酸钠与有机酸，能赋予素菜醇厚肉感。</li>
+          <li><strong>品尝校准优于克数死板规定</strong>：不同品牌食盐结晶密度不同（粗海盐与细精盐同体积重量差一倍），出锅前用勺子亲自尝一口汤汁咸度才是金标准。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：白水焯煮西兰花、芦笋或面条美味翻倍法</strong> —— 烧开一锅水后加入一勺盐和几滴食用油，再下入西兰花焯烫90秒捞出，不仅颜色翠绿欲滴，每一朵花簇内部都带着清甜底味，直接拌一点黑胡椒橄榄油就极其好吃。</li>
+          <li><strong>事例二：家常快手炒菜的“生抽+盐”黄金比例</strong> —— 炒肉丝或家常豆腐时，先用少许生抽沿锅边炝出酱香，临出锅前尝一下咸淡，再用微量食盐精准补足咸度，既有酱香味又不会让菜色发黑。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">焯水煮面记得在水里加一勺盐，炒菜出锅前务必亲自尝一口咸淡——把盐用活，清淡饮食也能美味十足。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="第二支柱·脂肪">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">叁</span>
+          <div class="title-group">
+            <div class="meta-cat">《盐、脂肪、酸、热》 · 第二支柱·脂肪</div>
+            <h2 class="card-title">脂肪导热与“热锅凉油”物理不粘法</h2>
+            <p class="card-subtitle">萨明·诺斯拉特 · 金属热膨胀与物理不粘原理</p>
+          </div>
+        </div>
+        <div class="watermark-num">03</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">油脂是厨房里最高效的导热介质与风味放大器；理解金属热膨胀与“热锅凉油”原理，普通铁锅也能实现零涂层不粘。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“食材之所以粘锅，是因为冷锅表面布满肉眼看不见的微孔，以及食材表面残留的水分瞬间破坏了油膜。”</p>
+        <footer class="quote-src">—— 《盐、脂肪、酸、热》 · 第二章：脂肪与风味载体</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>金属微孔闭合与油膜隔离</strong>：把空铁锅烧热，金属受热膨胀闭合表面微孔，此时倒入冷油晃匀，油脂会形成一层致密润滑膜，把食材与锅底完全隔开。</li>
+          <li><strong>水分破坏油膜爆溅机制</strong>：若食材表面带水，水珠接触热油瞬间汽化炸裂，不仅油花四溅，更会把油膜炸开导致蛋白质直接粘死在铁锅金属表面。</li>
+          <li><strong>定型形成硬壳自动脱离规律</strong>：蛋白质刚接触热锅时会暂时吸附，待表面水分蒸发并发生焦化硬壳后，接触面积缩小便会自然与锅底脱离。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：普通铁锅煎鸡蛋、煎豆腐或煎鱼完美不粘皮</strong> —— 先将空锅大火烧至微微冒青烟（滴一滴水珠会在锅面滚成水球跳动），关小火倒入冷油晃匀润锅，把厨房纸擦干表面水分的鱼块或豆腐下锅，<strong>前1分钟千万不要用铲子硬推</strong>，待底部煎出金黄硬壳自然松动后再翻面。</li>
+          <li><strong>事例二：新买熟铁锅开锅与日常养锅防锈法</strong> —— 新铁锅洗净烧干后用一块肥猪肉在锅内壁反复擦拭出油膜，关火静置一晚；每次用完铁锅热水刷净后在灶火上烘干水汽，抹一滴薄油，越用越不粘。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">铁锅煎物牢记八字口诀：“空锅烧热、冷油润锅、擦干食材、定型再翻”——摆脱对易脱落化学不粘涂层的依赖，一口好铁锅能陪你用一辈子。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="第二支柱·脂肪">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">肆</span>
+          <div class="title-group">
+            <div class="meta-cat">《盐、脂肪、酸、热》 · 第二支柱·脂肪</div>
+            <h2 class="card-title">厨房用油搭配：烟点管理与葱姜蒜爆香温度</h2>
+            <p class="card-subtitle">萨明·诺斯拉特 · 油脂烟点匹配与脂溶性香气萃取</p>
+          </div>
+        </div>
+        <div class="watermark-num">04</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">高温爆炒用了低烟点油会产生致癌油烟，而低温冷油下葱姜蒜则激发不出香气；选对油种并掌控油温，菜肴香气立刻提升一个档次。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“葱、姜、蒜、花椒和干辣椒里的芳香分子大多是脂溶性的——温油慢炸能把它们的灵魂完整融进整锅油里。”</p>
+        <footer class="quote-src">—— 《盐、脂肪、酸、热》 · 油脂选择与风味传递</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>油脂烟点与烹饪方式匹配</strong>：花生油、菜籽油、精炼橄榄油、玉米油烟点高达210℃以上，适合中式爆炒煎炸；特级初榨橄榄油、亚麻籽油与芝麻香油烟点低，仅适合凉拌或出锅淋香。</li>
+          <li><strong>香料焦化苦味临界点</strong>：蒜末与干辣椒在120℃～140℃温油中释放甜香，一旦油温超过170℃瞬间变黑发苦，导致整道菜带焦糊味。</li>
+          <li><strong>动物油脂与植物油混合提香</strong>：炒素菜（如手撕包菜、炒青菜）时用一勺猪油搭配一勺植物油，饱和脂肪能赋予蔬菜醇厚满足感。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：爆香葱姜蒜末和干辣椒不发苦的控温技巧</strong> —— 热锅倒入冷油后不等油冒大烟，立刻转中小火下入葱花、蒜末和花椒，闻到浓郁香味且蒜末边缘刚泛微黄时，马上倒入主菜转大火翻炒。</li>
+          <li><strong>事例二：凉拌菜或水煮菜出锅前的“风味封层”</strong> —— 拌凉菜时先放盐和醋让蔬菜入味，最后再淋香油或橄榄油包裹表面（若先放油会形成防水膜阻止盐分进入）；水煮青菜捞出后淋一勺热蒜油瞬间堪比餐馆出品。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">高温炒菜用花生油/菜籽油，温油爆香葱姜蒜防止焦苦，凉拌菜先加盐醋最后淋香油——选对油、控好温，家常菜香气扑鼻。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="第三支柱·酸">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">伍</span>
+          <div class="title-group">
+            <div class="meta-cat">《盐、脂肪、酸、热》 · 第三支柱·酸</div>
+            <h2 class="card-title">酸度点睛平衡：一两滴醋让平淡家常菜立体通透</h2>
+            <p class="card-subtitle">萨明·诺斯拉特 · 味觉平衡与解腻提亮</p>
+          </div>
+        </div>
+        <div class="watermark-num">05</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">家常菜觉得“缺了点灵魂”往往不是缺味精，而是缺几滴酸；适量酸度能瞬间中和油脂厚重感，把沉闷的咸鲜变得明亮开胃。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“酸是味觉世界里的聚光灯——一两滴醋或柠檬汁并不会让菜变酸，而是像擦亮玻璃一样让原本沉闷的咸鲜变得通透立体。”</p>
+        <footer class="quote-src">—— 《盐、脂肪、酸、热》 · 第三章：酸的平衡艺术</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>酸度的感官平衡机制</strong>：油脂与蛋白质容易在舌苔表面形成厚重感，适量有机酸能刺激唾液分泌、清洁味蕾，瞬间化解红烧肉或油炸食物的腻感。</li>
+          <li><strong>挥发性酸的投放时机</strong>：米醋、陈醋与柠檬汁中的芳香酸受热易挥发，若想保留果香与清爽感，必须在关火出锅前几秒沿锅边淋入。</li>
+          <li><strong>常见烹饪酸味来源矩阵</strong>：北方炒菜与面食配陈醋/香醋（醇厚麦香）；清蒸海鲜与凉拌菜配米醋或鲜柠檬汁（清新果酸）；炖牛肉番茄锅底利用番茄天然果酸软化肉质。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：炒土豆丝、炒白菜或炖肉出锅前的“点酸提鲜”</strong> —— 炒土豆丝快熟时沿高温锅边淋入一汤匙陈醋（高温瞬间激发出醋香并带走多余酸涩），土豆丝立刻变得脆爽开胃；炖排骨或红烧肉起锅前滴几滴香醋，肉香更醇厚且完全不腻。</li>
+          <li><strong>事例二：煎三文鱼、煎鸡排或烤肉挤鲜柠檬汁</strong> —— 煎好的肉排装盘后挤几滴新鲜柠檬汁，果酸不仅化解油脂感，还能显著提升食欲与消化舒适度。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">菜炒得平淡没精神时，关火前沿锅边点半勺醋；油腻肉菜搭配几滴柠檬汁或香醋——学会用酸度平衡味觉，做饭立刻拥有大厨质感。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="第四支柱·热">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">陆</span>
+          <div class="title-group">
+            <div class="meta-cat">《盐、脂肪、酸、热》 · 第四支柱·热</div>
+            <h2 class="card-title">干热与美拉德反应：如何炒出锅气与焦香</h2>
+            <p class="card-subtitle">萨明·诺斯拉特 · 美拉德反应与干热烹饪</p>
+          </div>
+        </div>
+        <div class="watermark-num">06</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">家用灶具火力不如饭店猛火灶，却一次往锅里倒进太多冷藏带水食材，锅温瞬间跌破100℃变成“水煮菜”；分批下锅与擦干水分才是秘诀。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“食材表面必须达到140℃以上才会发生美拉德反应产生迷人焦香；如果锅里拥挤积水，食材永远只能停留在100℃的水煮状态。”</p>
+        <footer class="quote-src">—— 《盐、脂肪、酸、热》 · 第四章：热力传导与美拉德反应</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>锅具热容与投料量匹配</strong>：家用燃气灶火力有限，一次性倒入整盘冰冷蔬菜会瞬间吸干锅体热量，导致出汤水煮；食材铺满锅底一层不重叠效果最佳。</li>
+          <li><strong>美拉德反应风味生成规律</strong>：氨基酸与还原糖在干燥高温表面发生褐变反应，产生肉香、坚果香与焦香，这是炒菜好吃的核心来源。</li>
+          <li><strong>回温预热技巧</strong>：冷藏室拿出的肉类或牛排提前15分钟放至室温再下锅，受热更均匀且不会外焦里生。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：家用灶具炒出饭店“锅气”的炒肉片技巧</strong> —— 炒一盘青椒肉丝时，先把腌好的肉片大火滑炒至八分熟盛出备用（此时锅温充足不积水）；重新烧热锅下青椒大火煸炒出虎皮微焦斑，再倒回肉片合炒15秒调味出锅，肉嫩椒香毫无水气。</li>
+          <li><strong>事例二：煎蘑菇、煎土豆块焦香不吸油秘诀</strong> —— 蘑菇洗净后用力挤干水分或擦干，热锅少油铺平一面煎至金黄微焦再翻面，蘑菇自身鲜味物质高度浓缩，比炖煮香十倍。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">家用小火灶炒菜千万别贪多一锅烩——食材擦干水分、铺平不重叠、肉菜分开滑炒再合炒，照样炒出餐馆级焦香锅气。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="第四支柱·热">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">柒</span>
+          <div class="title-group">
+            <div class="meta-cat">《盐、脂肪、酸、热》 · 第四支柱·热</div>
+            <h2 class="card-title">湿热烹饪法则：老肉慢炖化胶原与海鲜猛火断生</h2>
+            <p class="card-subtitle">萨明·诺斯拉特 · 湿热慢炖与蒸汽断生掌控</p>
+          </div>
+        </div>
+        <div class="watermark-num">07</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">含结缔组织多的牛腩、猪蹄需要低温微沸慢炖将坚硬胶原蛋白转化为软糯明胶；而鱼虾与鸡胸肉一旦超过75℃过久，蛋白质剧烈收缩就会变得又老又柴。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“对待强韧的老肉要有耐心用微火慢炖，对待娇嫩的鱼虾要果断用猛火快熟——顺应食材的蛋白质结构，火候自然精准。”</p>
+        <footer class="quote-src">—— 《盐、脂肪、酸、热》 · 湿热烹饪与蛋白质变性</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>胶原蛋白水解温度窗</strong>：牛腩、筋头巴脑在85℃～95℃微沸状态下持续1.5～2小时，坚韧的三螺旋胶原蛋白会逐步分解为顺滑胶质；大火剧烈翻滚反而会使肉纤维紧缩变柴。</li>
+          <li><strong>蒸制海鲜的“水开上锅+余温焖熟”</strong>：水沸腾产生100℃饱和蒸汽热效率极高，鱼虾蒸至八九分熟关火焖2分钟，能最大程度保留鲜甜汁水。</li>
+          <li><strong>冷水下锅焯水去血沫原理</strong>：生肉排骨必须冷水下锅慢慢升温，让肌肉毛细血管内的血水充分渗出浮起；若沸水下锅，表面蛋白质瞬间凝固会把血腥味死死锁在肉里。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：清蒸鲈鱼或白灼虾把握精准“断生”火候</strong> —— 蒸锅水完全大火烧开后再放入鱼盘，一斤左右鲈鱼足汽猛火蒸7分钟立即关火，利用锅内余温再虚焖2分钟（筷子能轻松刺透鱼背最厚处即熟），倒掉腥水淋蒸鱼豉油并泼一勺热葱油。</li>
+          <li><strong>事例二：炖牛腩或排骨肉烂汤清的科学步骤</strong> —— 牛腩切块冷水下锅加姜片料酒煮沸撇净血沫，捞出用<strong>温热水</strong>冲洗表面浮沫（切忌用冷水冲，热肉遇冷水收缩会变柴），转入砂锅加足量开水保持水面微冒小泡（菊花心沸腾）小火慢炖90分钟。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">肉类焯水冷水下锅、洗肉用温水、炖肉加开水微沸慢炖、蒸鱼水开上锅蒸7焖2——吃透这四条温度规律，硬肉也能炖得入口即化，鱼虾永远鲜嫩。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="实战整合">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">捌</span>
+          <div class="title-group">
+            <div class="meta-cat">《盐、脂肪、酸、热》 · 实战整合</div>
+            <h2 class="card-title">脱离菜谱实战：家常万能调味公式与冰箱清仓法</h2>
+            <p class="card-subtitle">萨明·诺斯拉特 · 万能调味公式与无菜谱备餐</p>
+          </div>
+        </div>
+        <div class="watermark-num">08</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">只要掌握“葱姜蒜爆香 + 主食材断生 + 咸鲜基底 + 酸度提亮 + 油脂增香”的通用公式，打开冰箱看到任何剩余食材都能在15分钟内组合成健康正餐。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“菜谱只是拐杖，当你理解了咸、脂、酸、热如何相互制衡，你就可以丢掉拐杖在厨房里自由行走。”</p>
+        <footer class="quote-src">—— 《盐、脂肪、酸、热》 · 融会贯通与即兴烹饪</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>中式家常快手炒菜黄金调味碗汁</strong>：生抽2勺 + 蚝油1勺 + 香醋半勺 + 清水3勺 + 少许白胡椒粉（勾芡加半勺淀粉），提前调匀出锅前淋入，避免手忙脚乱翻找瓶罐导致菜炒老。</li>
+          <li><strong>跨食材风味搭配对称原则</strong>：清淡食材（豆腐、白菜、鸡胸）配浓郁酱汁（蒜蓉豆豉、番茄汁）；油润食材（五花肉、煎蛋）配爽口酸辣或高纤维蔬菜（青椒、木耳、洋葱）。</li>
+          <li><strong>20分钟一锅出营养均衡餐结构</strong>：一份优质蛋白（鸡蛋/瘦肉/虾仁/豆腐） + 两份不同颜色蔬菜 + 一份杂粮主食。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：冰箱只剩半颗包菜、两个鸡蛋和一根火腿/瘦肉的10分钟快手菜</strong> —— 鸡蛋打散加少许盐热油滑炒盛出；同锅爆香蒜末与干辣椒，大火快炒手撕包菜至边缘微焦变软，倒入炒鸡蛋，沿锅边淋入一勺生抽与半勺陈醋翻炒5秒出锅，脆爽下饭。</li>
+          <li><strong>事例二：万用番茄浓汁百搭公式</strong> —— 番茄去皮切丁，热油加少许盐炒出沙出红油后加半碗开水煮沸，无论是下入煎蛋、肥牛卷、嫩豆腐还是龙利鱼片，煮3分钟撒葱花出锅就是一道酸甜开胃的高蛋白硬菜。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">提前调好碗汁、荤素搭配一锅快炒、善用番茄与葱蒜打底——掌握底层逻辑后，普通人下班花二十分钟就能做出比外卖干净美味百倍的家常饭。</p>
+      </div>
+    </article>
+
+    <div class="empty-state" id="emptyState">
+      未找到匹配该关键词或章节的卡片，请点击“全书总览”重置筛选。
+    </div>
+  </main>
+
+  <button class="back-top-btn" id="backTopBtn" title="返回顶部">↑ 顶部</button>
+  <footer class="footer-note">
+    普通人实用硬技能个人图书馆 · 第 05 册 · 离线单文件永久可用
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const pills = document.querySelectorAll(".pill-btn");
+      const cards = document.querySelectorAll(".card");
+      const emptyState = document.getElementById("emptyState");
+      const resultCount = document.getElementById("resultCount");
+      const progressBar = document.getElementById("progressBar");
+      const backTopBtn = document.getElementById("backTopBtn");
+      let currentChapter = "all";
+
+      function filterCards() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const ch = card.getAttribute("data-chapter");
+          const text = card.innerText.toLowerCase();
+          const matchCh = currentChapter === "all" || ch === currentChapter;
+          const matchText = !keyword || text.includes(keyword);
+          if (matchCh && matchText) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+        resultCount.textContent = `显示 ${visibleCount} / ${cards.length} 篇`;
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pills.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentChapter = btn.getAttribute("data-filter");
+          filterCards();
+        });
+      });
+      searchInput.addEventListener("input", filterCards);
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + "%";
+        if (scrollTop > 400) backTopBtn.classList.add("visible");
+        else backTopBtn.classList.remove("visible");
+      });
+      backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

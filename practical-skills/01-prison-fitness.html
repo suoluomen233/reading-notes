@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 《囚徒健身》 · 全书核心知识点实操拆解</title>
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-card: #fcfbf7;
+      --bg-header: rgba(244, 241, 234, 0.95);
+      --border-card: #e5dfd2;
+      --accent-red: #b84a39;
+      --accent-red-soft: #f6e7e3;
+      --quote-bg: #f7ede9;
+      --tag-ev-bg: #eae7df;
+      --tag-ev-text: #59544b;
+      --tag-case-bg: #f3ead8;
+      --tag-case-text: #855c1e;
+      --conc-bg: #edf1ed;
+      --conc-border: #3d6b52;
+      --text-main: #262421;
+      --text-body: #3b3833;
+      --text-muted: #8a8377;
+      --watermark: #f1ede2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+    .progress-track {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      background: rgba(184, 74, 57, 0.12); z-index: 1000;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--accent-red); transition: width 0.1s ease-out;
+    }
+    .top-nav {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--bg-header);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-card);
+      padding: 11px 16px;
+    }
+    .nav-inner { max-width: 780px; margin: 0 auto; }
+    .nav-title-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 8px;
+    }
+    .doc-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.03em;
+    }
+    .doc-count { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; font-weight: 600; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-input {
+      flex: 1 1 200px; padding: 6px 12px; font-size: 0.84rem;
+      border: 1px solid #d9d1c3; border-radius: 5px; background: #fffdf9;
+      color: var(--text-main); outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent-red); }
+    .filter-pills {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      border: 1px solid #dcd5c7; background: #faf8f2; color: #5c574e;
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 4px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent-red); color: var(--accent-red); }
+    .pill-btn.active {
+      background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; font-weight: 600;
+    }
+    .container {
+      max-width: 780px; margin: 20px auto 0; padding: 0 16px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .intro-banner {
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 5px; padding: 15px 18px; font-size: 0.88rem; color: #5c574e; line-height: 1.7;
+    }
+    .intro-banner strong { color: var(--text-main); }
+    .card {
+      position: relative; background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 4px; padding: 24px 22px; box-shadow: 0 2px 10px rgba(38, 36, 33, 0.03); overflow: hidden;
+    }
+    .card.hidden { display: none; }
+    .card-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-red); }
+    .card-header {
+      position: relative; display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #ede8dc;
+    }
+    .card-title-row { display: flex; align-items: flex-start; gap: 12px; z-index: 2; }
+    .num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 28px; padding: 0 6px; margin-top: 3px;
+      background: var(--accent-red-soft); color: var(--accent-red);
+      font-family: "Songti SC", "Noto Serif CJK SC", serif; font-weight: 700; font-size: 0.88rem;
+      border-radius: 3px; flex-shrink: 0;
+    }
+    .title-group { display: flex; flex-direction: column; }
+    .meta-cat { font-size: 0.74rem; color: var(--accent-red); font-weight: 600; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .card-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.36rem; font-weight: 700; color: var(--text-main); line-height: 1.35; letter-spacing: 0.02em;
+    }
+    .card-subtitle { font-size: 0.83rem; color: var(--text-muted); margin-top: 4px; }
+    .watermark-num {
+      position: absolute; top: -8px; right: -2px; font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.4rem; font-weight: 700; color: var(--watermark); line-height: 1;
+      user-select: none; pointer-events: none; z-index: 1;
+    }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 2px 8px;
+      border-radius: 3px; line-height: 1.4; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .tag-thesis { background: var(--accent-red-soft); color: var(--accent-red); margin-top: 3px; }
+    .tag-evidence { background: var(--tag-ev-bg); color: var(--tag-ev-text); }
+    .tag-case { background: var(--tag-case-bg); color: var(--tag-case-text); }
+    .tag-conclusion { background: var(--conc-border); color: #ffffff; margin-right: 6px; vertical-align: 1px; }
+    .section-block { margin-bottom: 18px; }
+    .thesis-row { display: flex; align-items: flex-start; gap: 10px; }
+    .thesis-text { font-size: 1.02rem; font-weight: 600; color: var(--text-main); line-height: 1.7; }
+    .quote-box {
+      background: var(--quote-bg); border-left: 3px solid var(--accent-red);
+      padding: 14px 16px; margin: 16px 0 20px; border-radius: 0 4px 4px 0;
+    }
+    .quote-text {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 0.96rem; color: #3a2e2b; line-height: 1.75;
+    }
+    .quote-src { margin-top: 8px; text-align: right; font-size: 0.8rem; color: var(--text-muted); }
+    .tag-header { margin-bottom: 10px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .bullet-list li {
+      position: relative; padding-left: 14px; font-size: 0.95rem; color: var(--text-body); line-height: 1.75;
+    }
+    .bullet-list li::before {
+      content: "·"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--text-main);
+    }
+    .bullet-list li strong { color: var(--text-main); font-weight: 600; }
+    .bullet-list li code {
+      background: #efeae0; padding: 1px 5px; border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; color: #8c382b;
+    }
+    .conclusion-box {
+      margin-top: 20px; background: var(--conc-bg); border-left: 3.5px solid var(--conc-border);
+      padding: 14px 16px; border-radius: 0 4px 4px 0;
+    }
+    .conclusion-text { display: inline; font-size: 0.96rem; font-weight: 600; color: #223329; line-height: 1.75; }
+    .empty-state {
+      display: none; text-align: center; padding: 40px 20px; background: var(--bg-card);
+      border: 1px solid var(--border-card); border-radius: 4px; color: var(--text-muted); font-size: 0.95rem;
+    }
+    .back-top-btn {
+      position: fixed; right: 18px; bottom: 22px; background: var(--accent-red); color: #fff;
+      border: none; border-radius: 4px; padding: 8px 12px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s; z-index: 950;
+    }
+    .back-top-btn.visible { opacity: 1; pointer-events: auto; }
+    .footer-note {
+      max-width: 780px; margin: 28px auto 0; padding: 0 16px; text-align: center;
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .card-title { font-size: 1.22rem; }
+      .watermark-num { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="nav-title-bar">
+        <div class="doc-title">[01] 《囚徒健身》 · 全书核心实操拆解</div>
+        <div class="doc-count" id="resultCount">共 8 篇</div>
+      </div>
+      <div class="controls-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="搜索动作或部位（如：俯卧撑、深蹲、引体、悬垂、桥式、倒立、手腕、膝盖）..." />
+        <div class="filter-pills" id="filterPills">
+          <button class="pill-btn active" data-filter="all">全书总览 (8篇)</button>
+          <button class="pill-btn" data-filter="底层哲学">底层哲学</button>
+          <button class="pill-btn" data-filter="六艺·俯卧撑">六艺·俯卧撑</button>
+          <button class="pill-btn" data-filter="六艺·深蹲">六艺·深蹲</button>
+          <button class="pill-btn" data-filter="六艺·引体向上">六艺·引体向上</button>
+          <button class="pill-btn" data-filter="六艺·举腿">六艺·举腿</button>
+          <button class="pill-btn" data-filter="六艺·桥">六艺·桥</button>
+          <button class="pill-btn" data-filter="六艺·倒立撑">六艺·倒立撑</button>
+          <button class="pill-btn" data-filter="训练编排">训练编排</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="cardsContainer">
+    <div class="intro-banner">
+      <strong>单书深度全集说明：</strong>本文件聚焦<strong>《囚徒健身》（保罗·威德）</strong>，系统提炼全书 <strong>8 个核心知识点与 16 个现实生活事例</strong>。覆盖自重训练底层哲学、六艺核心动作（俯卧撑、深蹲、引体向上、举腿、桥、倒立撑）及周期编排全体系。
+    </div>
+
+
+    <article class="card" data-chapter="底层哲学">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">壹</span>
+          <div class="title-group">
+            <div class="meta-cat">《囚徒健身》 · 底层哲学</div>
+            <h2 class="card-title">十级退阶法则：先强韧肌腱与关节</h2>
+            <p class="card-subtitle">保罗·威德 · 软组织适应与退阶门槛</p>
+          </div>
+        </div>
+        <div class="watermark-num">01</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">真正的身体自主不依赖健身房器械，而在于循序渐进地强化肌腱与关节，建立全身协同的控制力。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“肌肉充血只需几周，但肌腱和关节的强韧需要数月乃至数年。跳过基础动作直接挑战大重量，等于在沙地上盖高楼。”</p>
+        <footer class="quote-src">—— 《囚徒健身》 · 技法的精髓</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>软组织适应滞后规律</strong>：肌肉血供丰富、增长快，而肌腱与韧带血供少、代谢慢。盲目上大重量或高冲击动作，最先受损的往往是膝盖、肩袖和腰椎间盘。</li>
+          <li><strong>闭链运动更贴近真实发力</strong>：俯卧撑、深蹲、引体向上、桥等自重动作要求手或脚固定在支撑面上，迫使核心与深层稳定肌群同步参与，避免孤立训练造成的肌肉失衡。</li>
+          <li><strong>十级退阶门槛消除受伤风险</strong>：通过调整杠杆力臂（如从墙壁俯卧撑过渡到标准俯卧撑），任何体能起点的人都能找到刚好刺激肌肉又不压迫关节的负荷区间。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：久坐族恢复运动习惯</strong> —— 从最低难度的墙壁俯卧撑（双手推墙）和折刀深蹲开始，坚持“宁慢勿快、全程控制”的节奏（下放2秒、停顿1秒、推起2秒），用一个月唤醒神经肌肉募集能力。</li>
+          <li><strong>事例二：突破力量平台期的“双倍升级门槛”</strong> —— 只有当当前动作能以完全标准的姿势做满书中的“升级标准”（例如标准俯卧撑做满2组×20次）后，才进入下一式，绝不靠借力甩动冲数量。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">不追逐一次性力竭的汗水，把动作做慢、做标准，从最基础的退阶动作稳步推进——强韧的关节和可控的体重，是人到中年最硬的底气。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="六艺·俯卧撑">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">贰</span>
+          <div class="title-group">
+            <div class="meta-cat">《囚徒健身》 · 六艺·俯卧撑</div>
+            <h2 class="card-title">俯卧撑六艺：大臂内收与核心刚性</h2>
+            <p class="card-subtitle">保罗·威德 · 水平推力与肩袖保护</p>
+          </div>
+        </div>
+        <div class="watermark-num">02</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">俯卧撑不仅是练胸肌，更是训练从手腕、肩胛到核心与臀腿的全身张力整合；手肘外展90度是导致肩痛的头号元凶。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“把你的身体想象成一块整块铸铁，从脚后跟到后脑勺保持一条笔直刚硬的直线，塌腰或撅屁股都会让力量在半路泄漏。”</p>
+        <footer class="quote-src">—— 《囚徒健身》 · 俯卧撑十式</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>肩峰下空间保护角</strong>：大臂与躯干呈45度夹角（箭头形）而非90度（T字形），能避免肱骨大结节撞击肩峰下的冈上肌腱。</li>
+          <li><strong>五指抓地与前臂中立</strong>：双手撑地时五指张开用力抓扣地面，将压力分散到掌根与指腹，大幅减轻手腕背伸压力。</li>
+          <li><strong>单臂俯卧撑的抗旋转价值</strong>：高阶偏重与单臂俯卧撑强迫腹斜肌对抗躯干扭转，赋予极强的身体抗衡能力。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：标准俯卧撑动作自检与手腕痛缓解</strong> —— 若手腕背伸疼痛，可握拳撑地（保持腕关节中立直线）或手抓俯卧撑支架；下放至胸口距离地面一拳高度停顿1秒，呼气推起至双臂伸直但不锁死肘关节。</li>
+          <li><strong>事例二：从标准俯卧撑向单臂过渡（偏重俯卧撑）</strong> —— 一只手正常撑地，另一只手按在篮球或叠起的厚书上辅助支撑，每组交替左右手，逐步降低辅助手发力比例。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">做俯卧撑前先收紧臀部与腹部、手肘向斜后方内收45度、五指抓实地面——把每一个普通俯卧撑做成全身张力训练。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="六艺·深蹲">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">叁</span>
+          <div class="title-group">
+            <div class="meta-cat">《囚徒健身》 · 六艺·深蹲</div>
+            <h2 class="card-title">深蹲六艺：足弓三点支撑与膝盖轨迹</h2>
+            <p class="card-subtitle">保罗·威德 · 下肢力量与膝踝灵活性</p>
+          </div>
+        </div>
+        <div class="watermark-num">03</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">标准全深蹲不仅不会伤膝盖，反而通过全幅度滑动强化半月板营养与股四头肌内侧头；前提是重心落在足中且膝盖与脚尖同向。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“半程深蹲只把压力集中在膝盖韧带上，而大腿后侧贴紧小腿的全幅度深蹲，才让臀部与腘绳肌共同分担关节负荷。”</p>
+        <footer class="quote-src">—— 《囚徒健身》 · 深蹲十式</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>髋主导启动机制</strong>：下蹲瞬间先微微向后折叠髋部（像坐向身后的矮凳），再顺势屈膝下沉，避免膝盖率先前冲剪切髌腱。</li>
+          <li><strong>足弓三点抓地稳定</strong>：大脚趾球、小脚趾球与脚后跟形成稳固三角支撑，防止足弓塌陷引发膝盖内扣（X型腿代偿）。</li>
+          <li><strong>高阶单腿深蹲的平衡与爆发</strong>：单腿深蹲（手枪深蹲）不仅考验单侧股四头肌力量，更强迫臀中肌与踝周小肌群全力维持骨盆水平。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：久坐族膝盖弹响与下蹲脚跟离地改善</strong> —— 先练“支撑深蹲”（双手轻扶门框或栏杆，全脚掌踩实地面下蹲至最低点停留2秒），同时每天用筋膜球放松足底筋膜与小腿比目鱼肌，改善踝背屈受限。</li>
+          <li><strong>事例二：进阶单腿深蹲的箱式过渡法</strong> —— 在身后放一张及膝高度的椅子，单腿站立、另一腿前伸，缓慢控制下坐轻触椅面后立刻单腿站起（不借惯性后仰），熟练后逐步降低椅子高度。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">下蹲时先微屈髋、全脚掌踩实、膝盖始终对准第二脚趾方向——每天两组标准全深蹲，人到老年依然上下楼梯如履平地。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="六艺·引体向上">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">肆</span>
+          <div class="title-group">
+            <div class="meta-cat">《囚徒健身》 · 六艺·引体向上</div>
+            <h2 class="card-title">引体向上六艺：沉肩启动与握力根基</h2>
+            <p class="card-subtitle">保罗·威德 · 垂直拉力与上背体态矫正</p>
+          </div>
+        </div>
+        <div class="watermark-num">04</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">引体向上是上肢拉力的黄金标尺，能彻底逆转伏案导致的圆肩驼背；拉起的第一步永远是“沉肩胛”而非直接弯手肘。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“如果你连自己的体重都拉不起来，那你拥有的只是装饰性的健身房肌肉；强大的握力与背阔肌是上肢功能的核心。”</p>
+        <footer class="quote-src">—— 《囚徒健身》 · 引体向上十式</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>肩胛下沉与背阔肌激活</strong>：悬垂时先将肩膀远离耳朵向下拉动肩胛骨，能切断斜方肌上束代偿，让宽大的背阔肌与大圆肌主导发力。</li>
+          <li><strong>死悬垂对脊柱的天然减压</strong>：双手握杠自然悬垂30～60秒，利用下肢重力温和拉开胸腰椎间隙，同时强化前臂屈指肌群握力。</li>
+          <li><strong>水平拉到垂直拉的渐进阶梯</strong>：先通过低杠水平引体向上建立肩胛后缩习惯，再过渡到半程引体与标准引体。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：零基础从零突破第一个标准引体向上</strong> —— 每天练习3组×30秒单杠死悬垂，在悬垂中做10次“肩胛骨上下滑动”（不屈肘仅靠沉肩把身体拉高2厘米）；配合低杠水平引体向上（身体与地面呈45度将胸口拉向横杠），通常3～4周即可完成首个标准引体。</li>
+          <li><strong>事例二：突破6～7个引体向上瓶颈的“离心控制法”</strong> —— 做完力竭数量后，踩凳子跳上单杠让下巴过杠，用4～5秒极其缓慢地控制身体下放至手臂伸直，每组做3次离心下放，快速提升最大拉力。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">拉单杠时眼睛看斜上方、胸口主动去够横杠、先沉肩再屈肘——把背阔肌练厚练宽，圆肩驼背与肩颈僵硬自然消散。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="六艺·举腿">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">伍</span>
+          <div class="title-group">
+            <div class="meta-cat">《囚徒健身》 · 六艺·举腿</div>
+            <h2 class="card-title">举腿六艺：骨盆后倾与无伤腹肌训练</h2>
+            <p class="card-subtitle">保罗·威德 · 深层核心与下背部保护</p>
+          </div>
+        </div>
+        <div class="watermark-num">05</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">抱头仰卧起坐反复弯折腰椎极易伤腰；通过仰卧抬腿与悬垂举腿，在脊柱稳定前提下训练深层腹横肌与髋屈肌。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“真正强大的核心不是六块表面腹肌，而是深层腹肌像钢铁束腰一样在任何动作中牢牢锁住骨盆与腰椎。”</p>
+        <footer class="quote-src">—— 《囚徒健身》 · 举腿十式</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>骨盆后倾防腰椎代偿</strong>：仰卧举腿下放双腿时，若下背部离开地面拱起，说明腹肌已力竭，此时髂腰肌会狠狠拉扯腰椎引发腰痛。</li>
+          <li><strong>悬垂举腿的握力与核心联动</strong>：吊在单杠上将双腿抬至水平甚至触杠，迫使腹直肌下部、腹斜肌与前臂握力同步达到极限激活。</li>
+          <li><strong>呼吸配合腹内压建立</strong>：发力抬腿时缓慢呼气收紧肋骨下缘，下放时吸气保持核心张力不松懈。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：零腰伤安全强化下腹（仰卧直腿抬举）</strong> —— 平躺于瑜伽垫，双手掌心向下垫在臀部两侧，下背部紧紧压实地面（不留一丝缝隙），呼气将并拢双腿抬至垂直地面，吸气用3秒缓慢下放至脚跟离地5厘米悬停，每组12～15次。</li>
+          <li><strong>事例二：进阶单杠悬垂屈膝/直腿举腿</strong> —— 双手握杠沉肩悬垂（防止身体前后晃动），呼气时用下腹发力卷动骨盆将膝盖或脚尖抬向胸前，顶峰停顿1秒后缓慢下放。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">举腿全程守住“下背部紧贴地面、单杠悬垂不借惯性甩腿”两条红线——练出深层腹内压，等于给腰椎穿上一件终身护甲。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="六艺·桥">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">陆</span>
+          <div class="title-group">
+            <div class="meta-cat">《囚徒健身》 · 六艺·桥</div>
+            <h2 class="card-title">桥式六艺：抵消久坐伤害的脊柱解药</h2>
+            <p class="card-subtitle">保罗·威德 · 脊柱反弓与后侧链唤醒</p>
+          </div>
+        </div>
+        <div class="watermark-num">06</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">现代人全天处于前屈坐姿，胸肌与髂腰肌挛缩、臀背休眠；桥式动作反向打开整个身体前侧链，恢复脊柱全节段弹性。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“一个人的年轻程度，取决于他脊柱的柔韧性与控制力；桥式训练是抵消现代椅子伤害的最强解药。”</p>
+        <footer class="quote-src">—— 《囚徒健身》 · 桥十式</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>前后肌群交互抑制原理</strong>：主动收紧臀大肌与竖脊肌顶起髋部时，神经系统会自动向紧绷的髂腰肌发送放松信号。</li>
+          <li><strong>脊柱逐节活动度恢复</strong>：高阶顶桥要求胸椎、腰椎与髋关节均匀分担反弓弧度，防止压力全部集中在最脆弱的腰椎第四五节。</li>
+          <li><strong>肩胸柔韧性前置解锁</strong>：做标准铁板桥前，必须先通过推墙桥或桌面桥拉开胸小肌与背阔肌，否则肩膀僵硬会迫使腰椎过度折弯。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：睡前3分钟脊柱减压（短桥练习）</strong> —— 仰卧屈膝，双脚与肩同宽踩实床垫或瑜伽垫，呼气用臀部发力缓慢顶起髋部至膝、髋、肩呈直线，顶峰夹紧臀部3秒后逐节落回脊柱，每晚2组×15次。</li>
+          <li><strong>事例二：安全过渡到标准桥（高台桥练习）</strong> —— 双手撑在床沿或沙发边缘，双脚踩地，吸气用力推起身体使胸部向上顶开，感受胸前与腹部充分拉伸，停留15秒缓慢落回，逐步降低支撑台高度。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">每天睡前做两组臀桥打开被椅子折叠了一整天的髋与胸椎——脊柱保持弹性，腰背劳损自然远离。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="六艺·倒立撑">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">柒</span>
+          <div class="title-group">
+            <div class="meta-cat">《囚徒健身》 · 六艺·倒立撑</div>
+            <h2 class="card-title">倒立撑六艺：三角肌强化与倒置适应</h2>
+            <p class="card-subtitle">保罗·威德 · 垂直推力与前庭平衡重塑</p>
+          </div>
+        </div>
+        <div class="watermark-num">07</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">倒立撑提供与引体向上完全相反的垂直推力，构建强壮的三角肌与斜方肌，同时改善脑部血供与前庭空间平衡感。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“头朝下支撑身体需要循序渐进地让血管与前庭系统适应重力反转——先学会稳稳靠墙倒立，再尝试屈肘推起。”</p>
+        <footer class="quote-src">—— 《囚徒健身》 · 倒立撑十式</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>三点支撑头部安全三角</strong>：倒立推起至最低点时，双手掌根与头顶接触点应构成等边三角形（头在双手前方约15厘米），避免垂直压迫颈椎。</li>
+          <li><strong>乌鸦式对腕力与核心平衡的启蒙</strong>：双膝架在大臂后侧离地悬停，是无需靠墙即可安全体验手掌微调重心的最佳入门动作。</li>
+          <li><strong>靠墙倒立的时间渐进法则</strong>：从每次15秒开始适应倒置血压变化，逐步延长至60秒后再进入半程与全程靠墙倒立撑。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：零基础安全解锁靠墙倒立</strong> —— 先从“折刀倒立”（双脚踩在椅子或床沿，双手撑地使躯干与地面垂直）练起，适应手臂承重感；随后背对墙壁双手距墙约20厘米撑地，单腿蹬墙上踢进入靠墙倒立，收紧核心保持脚跟轻触墙面30秒。</li>
+          <li><strong>事例二：利用折刀俯卧撑替代高难度倒立推举</strong> —— 身体呈倒V字形（臀部高高撅起），屈肘让头顶轻触双手前方地面后用力推起，能安全高效地强化三角肌前中束与肱三头肌。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">练倒立切忌急躁猛踢上墙：先练折刀俯卧撑增强肩臂力量，再用靠墙倒立适应倒置重力，稳扎稳打解锁全身垂直控制。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="训练编排">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">捌</span>
+          <div class="title-group">
+            <div class="meta-cat">《囚徒健身》 · 训练编排</div>
+            <h2 class="card-title">极简训练日程：三分化周期与留余力原则</h2>
+            <p class="card-subtitle">保罗·威德 · 分化周期与恢复管理</p>
+          </div>
+        </div>
+        <div class="watermark-num">08</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">肌肉与肌腱不是在训练中变强的，而是在训练后的睡眠与营养恢复中超量修复的；每周3～4次、每次30分钟足以带来持续进步。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“永远在每组动作还剩1～2次标准动作余力时停下——保留技术余量能让你长期高频训练而不透支中枢神经。”</p>
+        <footer class="quote-src">—— 《囚徒健身》 · 自我指导与训练计划</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>动作模式分化防过度训练</strong>：将六个动作按“推力（俯卧撑+倒立撑）、拉力与核心（引体+举腿）、下肢与脊柱（深蹲+桥）”分成三个模块轮换，保证同一肌群有48小时以上恢复期。</li>
+          <li><strong>热身激活与动态关节润滑</strong>：正式组前先做1～2组最低难度的热身组（如墙壁俯卧撑、徒手半蹲），促进关节滑液分泌。</li>
+          <li><strong>训练日志微进步追踪</strong>：用手机备忘录或离线小工具记录每次训练的动作式别、组数与次数，每次比上周多做1个标准动作就是稳步进化。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：上班族每周3天高效循环方案</strong> —— 周一练“俯卧撑+举腿”（各3组），周三练“引体向上+深蹲”（各3组），周五练“桥式+倒立/折刀推”（各3组），每次总耗时仅25～30分钟，周末安排散步、羽毛球或骑行等低强度有氧。</li>
+          <li><strong>事例二：遇到加班疲惫或睡眠不足时的动态调整</strong> —— 若当天精力不足，不硬拼升级数量，改做前两式的轻松巩固组（减量不减质），维持运动习惯连续性而不伤害身体。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">每周练三次、每次专注两个大动作、组间留一两次余力、认真记录每次次数——把自重训练变成像刷牙一样自然的生活习惯。</p>
+      </div>
+    </article>
+
+    <div class="empty-state" id="emptyState">
+      未找到匹配该关键词或章节的卡片，请点击“全书总览”重置筛选。
+    </div>
+  </main>
+
+  <button class="back-top-btn" id="backTopBtn" title="返回顶部">↑ 顶部</button>
+  <footer class="footer-note">
+    普通人实用硬技能个人图书馆 · 第 01 册 · 离线单文件永久可用
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const pills = document.querySelectorAll(".pill-btn");
+      const cards = document.querySelectorAll(".card");
+      const emptyState = document.getElementById("emptyState");
+      const resultCount = document.getElementById("resultCount");
+      const progressBar = document.getElementById("progressBar");
+      const backTopBtn = document.getElementById("backTopBtn");
+      let currentChapter = "all";
+
+      function filterCards() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const ch = card.getAttribute("data-chapter");
+          const text = card.innerText.toLowerCase();
+          const matchCh = currentChapter === "all" || ch === currentChapter;
+          const matchText = !keyword || text.includes(keyword);
+          if (matchCh && matchText) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+        resultCount.textContent = `显示 ${visibleCount} / ${cards.length} 篇`;
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pills.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentChapter = btn.getAttribute("data-filter");
+          filterCards();
+        });
+      });
+      searchInput.addEventListener("input", filterCards);
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + "%";
+        if (scrollTop > 400) backTopBtn.classList.add("visible");
+        else backTopBtn.classList.remove("visible");
+      });
+      backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

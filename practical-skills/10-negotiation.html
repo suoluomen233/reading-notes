@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10 《沃顿商学院最受欢迎的谈判课》 · 全书核心知识点实操拆解</title>
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-card: #fcfbf7;
+      --bg-header: rgba(244, 241, 234, 0.95);
+      --border-card: #e5dfd2;
+      --accent-red: #b84a39;
+      --accent-red-soft: #f6e7e3;
+      --quote-bg: #f7ede9;
+      --tag-ev-bg: #eae7df;
+      --tag-ev-text: #59544b;
+      --tag-case-bg: #f3ead8;
+      --tag-case-text: #855c1e;
+      --conc-bg: #edf1ed;
+      --conc-border: #3d6b52;
+      --text-main: #262421;
+      --text-body: #3b3833;
+      --text-muted: #8a8377;
+      --watermark: #f1ede2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+    .progress-track {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      background: rgba(184, 74, 57, 0.12); z-index: 1000;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--accent-red); transition: width 0.1s ease-out;
+    }
+    .top-nav {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--bg-header);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-card);
+      padding: 11px 16px;
+    }
+    .nav-inner { max-width: 780px; margin: 0 auto; }
+    .nav-title-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 8px;
+    }
+    .doc-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.03em;
+    }
+    .doc-count { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; font-weight: 600; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-input {
+      flex: 1 1 200px; padding: 6px 12px; font-size: 0.84rem;
+      border: 1px solid #d9d1c3; border-radius: 5px; background: #fffdf9;
+      color: var(--text-main); outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent-red); }
+    .filter-pills {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      border: 1px solid #dcd5c7; background: #faf8f2; color: #5c574e;
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 4px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent-red); color: var(--accent-red); }
+    .pill-btn.active {
+      background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; font-weight: 600;
+    }
+    .container {
+      max-width: 780px; margin: 20px auto 0; padding: 0 16px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .intro-banner {
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 5px; padding: 15px 18px; font-size: 0.88rem; color: #5c574e; line-height: 1.7;
+    }
+    .intro-banner strong { color: var(--text-main); }
+    .card {
+      position: relative; background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 4px; padding: 24px 22px; box-shadow: 0 2px 10px rgba(38, 36, 33, 0.03); overflow: hidden;
+    }
+    .card.hidden { display: none; }
+    .card-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-red); }
+    .card-header {
+      position: relative; display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #ede8dc;
+    }
+    .card-title-row { display: flex; align-items: flex-start; gap: 12px; z-index: 2; }
+    .num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 28px; padding: 0 6px; margin-top: 3px;
+      background: var(--accent-red-soft); color: var(--accent-red);
+      font-family: "Songti SC", "Noto Serif CJK SC", serif; font-weight: 700; font-size: 0.88rem;
+      border-radius: 3px; flex-shrink: 0;
+    }
+    .title-group { display: flex; flex-direction: column; }
+    .meta-cat { font-size: 0.74rem; color: var(--accent-red); font-weight: 600; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .card-title {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 1.36rem; font-weight: 700; color: var(--text-main); line-height: 1.35; letter-spacing: 0.02em;
+    }
+    .card-subtitle { font-size: 0.83rem; color: var(--text-muted); margin-top: 4px; }
+    .watermark-num {
+      position: absolute; top: -8px; right: -2px; font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.4rem; font-weight: 700; color: var(--watermark); line-height: 1;
+      user-select: none; pointer-events: none; z-index: 1;
+    }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 2px 8px;
+      border-radius: 3px; line-height: 1.4; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .tag-thesis { background: var(--accent-red-soft); color: var(--accent-red); margin-top: 3px; }
+    .tag-evidence { background: var(--tag-ev-bg); color: var(--tag-ev-text); }
+    .tag-case { background: var(--tag-case-bg); color: var(--tag-case-text); }
+    .tag-conclusion { background: var(--conc-border); color: #ffffff; margin-right: 6px; vertical-align: 1px; }
+    .section-block { margin-bottom: 18px; }
+    .thesis-row { display: flex; align-items: flex-start; gap: 10px; }
+    .thesis-text { font-size: 1.02rem; font-weight: 600; color: var(--text-main); line-height: 1.7; }
+    .quote-box {
+      background: var(--quote-bg); border-left: 3px solid var(--accent-red);
+      padding: 14px 16px; margin: 16px 0 20px; border-radius: 0 4px 4px 0;
+    }
+    .quote-text {
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      font-size: 0.96rem; color: #3a2e2b; line-height: 1.75;
+    }
+    .quote-src { margin-top: 8px; text-align: right; font-size: 0.8rem; color: var(--text-muted); }
+    .tag-header { margin-bottom: 10px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .bullet-list li {
+      position: relative; padding-left: 14px; font-size: 0.95rem; color: var(--text-body); line-height: 1.75;
+    }
+    .bullet-list li::before {
+      content: "·"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--text-main);
+    }
+    .bullet-list li strong { color: var(--text-main); font-weight: 600; }
+    .bullet-list li code {
+      background: #efeae0; padding: 1px 5px; border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; color: #8c382b;
+    }
+    .conclusion-box {
+      margin-top: 20px; background: var(--conc-bg); border-left: 3.5px solid var(--conc-border);
+      padding: 14px 16px; border-radius: 0 4px 4px 0;
+    }
+    .conclusion-text { display: inline; font-size: 0.96rem; font-weight: 600; color: #223329; line-height: 1.75; }
+    .empty-state {
+      display: none; text-align: center; padding: 40px 20px; background: var(--bg-card);
+      border: 1px solid var(--border-card); border-radius: 4px; color: var(--text-muted); font-size: 0.95rem;
+    }
+    .back-top-btn {
+      position: fixed; right: 18px; bottom: 22px; background: var(--accent-red); color: #fff;
+      border: none; border-radius: 4px; padding: 8px 12px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s; z-index: 950;
+    }
+    .back-top-btn.visible { opacity: 1; pointer-events: auto; }
+    .footer-note {
+      max-width: 780px; margin: 28px auto 0; padding: 0 16px; text-align: center;
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .card-title { font-size: 1.22rem; }
+      .watermark-num { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="nav-title-bar">
+        <div class="doc-title">[10] 《沃顿商学院最受欢迎的谈判课》 · 全书核心实操拆解</div>
+        <div class="doc-count" id="resultCount">共 8 篇</div>
+      </div>
+      <div class="controls-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="搜索谈判与沟通关键词（如：合同、租房、留证、视频、客服、维权、准则、议价、职场）..." />
+        <div class="filter-pills" id="filterPills">
+          <button class="pill-btn active" data-filter="all">全书总览 (8篇)</button>
+          <button class="pill-btn" data-filter="目标与情绪">目标与情绪</button>
+          <button class="pill-btn" data-filter="事前防卫">事前防卫</button>
+          <button class="pill-btn" data-filter="证据留痕">证据留痕</button>
+          <button class="pill-btn" data-filter="准则谈判">准则谈判</button>
+          <button class="pill-btn" data-filter="价值交换">价值交换</button>
+          <button class="pill-btn" data-filter="提问与沉默">提问与沉默</button>
+          <button class="pill-btn" data-filter="职场边界">职场边界</button>
+          <button class="pill-btn" data-filter="升级博弈">升级博弈</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="cardsContainer">
+    <div class="intro-banner">
+      <strong>单书深度全集说明：</strong>本文件聚焦<strong>《沃顿商学院最受欢迎的谈判课》（斯图尔特·戴蒙德）</strong>，系统提炼全书 <strong>8 个核心知识点与 16 个现实生活事例</strong>。系统掌握日常生活中实用度最高的沟通防卫术：合同条款审查、视频留证习惯、非对抗性客服维权、援引对方准则及低成本价值交换。
+    </div>
+
+
+    <article class="card" data-chapter="目标与情绪">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">壹</span>
+          <div class="title-group">
+            <div class="meta-cat">《沃顿商学院最受欢迎的谈判课》 · 目标与情绪</div>
+            <h2 class="card-title">谈判第一铁律：盯住实际目标，绝不为争一口气买单</h2>
+            <p class="card-subtitle">斯图尔特·戴蒙德 · 目标导向与情绪剥离原则</p>
+          </div>
+        </div>
+        <div class="watermark-num">01</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">在消费纠纷、职场摩擦或日常冲突中，愤怒咆哮或非要争个“谁对谁错”只会让你失去主动权；保持情绪冷静、紧盯自己想要的具体结果才是赢家。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“在谈判中，情绪化是最大的敌人。每当你感到愤怒想要反击时，先问自己一句：我发火能帮我拿到我想要的结果吗？”</p>
+        <footer class="quote-src">—— 《沃顿商学院最受欢迎的谈判课》 · 第一章：目标至上与情绪管理</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>杏仁核劫持与理性脑瘫痪</strong>：人一旦进入争吵状态，肾上腺素飙升会导致前额叶逻辑思考能力下降，说出的狠话只会把对方推向彻底对立面。</li>
+          <li><strong>“赢了道理、输了结果”陷阱</strong>：把一线客服或基层办事员骂哭，对方不仅不会帮你破例解决问题，反而会严格按最死板的流程卡住你。</li>
+          <li><strong>尊重对方能降低60%沟通阻力</strong>：即便对方公司犯了错，对眼前具体经办人保持礼貌与体谅，对方更愿意在权限范围内为你争取最大补偿。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：遇到餐厅上错菜、快递延误或服务失误时的优雅处理</strong> —— 不拍桌子发火，微笑对服务员说：“没关系，我知道你们高峰期特别忙，不过这个菜确实做错了，麻烦帮我加急重做一份，顺便送一碟小菜可以吗？”对方在愧疚与被尊重的双重心理下几乎都会爽快答应。</li>
+          <li><strong>事例二：开车或骑行发生轻微剐蹭时的情绪控制</strong> —— 下车先确认双方人员安全，不指责对骂（吵架解决不了责任认定），平静打开手机拍摄车辆碰撞全景、标线位置与对方车牌，直接联系交警与保险定损，高效省心。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">遇到纠纷先深呼吸三秒，把目标锁定在“解决问题、拿回补偿”而不是“发泄情绪”——态度越温和有礼，你的谈判筹码越硬。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="事前防卫">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">贰</span>
+          <div class="title-group">
+            <div class="meta-cat">《沃顿商学院最受欢迎的谈判课》 · 事前防卫</div>
+            <h2 class="card-title">签字前的护身符：合同必查“违约、退费、免责”三行字</h2>
+            <p class="card-subtitle">斯图尔特·戴蒙德 · 合同三核心条款必查清单</p>
+          </div>
+        </div>
+        <div class="watermark-num">02</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">在租房、购车、装修、健身办卡和买保险中，销售人员的口头承诺在发生纠纷时几乎毫无效力；签字前花十分钟逐字核对三大核心条款，能避开90%的消费大坑。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“一切谈判的底气都源于充分的准备与清晰的书面记录——在签字前多花十分钟核对条款，胜过签字后花十个月扯皮。”</p>
+        <footer class="quote-src">—— 《沃顿商学院最受欢迎的谈判课》 · 准备与风险预防</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>白纸黑字优于口头保证</strong>：任何格式合同发生争议时，销售员的口头承诺几乎无法举证，唯有写进手写补充条款或微信聊天记录明确确认的文字才具备法律约束力。</li>
+          <li><strong>三大核心条款必查清单</strong>：①违约责任（对方违约赔多少、你提前解约扣多少）；②退费与解除条件（什么情况下能无损全额退款）；③免责声明（对方把哪些风险全推给了你）。</li>
+          <li><strong>格式合同手写补充条款优先级更高</strong>：法律规定合同中手写补充条款的效力高于印刷体格式条款，双方签字按手印即生效。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：签租房合同必加的两条手写补充条款</strong> —— 在合同空白处加上：①“房屋内现有家电家具（空调、热水器、洗衣机等）非因乙方人为故意损坏的自然老化故障，由甲方负责及时维修并承担费用”；②“乙方提前30天书面通知甲方或协助找到合适新租客转租的，甲方应全额退还押金不另收违约金”。</li>
+          <li><strong>事例二：报班、办健身卡或买大额服务防跑路条款</strong> —— 绝不轻信“随时可退”的口头承诺，要求在收据或合同上明确写明“未开课/未使用部分按剩余比例100%原路退回，不扣手续费”，否则坚决不刷卡。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">签任何合同先翻到违约责任与退费条款，把销售员的口头承诺全部写进补充条款或发微信文字确认——白纸黑字是普通人最硬的盾牌。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="证据留痕">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">叁</span>
+          <div class="title-group">
+            <div class="meta-cat">《沃顿商学院最受欢迎的谈判课》 · 证据留痕</div>
+            <h2 class="card-title">零成本证据链：一镜到底视频留证习惯</h2>
+            <p class="card-subtitle">斯图尔特·戴蒙德 · 入住、交接与开箱视频留证法</p>
+          </div>
+        </div>
+        <div class="watermark-num">03</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">在房屋退租克扣押金、车辆送修纠纷或贵重网购损坏争议中，一段30秒带时间水印的一镜到底视频，足以让试图赖账的对方瞬间放弃狡辩。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“当对方看到你手里握有清晰、连贯、带时间戳的原始视频证据时，90%的扯皮都会在五分钟内主动妥协。”</p>
+        <footer class="quote-src">—— 《沃顿商学院最受欢迎的谈判课》 · 客观事实与证据力量</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>证据完整链条压倒主观狡辩</strong>：零散照片容易被对方质疑“拍摄时间不明或后期损坏”，而连贯的一镜到底视频具备极强法律证明力。</li>
+          <li><strong>微信即时发送固化时间戳</strong>：拍摄完成后当场通过微信发给房东、维修店或卖家确认，既留下不可篡改的时间戳，又提前对对方形成心理威慑。</li>
+          <li><strong>文字沟通复盘确认习惯</strong>：重要电话沟通结束后，立刻在微信发一段文字总结（“刚才电话里咱们确认了以下三点……如有出入请您回复”），把口头协议转化为书面证据。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：租房入住与退租押金防坑全流程</strong> —— 入住当天拿手机围绕全屋拍一段连贯视频，重点记录水电燃气表底数、墙面原有划痕、空调及热水器运行状态，当场发给房东/中介微信留存；退租时打扫干净并对照视频逐项核验，若遇无理克扣押金，平静展示入住视频与合同条款。</li>
+          <li><strong>事例二：购买贵重电子产品、头盔或二手物品开箱留证</strong> —— 快递签收或面对面交易拆箱时，用手机从快递面单完整状态开始一镜到底录像，通电测试核心功能正常后再确认收货，遇到运输损坏或货不对板时拥有铁证。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">租房交接拍全屋视频发房东、贵重网购拍一镜到底开箱视频、重要电话后发微信文字确认——养成留痕习惯，这辈子很少会吃哑巴亏。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="准则谈判">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">肆</span>
+          <div class="title-group">
+            <div class="meta-cat">《沃顿商学院最受欢迎的谈判课》 · 准则谈判</div>
+            <h2 class="card-title">以子之矛攻子之盾：援引对方准则的非对抗维权术</h2>
+            <p class="card-subtitle">斯图尔特·戴蒙德 · 援引对方准则与非对抗性维权</p>
+          </div>
+        </div>
+        <div class="watermark-num">04</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">遇到商品瑕疵或服务缩水时，直接骂对方“黑心”只会激起防御本能；平静地拿出对方官网宣传页、服务协议或公开承诺对照事实，对方在自己立下的规矩面前很难赖账。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“人类最难违背的就是自己亲口承诺或白纸黑字写下的标准——用对方的准则来推进谈判，既不伤和气又极具说服力。”</p>
+        <footer class="quote-src">—— 《沃顿商学院最受欢迎的谈判课》 · 准则的威力</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>一致性心理原则</strong>：大型企业与正规平台极度看重品牌规则一致性，一旦指出其当前做法违背了其自身公示条款，客服主管必须优先处理。</li>
+          <li><strong>一线客服权限边界认知</strong>：普通一线客服往往没有权限批准退差价或破例赔偿，温和要求“登记升级至高级专员/售后主管回电”才能触达真正有决策权的人。</li>
+          <li><strong>具体可执行诉求降低决策阻力</strong>：每次沟通必须给出明确、合理、具体的赔偿或解决方案，而不是泛泛抱怨。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：网购或线下服务遇到缩水时的标准沟通公式</strong> —— 绝不与一线客服对骂，先截图保存订单、商品描述与问题照片，拨通官方客服后语气温和但立场坚定：“您好，我理解您的工作流程，但根据贵司页面明确标注的‘XX保障条款’，目前情况已不符合约定，我的具体诉求是退货退款并补偿运费，麻烦帮我登记升级高级专员处理。”</li>
+          <li><strong>事例二：向物业、学校或公共部门反馈具体实际问题</strong> —— 摒弃情绪指责，用“客观现象 + 潜在安全/效率风险 + 具体可行建议”的三段式沟通，对方不仅更容易接受，还会把你当作理性专业的合作者。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">遇到纠纷牢记“情绪越稳、立场越硬”：不吵架、不人身攻击，直接拿对方白纸黑字的规则对照事实并提出具体解决方案，高效拿回属于自己的合理权益。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="价值交换">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">伍</span>
+          <div class="title-group">
+            <div class="meta-cat">《沃顿商学院最受欢迎的谈判课》 · 价值交换</div>
+            <h2 class="card-title">循序渐进与低成本筹码交换：日常议价智慧</h2>
+            <p class="card-subtitle">斯图尔特·戴蒙德 · 非金钱筹码低成本交换利益</p>
+          </div>
+        </div>
+        <div class="watermark-num">05</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">谈判不是零和博弈的你死我活，而是用对自己成本很低、但对对方价值很高的筹码，一步步交换出双方都满意的结果。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“找出对方真正看重而你恰好不介意付出的东西，用这些低成本筹码去交换你最想要的核心利益。”</p>
+        <footer class="quote-src">—— 《沃顿商学院最受欢迎的谈判课》 · 循序渐进与利益交换</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>需求不对等创造双赢空间</strong>：商家看重现金流、淡季销量与省心口碑；普通消费者看重价格实惠与售后保障，双方完全可以通过交换非金钱条件达成共赢。</li>
+          <li><strong>分步推进降低对方防备</strong>：不要一上来就提出让对方难以接受的巨大让步，先就小细节达成共识建立合作氛围，再逐步推进核心诉求。</li>
+          <li><strong>“如果……我就……”条件交换句式</strong>：永远不要白白做出让步，每次让步都要顺势换取对方的相应回报。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：租房续约或新签合同时合法降低租金成本</strong> —— 了解周边同户型真实成交价后，向房东展示你的核心优势（工作稳定、爱惜房屋、不养宠物、按时交租），提议“如果能按每月减免200元签约，我可以一次性签两年并保持房屋整洁”，用房东最看重的“省心无空置期”换取租金让步。</li>
+          <li><strong>事例二：购买家电、装修或骑行装备时的附加价值议价</strong> —— 当商家表示价格已到最低底线无法再降时，不再死磕降价，转而要求“按原价成交可以，但请额外赠送两年延保、免费上门安装或价值300元的原厂耗材配件”，商家更易批准实物赠品。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">议价时用“稳定性、长租期、淡季成交、自提”等低成本筹码交换租金或赠品让步，永远使用“如果……我就……”双向交换。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="提问与沉默">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">陆</span>
+          <div class="title-group">
+            <div class="meta-cat">《沃顿商学院最受欢迎的谈判课》 · 提问与沉默</div>
+            <h2 class="card-title">少说多问与善用沉默：让对方主动亮出底牌</h2>
+            <p class="card-subtitle">斯图尔特·戴蒙德 · 开放式提问与沉默的心理杠杆</p>
+          </div>
+        </div>
+        <div class="watermark-num">06</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">谈判中说话最多的人往往最容易暴露底线；多用“怎么才能做到”“为什么”等开放式问题引导对方思考，并在报价后保持友善沉默，能换来意想不到的让步。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“当你抛出一个合理提议后，请闭上嘴巴保持友善的微笑——谁先打破沉默，谁就先在心理博弈中让出了筹码。”</p>
+        <footer class="quote-src">—— 《沃顿商学院最受欢迎的谈判课》 · 沟通技巧与倾听</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>开放式问题激发对方共同解题</strong>：把指责性的“你们凭什么收这么贵”换成开放式的“您看怎么调整配置或付款方式，能帮我把总预算控制在XX元以内？”，把对方变成你的顾问。</li>
+          <li><strong>沉默填补效应</strong>：绝大多数人受不了面对面谈话出现5秒以上的冷场，如果对方报出高价后你保持安静注视对方，对方往往会自己慌忙降价或给出解释。</li>
+          <li><strong>复述确认确保双方理解零偏差</strong>：用“我理解您的意思是……”复述对方观点，既证明你在认真倾听，又能及时纠正误解。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：二手平台买卖物品的高效议价沟通</strong> —— 看到心仪的二手闲置物品，不直接发“最低多少”或恶意砍半价，而是真诚留言：“你好，我看你把东西保养得特别好，我就在同城可以今天直接过去自提不折腾快递，如果XX元能出我现在就拍下付款。”高成交率下卖家极易让步。</li>
+          <li><strong>事例二：面对商家“这是公司规定没办法”的挡箭牌话术</strong> —— 微笑回应：“我完全理解您作为一线员工要遵守规定，那在您目前权限范围内，或者如果请示一下您的主管，最快可以通过哪种方式帮我解决呢？”</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">多问“怎么才能做到”、报出合理预期后保持友善沉默、用真诚爽快的成交姿态换取价格优惠——少说多听，掌握谈判主动权。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="职场边界">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">柒</span>
+          <div class="title-group">
+            <div class="meta-cat">《沃顿商学院最受欢迎的谈判课》 · 职场边界</div>
+            <h2 class="card-title">维护职场与人际边界：用“排序确认法”拒绝无理加码</h2>
+            <p class="card-subtitle">斯图尔特·戴蒙德 · 排序确认法与非对抗拒绝</p>
+          </div>
+        </div>
+        <div class="watermark-num">07</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">在职场或人际交往中，一味当“老好人”有求必应只会招来无穷无尽的杂活；用客观事实呈现时间冲突并把优先级选择权交还对方，既不得罪人又守住边界。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“真正的职业化不是来者不拒，而是清晰透明地管理他人的预期，用理性方案保护自己核心工作的交付质量。”</p>
+        <footer class="quote-src">—— 《沃顿商学院最受欢迎的谈判课》 · 职场沟通与边界管理</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>透明化资源冲突消除误解</strong>：领导或同事临时派活时往往不知道你手头已有多少紧急任务，把现有任务清单亮出来能让他们客观评估轻重缓急。</li>
+          <li><strong>“肯定需求 + 呈现冲突 + 提供选项”三步法</strong>：先肯定对方事情的重要性（不触发抵触），再客观说明时间精力限制，最后给出两个可执行方案让对方拍板。</li>
+          <li><strong>拒绝不合理的私人人情绑架</strong>：对于涉及大额担保、借钱或违规操作的请求，保持态度温和但措辞干脆，不给模糊幻想。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：面对职场额外杂活或临时插队任务的优雅回应</strong> —— 不直接生硬顶撞“我没空”，而是用“排序确认法”回应：“好的，这个任务确实挺重要。不过我手头目前正在推进A和B两项重点工作，原定今天下班前交付；如果现在优先处理您安排的C任务，A和B需要顺延到明天中午，您看我们按哪个优先级推进最合适？”</li>
+          <li><strong>事例二：拒绝不合理借钱或违规担保的温和坚定话术</strong> —— 微笑坦诚回应：“真不好意思，家里所有的存款前阵子都买了不可提前支取的长期定期/还了房贷，手头确实拿不出这笔钱，真帮不上这个忙。”不解释过多细节，对方便无法继续纠缠。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">职场临时插队用“肯定+呈现现有任务冲突+让对方选优先级”化解，私人违规或大额借贷用“资金已锁定”温和拒绝对方——守住边界，生活才不会失控。</p>
+      </div>
+    </article>
+
+    <article class="card" data-chapter="升级博弈">
+      <div class="card-top-bar"></div>
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="num-badge">捌</span>
+          <div class="title-group">
+            <div class="meta-cat">《沃顿商学院最受欢迎的谈判课》 · 升级博弈</div>
+            <h2 class="card-title">当协商彻底失效时：理智运用公开投诉与法定渠道</h2>
+            <p class="card-subtitle">斯图尔特·戴蒙德 · 冷静升级路径与法定投诉渠道</p>
+          </div>
+        </div>
+        <div class="watermark-num">08</div>
+      </div>
+
+      <div class="section-block">
+        <div class="thesis-row">
+          <span class="tag tag-thesis">论点</span>
+          <p class="thesis-text">谈判讲究先礼后兵；当商家或机构无视白纸黑字的合同与法律底线恶意拖延赖账时，无需争吵，直接整理好证据链向法定监管渠道提交书面申诉。</p>
+        </div>
+      </div>
+
+      <blockquote class="quote-box">
+        <p class="quote-text">“最好的强硬不是提高嗓门，而是在保持礼貌的同时，清晰亮出你已准备好的完整证据链与下一步法定申诉路径。”</p>
+        <footer class="quote-src">—— 《沃顿商学院最受欢迎的谈判课》 · 权力平衡与底线捍卫</footer>
+      </blockquote>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-evidence">论据</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>理性告知下一步动作的威慑力</strong>：在最后一次协商时平静告知“如果今天下午五点前仍无法按协议退款，我将把合同、付款凭证和聊天记录提交给12315和行业主管部门”，往往能在最后关头促成解决。</li>
+          <li><strong>证据材料目录化整理提速处理</strong>：向12345、12315或劳动监察部门提交投诉时，按“事件时间线 + 核心诉求 + 编号证据附件”整理成一页纸，执法人员处理效率翻倍。</li>
+          <li><strong>守住底线不因小失大</strong>：如果维权耗费的时间精力远超争议金额本身，果断止损抽身，把宝贵生命投入到更有价值的创造中。</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <div class="tag-header">
+          <span class="tag tag-case">事例</span>
+        </div>
+        <ul class="bullet-list case-list">
+          <li><strong>事例一：常规消费维权三阶升级路线图</strong> —— 第一阶：联系平台/品牌官方高级客服援引规则协商（解决80%问题）；第二阶：保留完整订单、沟通录音与商品照片，在全国12315平台小程序或拨打当地12345热线实名提交书面投诉；第三阶：涉及大额合同违约或押金克扣，直接携带材料向当地人民法院申请小额诉讼（诉讼费仅几十元且程序快捷）。</li>
+          <li><strong>事例二：整理高效维权“一页纸摘要”模板</strong> —— 开头第一句写明具体诉求（如“请求依法退还押金2000元”），中间用三行字按日期列出关键事实，末尾附上证据编号清单，任何调解员一眼就能看懂并支持你。</li>
+        </ul>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="tag tag-conclusion">结论</span>
+        <p class="conclusion-text">维权坚持“先礼后兵、证据目录化、善用12315/12345法定渠道、计算时间成本及时止损”——做一个温和、清醒且绝不好惹的现代公民。</p>
+      </div>
+    </article>
+
+    <div class="empty-state" id="emptyState">
+      未找到匹配该关键词或章节的卡片，请点击“全书总览”重置筛选。
+    </div>
+  </main>
+
+  <button class="back-top-btn" id="backTopBtn" title="返回顶部">↑ 顶部</button>
+  <footer class="footer-note">
+    普通人实用硬技能个人图书馆 · 第 10 册 · 离线单文件永久可用
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const pills = document.querySelectorAll(".pill-btn");
+      const cards = document.querySelectorAll(".card");
+      const emptyState = document.getElementById("emptyState");
+      const resultCount = document.getElementById("resultCount");
+      const progressBar = document.getElementById("progressBar");
+      const backTopBtn = document.getElementById("backTopBtn");
+      let currentChapter = "all";
+
+      function filterCards() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const ch = card.getAttribute("data-chapter");
+          const text = card.innerText.toLowerCase();
+          const matchCh = currentChapter === "all" || ch === currentChapter;
+          const matchText = !keyword || text.includes(keyword);
+          if (matchCh && matchText) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+        resultCount.textContent = `显示 ${visibleCount} / ${cards.length} 篇`;
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pills.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentChapter = btn.getAttribute("data-filter");
+          filterCards();
+        });
+      });
+      searchInput.addEventListener("input", filterCards);
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + "%";
+        if (scrollTop > 400) backTopBtn.classList.add("visible");
+        else backTopBtn.classList.remove("visible");
+      });
+      backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>
